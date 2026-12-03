@@ -58,8 +58,11 @@ workflow:
     - activity: design
       completed_at: "2026-12-03T14:37:23Z"
       notes: "4 design decisions (DEC-008..011) + read-path widening (DEC-012); security pass: RVW-014 resolved, 5 LOW noted"
-  active: preview
-  pending: [tests, produce, review, deliver]
+    - activity: preview
+      completed_at: "2026-12-03T14:59:34Z"
+      notes: "3 static previews approved + UI scope added on user request (REQ-105, TASK-006, DES-005, DEC-013/014); UX pass folded in"
+  active: tests
+  pending: [produce, review, deliver]
   skipped: []
 
 coherence:

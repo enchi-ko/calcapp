@@ -55,7 +55,7 @@ Tasks in `.gse/plan.yaml`: 5 (TASK-001…TASK-005) — complexity points: 5
 | `/gse-reqs` | 8 requirements (4 functional + 4 quality) covering the 5 hardening tasks. | I promoted "honest tests" (REQ-104) from Should to Must, and answered the parked question: keep the typed expense on the form and retry by hand after a failed save. |
 | My measurable non-functional requirement | | "Never lose an expense" — zero silent loss across the save-failure scenarios (REQ-101, measurable and testable). |
 | `/gse-design` (Gate) | 4 design decisions (D1–D4) + a security pass. | I discussed the date rule (D2) and widened it to the read path too, and added a one-line notice when a saved entry can't be read — so nothing is ever silently lost. |
-| `/gse-preview` | | |
+| `/gse-preview` | Three static previews: the failed-save message, the skipped-entries notice, and a friendly error page. | I asked for the app's own screens to change too — expenses as a responsive table, and messages with icons, colour and bold text — and I moved that in as a new task (TASK-006) in this cycle. |
 
 ## Day 4 morning
 

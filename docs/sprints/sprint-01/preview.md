@@ -8,7 +8,7 @@ gse:
   traces:
     derives_from: [REQ-001, REQ-002, REQ-004, REQ-101, REQ-103, REQ-105, DES-001, DES-002, DES-004, DES-005]
     implements: [REQ-001, REQ-002, REQ-004, REQ-101, REQ-103, REQ-105]
-  status: draft
+  status: approved
   created: "2026-12-03"
   updated: "2026-12-03"
 ---

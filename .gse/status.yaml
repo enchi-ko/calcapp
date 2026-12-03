@@ -103,8 +103,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 0
     summarized: false
 
-last_activity: "/gse:design"           # e.g., /gse:produce
-last_activity_timestamp: "2026-12-03T14:37:23Z"            # ISO 8601 timestamp
+last_activity: "/gse:preview"          # e.g., /gse:produce
+last_activity_timestamp: "2026-12-03T14:59:34Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -118,6 +118,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-03T14:37:23Z"
     sprint: 1
     notes: "Design approved — DEC-008..011 (storage result, date rule, id fallback, error page) + DEC-012 (skip notice); security RVW-014 resolved"
+  - activity: /gse:preview
+    completed_at: "2026-12-03T14:59:34Z"
+    sprint: 1
+    notes: "PREVIEW approved (static) — 3 surfaces + wording; UI scope added on user request (REQ-105/TASK-006/DES-005, DEC-013/014); UX pass folded in"
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
