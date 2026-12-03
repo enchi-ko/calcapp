@@ -16,6 +16,9 @@ npm-debug.log*
 # GSE-One machine-specific state (never commit)
 .gse/local/
 
+# GSE-One workspaces (one folder per task, in .worktrees/)
+.worktrees/
+
 # Editors and OS
 .vscode/*
 !.vscode/extensions.json
