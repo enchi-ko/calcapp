@@ -43,3 +43,16 @@
 - **Rationale:** A merge is the sanctioned path for finished work into the main line — direct commits to `main` are blocked by the guardrail except for record-only commits. Fast-forward keeps a single clean commit.
 - **Consequences:** Now: `main` advances one commit; 0 vulnerabilities. Reversible via `git revert`.
 - **Traces:** derives_from: []
+
+### DEC-004 — Merge the day-3 tracking-sheet update into main
+
+- **Sprint:** 0
+- **Type:** cosmetic
+- **Tier:** Gate
+- **Date:** 2026-12-03
+- **Decision:** Merge `docs/tracking-sheet-day3` into `main` (fast-forward) and delete the branch.
+- **Context:** The day-3 tracking-sheet rows (Mode; main-branch guardrail) were completed at the learner's request. Merge is an always-Gate category.
+- **Options considered:** (1) Merge it [recommended]; (2) Let the learner edit the wording first; (3) Discuss.
+- **Rationale:** Records the learner's own reading of the two Gates for the trainer; a fast-forward keeps a single clean commit and leaves the working tree clean.
+- **Consequences:** Now: `main` gains the two completed rows. Reversible via `git revert`. Doc-only, no code impact.
+- **Traces:** derives_from: []
