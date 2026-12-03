@@ -139,6 +139,33 @@ items:
     github_issue: null
     created: "2026-12-03T13:47:37Z"
     updated: "2026-12-03T13:47:37Z"
+  - id: TASK-006
+    title: "Responsive, accessible UI polish"
+    description: "Present the expense list as a responsive table; give the alert (failed save / invalid input) and the notice (skipped entries) an icon, bold emphasis, colour and a mobile-friendly layout, with no fixed heights."
+    artefact_type: code
+    sprint: 1
+    priority: should
+    complexity: 2
+    traces:
+      implements: [REQ-105]
+      derives_from: [DES-005]
+    acceptance_criteria: "At a 375px-wide viewport the dashboard and the messages wrap with no horizontal scroll and no clipped text; each alert/notice uses an icon plus bold text plus colour (never colour alone); keyboard focus is visible."
+    status: planned
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: user
+    origin_ref: "preview feedback"
+    git:
+      branch: "gse/sprint-01/feat/ui-polish"
+      branch_status: planned
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-03T14:55:00Z"
+    updated: "2026-12-03T14:55:00Z"
   # list of:
   # - id: TASK-NNN                       # Unique, never recycled
   #   title: ""                          # Short one-line title

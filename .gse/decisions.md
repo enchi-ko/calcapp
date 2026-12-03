@@ -160,3 +160,29 @@
 - **Rationale:** keeps the read guard strict without losing information silently; the raw text stays in `localStorage`, so nothing is destroyed — the notice makes the skip visible and recoverable.
 - **Consequences:** Now: `loadExpenses` signature change + a small dashboard line. 3 months: invalid stored data stays visible to the user. Reversible: low cost.
 - **Traces:** derives_from: [REQ-101, REQ-103, RVW-017]
+
+### DEC-013 — Add a UI-polish task to sprint 1 (scope change from preview feedback)
+
+- **Sprint:** 1
+- **Type:** scope-shaping
+- **Tier:** Gate
+- **Date:** 2026-12-03
+- **Decision:** Add `TASK-006` "Responsive, accessible UI polish" (2 points) and `REQ-105` to sprint 1, raising the budget from 5 to 7 of 10.
+- **Context:** During PREVIEW feedback the user asked for the app's own screens to change — the expense list as a responsive table, and coloured alerts with icons and bold text. This is new UI scope beyond the hardening sprint.
+- **Options considered:** (1) add to sprint 1 [chosen]; (2) defer to the next cycle (task in the pool); (3) Discuss.
+- **Rationale:** the budget had room (5/10); the surfaces already being touched (the alerts and the notice) plus the dashboard form a coherent addition; capturing it as a task + requirement keeps traceability honest instead of a silent untracked add.
+- **Consequences:** Now: sprint 1 = 6 tasks, 7/10 points; PREVIEW and REQS updated. 3 months: a styled, responsive UI. Reversible: drop TASK-006 back to the pool via tactical replan.
+- **Traces:** derives_from: [REQ-105, TASK-006]
+
+### DEC-014 — Styling approach: plain CSS, no framework (DES-005)
+
+- **Sprint:** 1
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-03
+- **Decision:** Implement the responsive styling with plain CSS in the existing `App.css`; no CSS framework.
+- **Context:** REQ-105 / TASK-006 need styled, responsive surfaces. Adding a CSS framework would be a new dependency (an always-Gate category).
+- **Options considered:** (1) plain CSS in `App.css` [chosen]; (2) a CSS framework (new dependency); (3) inline styles.
+- **Rationale:** no new dependency (pinned stack, P10); the styling surface is small (a table plus two message blocks).
+- **Consequences:** Now: hand-written CSS. 3 months: fine at this size; a future design system would need a migration. Reversible: medium cost.
+- **Traces:** derives_from: [REQ-105, DES-005]

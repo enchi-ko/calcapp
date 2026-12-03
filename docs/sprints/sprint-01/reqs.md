@@ -127,6 +127,20 @@ gse:
   2. Given the page tests, when they render, then they mount the memory-router helper, not the real browser router.
   3. Given the flagged tests, when reviewed, then each asserts a user-visible DOM outcome or a return-value change — no test asserts only that a mock was called.
 
+### REQ-105 — Usability & visual: readable, responsive surfaces
+
+- **Type:** non-functional
+- **Category:** usability
+- **Metric:** layout at narrow widths, readability, and status signalling
+- **Target:** the dashboard list and every message are readable at a 375px-wide viewport with no horizontal scroll; status is conveyed by icon + text + colour (never colour alone); text contrast ≥ 4.5:1
+- **Measurement:** manual check at 375px and at 200% zoom; contrast check at implementation
+- **Priority:** Should
+- **Acceptance Criteria:**
+  1. Given a 375px-wide viewport, when the dashboard and the add form are shown, then nothing is clipped and there is no horizontal scrolling.
+  2. Given the failed-save alert, the invalid-date message and the skipped-entries notice, when each is shown, then it uses an icon plus bold text plus colour — never colour alone.
+  3. Given the expense list, when it is shown, then it is presented as a table (amount, category, date, action).
+- **Traces:** derives_from (TASK-006) | tested_by (—)
+
 ## Traceability Matrix
 
 | Req ID  | Design | Tests | Status |
@@ -139,6 +153,7 @@ gse:
 | REQ-102 | DES-003 |       | approved |
 | REQ-103 | DES-001 |       | approved |
 | REQ-104 | —       |       | approved |
+| REQ-105 | DES-005 |       | approved |
 
 Task → Requirement coverage: TASK-001→REQ-001, TASK-002→REQ-002/REQ-101, TASK-003→REQ-003/REQ-102, TASK-004→REQ-004, TASK-005→REQ-104.
 

@@ -99,6 +99,19 @@ is never silent**. Every design decision below serves that.
 - **Implements:** REQ-004
 - **Status:** proposed
 
+### DES-005 — Responsive styling with plain CSS, no framework
+
+- **Context:** the user asked (during PREVIEW feedback) for a styled, responsive UI — the expense list as a table, coloured alerts with icons and bold text, readable on mobile. A CSS framework would be a new dependency (an always-Gate category).
+- **Options Considered:**
+  1. **Plain CSS in the existing `App.css`** — no dependency; the needed styling is small (a table, alert/notice blocks, wrapping). *Pro:* respects the pinned stack (P10). *Con:* hand-written CSS.
+  2. **Add a CSS framework** (e.g. Tailwind) — richer styling. *Con:* a new dependency + build config for a tiny app.
+  3. **Inline styles** — *Con:* unmaintainable and hard to make responsive.
+- **Decision:** Option 1 (plain CSS in `App.css`).
+- **Rationale:** no new dependency; the styling surface is a table plus two message blocks — plain CSS is enough, and it keeps the pinned stack intact.
+- **Trade-offs:** a future design system would need a migration; acceptable for v0.2.
+- **Implements:** REQ-105
+- **Status:** proposed
+
 ## Component Diagram
 
 ```
