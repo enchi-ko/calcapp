@@ -9,7 +9,7 @@ project:
 
 # --- Section 2: Lifecycle ---
 lifecycle:
-  mode: ""                             # full | lightweight | micro  — filled by /gse:go after Complexity Assessment (spec §13.2)
+  mode: full                           # full | lightweight | micro  — set by /gse:go Complexity Assessment (spec §13.2)
   stale_sprint_sessions: 3              # sessions without progress before stale detection (/gse:go)
   phases:
     LC02:
