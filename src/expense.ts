@@ -26,6 +26,23 @@ export function isCategory(value: unknown): value is Category {
   return typeof value === 'string' && (CATEGORIES as readonly string[]).includes(value)
 }
 
+// One date rule, shared by the form (write) and storage (read): a real calendar
+// date written exactly as YYYY-MM-DD. `2026-13-01`, `2026-02-30` and `2026-1-1`
+// are refused — see DES-002 / DEC-009.
+export function isIsoDate(value: string): boolean {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value)
+  if (match === null) return false
+
+  const [, year, month, day] = match
+  const date = new Date(`${value}T00:00:00Z`)
+
+  return (
+    date.getUTCFullYear() === Number(year) &&
+    date.getUTCMonth() + 1 === Number(month) &&
+    date.getUTCDate() === Number(day)
+  )
+}
+
 export function validateExpense(input: ExpenseInput): ValidationResult {
   const amount = typeof input.amount === 'string' ? Number(input.amount) : input.amount
 
@@ -37,9 +54,20 @@ export function validateExpense(input: ExpenseInput): ValidationResult {
     return { ok: false, field: 'category', message: 'Category is required' }
   }
 
-  if (input.date.trim() === '') {
+  const date = input.date.trim()
+
+  if (date === '') {
     return { ok: false, field: 'date', message: 'Date is required' }
   }
 
-  return { ok: true, value: { amount, category: input.category, date: input.date } }
+  if (!isIsoDate(date)) {
+    return {
+      ok: false,
+      field: 'date',
+      message: 'Enter the date as YYYY-MM-DD (for example 2026-12-03)',
+    }
+  }
+
+  // The trimmed date flows out, so no caller can store the raw one (REQ-001).
+  return { ok: true, value: { amount, category: input.category, date } }
 }

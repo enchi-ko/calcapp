@@ -1,4 +1,4 @@
-import { isCategory } from './expense'
+import { isCategory, isIsoDate } from './expense'
 import type { ExpenseDraft } from './expense'
 
 export const STORAGE_KEY = 'calcapp.expenses'
@@ -8,9 +8,9 @@ export const STORAGE_KEY = 'calcapp.expenses'
 // guard mirrors the write contract rather than inventing a stricter one.
 export type Expense = ExpenseDraft & { id?: string }
 
-// Mirrors the rules validateExpense applies on the way in. The dashboard spreads,
-// sorts and formats whatever comes back, so a row it cannot handle is dropped
-// instead of being passed on to crash the render.
+// Mirrors the rules validateExpense applies on the way in — including the same
+// ISO date rule (DES-002). The dashboard spreads, sorts and formats whatever comes
+// back, so a row it cannot handle is dropped instead of being passed on to crash.
 function isStoredExpense(value: unknown): value is Expense {
   if (typeof value !== 'object' || value === null) return false
 
@@ -23,7 +23,7 @@ function isStoredExpense(value: unknown): value is Expense {
     expense.amount > 0 &&
     isCategory(expense.category) &&
     typeof expense.date === 'string' &&
-    expense.date.trim() !== ''
+    isIsoDate(expense.date.trim())
   )
 }
 
@@ -44,5 +44,9 @@ export function loadExpenses(): Expense[] {
 
   if (!Array.isArray(parsed)) return []
 
-  return parsed.filter(isStoredExpense)
+  // A padded date is trimmed and kept; one that is still not a real ISO date is
+  // dropped, so a row can never reach the total with a date it cannot place.
+  return parsed
+    .filter(isStoredExpense)
+    .map((expense) => ({ ...expense, date: expense.date.trim() }))
 }
