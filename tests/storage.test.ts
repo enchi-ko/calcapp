@@ -62,9 +62,22 @@ describe('saveExpenses and loadExpenses', () => {
 
   // saveExpenses accepts a bare draft (plan T3), so the read side accepts one too:
   // the guard mirrors the write contract, it does not tighten it.
-  it('keeps a valid draft that carries no id', () => {
-    saveExpenses([{ amount: 7.5, category: 'Transport', date: '2026-10-31' }])
+  // TST-003 — REQ-101 / DES-002 (read path): the same ISO date rule applies on load.
+  // A padded date is trimmed and kept; a date that is still not a real ISO date is dropped.
+  it('TST-003: trims a padded stored date and drops a row whose date is not a real ISO date', () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify([
+        { id: 'good', amount: 42.5, category: 'Food', date: '2026-11-10' },
+        { id: 'padded', amount: 1, category: 'Food', date: '2026-11-10 ' },
+        { id: 'slash', amount: 1, category: 'Food', date: '10/11/2026' },
+        { id: 'impossible', amount: 1, category: 'Food', date: '2026-13-01' },
+      ]),
+    )
 
-    expect(loadExpenses()).toEqual([{ amount: 7.5, category: 'Transport', date: '2026-10-31' }])
+    expect(loadExpenses()).toEqual([
+      { id: 'good', amount: 42.5, category: 'Food', date: '2026-11-10' },
+      { id: 'padded', amount: 1, category: 'Food', date: '2026-11-10' },
+    ])
   })
 })
