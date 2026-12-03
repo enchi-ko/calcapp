@@ -50,7 +50,7 @@ counters_last_write: "2026-12-03T15:34:22.789872Z"                # ISO 8601 —
 # P6 scope reconciliation — recorded at start of creator activities (produce, task)
 # Used at closure to compute `git diff --name-status <sha>..HEAD` and detect scope drift
 # Cleared at activity closure; empty when not in a creator activity
-activity_start_sha: ""                 # cleared at TASK-001 closure (scope reconciliation: all deltas aligned)
+activity_start_sha: ""                 # cleared at TASK-005 closure (scope reconciliation: all deltas aligned)
 
 # P14 coach agent — pedagogy-axis history (spec P14 + agents/coach.md)
 # Each entry records a preamble offered by the coach and the user's response.

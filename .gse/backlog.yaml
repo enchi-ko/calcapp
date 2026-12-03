@@ -130,7 +130,7 @@ items:
       implements: []
       derives_from: [RVW-7, RVW-8, RVW-9, RVW-10, RVW-12]
     acceptance_criteria: "Each flagged test asserts a real behaviour — storage tests cover wrong-shape JSON, and no test is tautological."
-    status: planned
+    status: review
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -138,14 +138,21 @@ items:
     origin_ref: "docs/review.md"
     git:
       branch: "gse/sprint-01/test/stronger-tests"
-      branch_status: planned
-      worktree: null
-      worktree_status: null
-      last_commit: null
+      branch_status: active
+      worktree: ".worktrees/sprint-01-test-stronger-tests"
+      worktree_status: active
+      last_commit: "2026-12-03T16:40:00Z"
       uncommitted_changes: 0
     github_issue: null
+    test_evidence:
+      status: pass
+      campaign_ref: "docs/sprints/sprint-01/test-reports/campaign-TASK-005.md"
+      timestamp: "2026-12-03T16:40:00Z"
+      pass_rate: 100
+      code_coverage: null
+      summary: "41/41 pass on the branch; mutation-checked (the strengthened money check fails against an Intl mutation)"
     created: "2026-12-03T13:47:37Z"
-    updated: "2026-12-03T13:47:37Z"
+    updated: "2026-12-03T16:40:00Z"
   - id: TASK-006
     title: "Responsive, accessible UI polish"
     description: "Present the expense list as a responsive table; give the alert (failed save / invalid input) and the notice (skipped entries) an icon, bold emphasis, colour and a mobile-friendly layout, with no fixed heights."
