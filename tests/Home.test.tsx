@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { routes } from '../src/App'
-import { loadExpenses, saveExpenses } from '../src/storage'
+import { loadExpenses, saveExpenses, STORAGE_KEY } from '../src/storage'
 import type { Expense } from '../src/storage'
 
 function renderDashboard() {
@@ -83,5 +83,29 @@ describe('dashboard', () => {
     expect(screen.getAllByRole('listitem')).toHaveLength(2)
     expect(screen.getByText('Total: 42.50 €')).toBeInTheDocument()
     expect(loadExpenses()).toEqual(stored)
+  })
+
+  // TST-012 — REQ-101 / DEC-012: the dashboard reports entries it could not read.
+  it('TST-012: shows a notice when some saved entries could not be read', () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify([
+        { id: 'good', amount: 42.5, category: 'Food', date: '2026-11-10' },
+        { id: 'bad', amount: 'x' },
+      ]),
+    )
+
+    renderDashboard()
+
+    expect(screen.getByRole('status')).toHaveTextContent(/couldn.t be read/i)
+  })
+
+  // TST-013 — REQ-101: no notice when every saved entry was readable.
+  it('TST-013: shows no notice when every saved entry was readable', () => {
+    saveExpenses([{ id: 'good', amount: 42.5, category: 'Food', date: '2026-11-10' }])
+
+    renderDashboard()
+
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
   })
 })

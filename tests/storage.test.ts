@@ -88,4 +88,51 @@ describe('saveExpenses and loadExpenses', () => {
       { id: 'padded', amount: 1, category: 'Food', date: '2026-11-10' },
     ])
   })
+
+  // TST-005 — REQ-002 / DES-001: saving reports success as a value, not by throwing.
+  it('TST-005: reports a successful save', () => {
+    expect(saveExpenses(expenses)).toEqual({ ok: true })
+  })
+
+  // TST-006 — REQ-002 / REQ-101 / DES-001: a failed write is reported, never thrown.
+  it('TST-006: reports a failed save instead of throwing when storage rejects the write', () => {
+    const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('quota exceeded')
+    })
+
+    const result = saveExpenses(expenses)
+
+    expect(result.ok).toBe(false)
+    if (!result.ok) expect(result.message).toMatch(/save/i)
+    setItem.mockRestore()
+  })
+
+  // TST-007 — REQ-002 (scenarios 2 and 3): a read error never throws.
+  it('TST-007: returns an empty report, not an error, when storage rejects the read', () => {
+    const getItem = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('blocked')
+    })
+
+    expect(loadExpenses()).toEqual({ expenses: [], skipped: 0 })
+    getItem.mockRestore()
+  })
+
+  // TST-008 — REQ-101 / DEC-012: rows it cannot read are skipped and counted.
+  it('TST-008: counts the rows it had to skip', () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify([
+        { id: 'good', amount: 42.5, category: 'Food', date: '2026-11-10' },
+        { id: 'bad-shape', amount: 'x' },
+        null,
+      ]),
+    )
+
+    const result = loadExpenses()
+
+    expect(result.expenses).toEqual([
+      { id: 'good', amount: 42.5, category: 'Food', date: '2026-11-10' },
+    ])
+    expect(result.skipped).toBe(2)
+  })
 })

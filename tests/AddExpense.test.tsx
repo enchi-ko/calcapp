@@ -53,4 +53,24 @@ describe('add expense flow', () => {
     expect(items[0]).toHaveTextContent('2026-11-10')
     expect(screen.getByText('Total: 42.50 €')).toBeInTheDocument()
   })
+
+  // TST-010 — REQ-002 scenario 1 / REQ-103: a failed save keeps the entry and says so.
+  it('TST-010: keeps the entry and shows a message when the save fails', () => {
+    const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('quota exceeded')
+    })
+
+    renderAddPage()
+    fireEvent.change(screen.getByLabelText('Amount'), { target: { value: '42.5' } })
+    fireEvent.change(screen.getByLabelText('Category'), { target: { value: 'Food' } })
+    fireEvent.change(screen.getByLabelText('Date'), { target: { value: '2026-11-10' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Add' }))
+
+    // Still on the add page, the typed value is kept, and a message is shown.
+    expect(screen.getByRole('heading', { name: 'Add Expense' })).toBeInTheDocument()
+    expect(screen.getByLabelText('Amount')).toHaveValue(42.5)
+    expect(screen.getByRole('alert')).toHaveTextContent(/save/i)
+
+    setItem.mockRestore()
+  })
 })
