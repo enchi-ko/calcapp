@@ -56,3 +56,16 @@
 - **Rationale:** Records the learner's own reading of the two Gates for the trainer; a fast-forward keeps a single clean commit and leaves the working tree clean.
 - **Consequences:** Now: `main` gains the two completed rows. Reversible via `git revert`. Doc-only, no code impact.
 - **Traces:** derives_from: []
+
+### DEC-005 — Sprint 1 tactical replan: reorder tasks
+
+- **Sprint:** 1
+- **Type:** cosmetic
+- **Tier:** Gate
+- **Date:** 2026-12-03
+- **Decision:** Reorder sprint-1 execution to `1 → 5 → 2 → 3 → 4` (dates, **tests**, storage, ids, error page) — the test-strengthening task moves earlier as a checkpoint.
+- **Context:** The sprint plan had been accepted as proposed. The user chose to make a change (course rule: at least one change or refusal per activity) and picked a reorder.
+- **Options considered:** (1) Tests first (5,1,2,3,4); (2) Storage group first (2,3,1,5,4); (3) Keep 1–5 but move tests earlier (1,5,2,3,4) [chosen]; (4) Discuss.
+- **Rationale:** A strengthened test base lands before the code-path changes (dates, storage), improving the safety net for those transitions. Scope and budget unchanged (5 points).
+- **Consequences:** Now: tests run second instead of last. Scope-neutral, 0 budget impact. Reversible via a further tactical replan. `gse/sprint-01/integration` branch unaffected.
+- **Traces:** derives_from: [TASK-005]
