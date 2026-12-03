@@ -51,8 +51,11 @@ workflow:
     - activity: reqs
       completed_at: "2026-12-03T14:15:45Z"
       notes: "8 requirements approved (4 functional + 4 quality); OQ-001 resolved; REQ-104 promoted to Must"
-  active: design
-  pending: [preview, tests, produce, review, deliver]
+    - activity: design
+      completed_at: "2026-12-03T14:37:23Z"
+      notes: "4 design decisions (DEC-008..011) + read-path widening (DEC-012); security pass: RVW-014 resolved, 5 LOW noted"
+  active: preview
+  pending: [tests, produce, review, deliver]
   skipped: []
 
 coherence:

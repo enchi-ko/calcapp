@@ -131,14 +131,14 @@ gse:
 
 | Req ID  | Design | Tests | Status |
 |---------|--------|-------|--------|
-| REQ-001 |        |       | draft  |
-| REQ-002 |        |       | draft  |
-| REQ-003 |        |       | draft  |
-| REQ-004 |        |       | draft  |
-| REQ-101 |        |       | draft  |
-| REQ-102 |        |       | draft  |
-| REQ-103 |        |       | draft  |
-| REQ-104 |        |       | draft  |
+| REQ-001 | DES-002 |       | approved |
+| REQ-002 | DES-001 |       | approved |
+| REQ-003 | DES-003 |       | approved |
+| REQ-004 | DES-004 |       | approved |
+| REQ-101 | DES-001, DES-002 |  | approved |
+| REQ-102 | DES-003 |       | approved |
+| REQ-103 | DES-001 |       | approved |
+| REQ-104 | —       |       | approved |
 
 Task → Requirement coverage: TASK-001→REQ-001, TASK-002→REQ-002/REQ-101, TASK-003→REQ-003/REQ-102, TASK-004→REQ-004, TASK-005→REQ-104.
 

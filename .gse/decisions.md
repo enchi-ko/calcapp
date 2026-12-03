@@ -95,3 +95,68 @@
 - **Rationale:** With "never lose an expense" as the round's top priority, a suite that proves real behaviour is the evidence that priority holds; a green run that proves nothing undermines it.
 - **Consequences:** Now: TASK-005 must be completed, not deferred. 3 months: continued trust in the suite. No budget change (TASK-005 remains 1 point).
 - **Traces:** derives_from: [REQ-104, TASK-005]
+
+### DEC-008 — Storage failure is signalled by a return value (DES-001)
+
+- **Sprint:** 1
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-03
+- **Decision:** `saveExpenses` returns `{ ok: true } | { ok: false; message }`; `loadExpenses` never throws and returns `[]`. No exceptions cross the storage boundary.
+- **Context:** `storage.ts` throws on storage errors, aborting the add flow before navigation and losing the expense (RVW-5). Design decision DES-001.
+- **Options considered:** (1) Result value [chosen]; (2) typed exception caught in the component; (3) keep throwing.
+- **Rationale:** the codebase already expresses validation failure as a value (`ValidationResult`); one failure idiom, and an unhandled failure becomes a type error, not a runtime surprise.
+- **Consequences:** Now: small signature change; callers check the result. 3 months: fewer unhandled failures. Reversible: low cost.
+- **Traces:** derives_from: [REQ-002, REQ-101, REQ-103]
+
+### DEC-009 — One date rule at the validation boundary, read and write (DES-002)
+
+- **Sprint:** 1
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-03
+- **Decision:** Normalise and validate the date in `validateExpense` (write) **and** apply the same ISO full-date rule in `isStoredExpense` (read).
+- **Context:** padded/malformed dates are stored then silently dropped from the month total (RVW-3, RVW-4); the read guard did not enforce the shape (security finding RVW-014). Design decision DES-002.
+- **Options considered:** (1) `validateExpense` only; (2) `saveExpenses`; (3) the form component. Chosen: (1) widened to the read boundary.
+- **Rationale:** one testable rule at the boundary that already owns validation; widening to the read path keeps write and read contracts identical and removes the silent-loss case on load.
+- **Consequences:** Now: `ValidationResult` success carries the normalised expense; the read guard gains an ISO check. 3 months: no divergent date rules. Reversible: low cost.
+- **Traces:** derives_from: [REQ-001, REQ-101, RVW-014]
+
+### DEC-010 — Expense ids use a local helper with a secure-context fallback (DES-003)
+
+- **Sprint:** 1
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-03
+- **Decision:** Add `newExpenseId()` — `crypto.randomUUID()` when available, else a local fallback from `Date.now()` + `Math.random()`. No new dependency.
+- **Context:** `crypto.randomUUID()` is undefined over plain http and on older browsers, so submit throws (RVW-6). Design decision DES-003.
+- **Options considered:** (1) local helper with fallback [chosen]; (2) add a UUID library (rejected: pinned stack, budget); (3) require a secure context (rejected: that is the defect).
+- **Rationale:** respects the pinned stack (P10); the id only needs to be unique within one local list — it is never a security token (invariant recorded in DES-003, security RVW-016).
+- **Consequences:** Now: submit works without a secure context. 3 months: fallback ids remain local-only. Reversible: low cost.
+- **Traces:** derives_from: [REQ-003, REQ-102]
+
+### DEC-011 — The friendly error page is a router errorElement (DES-004)
+
+- **Sprint:** 1
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-03
+- **Decision:** Define an `errorElement` on the root route; it renders the friendly error page for unknown paths and render errors.
+- **Context:** no error boundary exists, so unknown paths and render errors show a default or blank page (RVW-11). Design decision DES-004.
+- **Options considered:** (1) `errorElement` [chosen]; (2) catch-all `path:"*"` route (unknown paths only); (3) leave as-is.
+- **Rationale:** one mechanism satisfies REQ-004 AC1 and AC2 (unknown paths + render errors).
+- **Consequences:** Now: unknown paths show a page with a link home. 3 months: fewer blank screens. Reversible: low cost.
+- **Traces:** derives_from: [REQ-004]
+
+### DEC-012 — Show a notice when saved entries are skipped on load
+
+- **Sprint:** 1
+- **Type:** behavioral
+- **Tier:** Gate
+- **Date:** 2026-12-03
+- **Decision:** When loading, unreadable rows are skipped and the dashboard shows a one-line notice with the count. `loadExpenses` returns `{ expenses, skipped }`.
+- **Context:** The read-path date rule (DES-002 / DEC-009) skips malformed rows; skipping silently would itself be "silent loss" (security RVW-017) and contradicts the user's top priority ("never lose an expense").
+- **Options considered:** (1) show a small notice [chosen]; (2) skip quietly; (3) Discuss.
+- **Rationale:** keeps the read guard strict without losing information silently; the raw text stays in `localStorage`, so nothing is destroyed — the notice makes the skip visible and recoverable.
+- **Consequences:** Now: `loadExpenses` signature change + a small dashboard line. 3 months: invalid stored data stays visible to the user. Reversible: low cost.
+- **Traces:** derives_from: [REQ-101, REQ-103, RVW-017]
