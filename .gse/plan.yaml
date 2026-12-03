@@ -61,7 +61,10 @@ workflow:
     - activity: preview
       completed_at: "2026-12-03T14:59:34Z"
       notes: "3 static previews approved + UI scope added on user request (REQ-105, TASK-006, DES-005, DEC-013/014); UX pass folded in"
-  active: tests
+    - activity: tests
+      completed_at: "2026-12-03T15:03:18Z"
+      notes: "Test strategy approved — 29 TSTs (unit/integration/e2e/policy), ATDD, 80% coverage target on changed code"
+  active: produce
   pending: [produce, review, deliver]
   skipped: []
 

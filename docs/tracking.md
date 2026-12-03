@@ -64,6 +64,11 @@ Tasks in `.gse/plan.yaml`: 5 (TASK-001…TASK-005) — complexity points: 5
 My test strategy on paper (5 lines): levels, edge cases.
 
 ```text
+1. Levels: unit (pure functions) → screen components → full-app flows in jsdom + 2 policy rules.
+2. Edge cases: padded/bad dates, storage that throws, malformed stored JSON, no secure-context id.
+3. Read path: a bad saved row is skipped AND reported (never silent).
+4. Test-first (ATDD): each task starts with its failing acceptance test, then the code.
+5. Target: 80% coverage on the code we change; every Must requirement has a check.
 
 
 
@@ -72,7 +77,7 @@ My test strategy on paper (5 lines): levels, edge cases.
 
 | Activity | What GSE-One proposed | My change or my refusal, and why |
 |---|---|---|
-| `/gse-tests` | | |
+| `/gse-tests` | 29 test checks mapped to the requirements and design; test-first (ATDD); 80% coverage on changed code. | Accepted as proposed — no change. |
 | `/gse-produce` (the failing acceptance test: is it my requirement?) | | |
 | `/gse-review` | | |
 
