@@ -1,11 +1,8 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { routes } from '../src/App'
-import type { ExpenseDraft } from '../src/expense'
 import { loadExpenses, saveExpenses } from '../src/storage'
-
-// Stored expenses carry the id added by the add flow; the list needs it as a key.
-type StoredExpense = ExpenseDraft & { id: string }
+import type { Expense } from '../src/storage'
 
 function renderDashboard() {
   const router = createMemoryRouter(routes, { initialEntries: ['/'] })
@@ -24,7 +21,7 @@ describe('dashboard', () => {
   })
 
   it('lists every expense newest first and totals the current month', () => {
-    const stored: StoredExpense[] = [
+    const stored: Expense[] = [
       { id: 'transport', amount: 7.5, category: 'Transport', date: '2026-10-05' },
       { id: 'food', amount: 42.5, category: 'Food', date: '2026-11-10' },
     ]
@@ -52,7 +49,7 @@ describe('dashboard', () => {
   })
 
   it('deletes only the confirmed expense from the list, the total and storage', () => {
-    const stored: StoredExpense[] = [
+    const stored: Expense[] = [
       { id: 'transport', amount: 7.5, category: 'Transport', date: '2026-10-05' },
       { id: 'food', amount: 42.5, category: 'Food', date: '2026-11-10' },
     ]
@@ -72,7 +69,7 @@ describe('dashboard', () => {
   })
 
   it('keeps the list, the total and storage when the deletion is not confirmed', () => {
-    const stored: StoredExpense[] = [
+    const stored: Expense[] = [
       { id: 'transport', amount: 7.5, category: 'Transport', date: '2026-10-05' },
       { id: 'food', amount: 42.5, category: 'Food', date: '2026-11-10' },
     ]

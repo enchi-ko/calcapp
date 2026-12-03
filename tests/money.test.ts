@@ -14,8 +14,15 @@ describe('formatAmount', () => {
     expect(formatAmount(0)).toBe('0.00 €')
   })
 
-  it('uses a plain space, not a non-breaking one', () => {
-    expect(formatAmount(42.5)).not.toMatch(/\u00a0|\u202f/)
+  // RVW-8 — the old assertion (`not.toMatch(/\u00a0|\u202f/)`) proved nothing: the exact
+  // `toBe` above already pins the character. This version checks the real intent — the
+  // formatter does NOT delegate to Intl (a 'fr-FR' currency format inserts U+202F).
+  it('is plain toFixed output, not a locale currency format', () => {
+    const localeFormatted = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' })
+
+    expect(formatAmount(42.5)).not.toBe(localeFormatted.format(42.5))
+    // A plain ASCII space (U+0020) sits between the number and the euro sign.
+    expect(formatAmount(42.5).codePointAt(5)).toBe(0x20)
   })
 })
 

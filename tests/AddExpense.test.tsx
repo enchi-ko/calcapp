@@ -16,7 +16,17 @@ function renderAddPage() {
 }
 
 describe('add expense flow', () => {
-  it('stores the submitted expense once and returns to the dashboard', () => {
+  beforeEach(() => {
+    // Freeze the clock so the dashboard total is for the month of 2026-11-10.
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-11-10T12:00:00Z'))
+  })
+
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  it('stores the submitted expense once, returns to the dashboard and shows it in the list', () => {
     renderAddPage()
 
     fireEvent.change(screen.getByLabelText('Amount'), { target: { value: '42.5' } })
@@ -34,5 +44,13 @@ describe('add expense flow', () => {
       category: 'Food',
       date: '2026-11-10',
     })
+
+    // RVW-10 — the other half of the flow: the new expense is visible and counted.
+    const items = screen.getAllByRole('listitem')
+    expect(items).toHaveLength(1)
+    expect(items[0]).toHaveTextContent('42.50 €')
+    expect(items[0]).toHaveTextContent('Food')
+    expect(items[0]).toHaveTextContent('2026-11-10')
+    expect(screen.getByText('Total: 42.50 €')).toBeInTheDocument()
   })
 })

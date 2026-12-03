@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
-import App, { routes } from '../src/App'
+import { routes } from '../src/App'
 
 function renderAt(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] })
@@ -8,8 +8,10 @@ function renderAt(path: string) {
 }
 
 describe('App', () => {
+  // RVW-9 — mount the shared memory-router helper, not the real browser router, so this
+  // case exercises the same routes the other page tests do.
   it('shows the CalcApp title on the home page', () => {
-    render(<App />)
+    renderAt('/')
     expect(screen.getByRole('heading', { name: 'CalcApp' })).toBeInTheDocument()
   })
 
