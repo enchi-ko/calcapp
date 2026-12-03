@@ -10,7 +10,7 @@ gse:
     visible instead of silent. Other offered themes (clear error messages, working
     without a secure context, honest tests) were not chosen as top priority but are
     captured below as supporting requirements.
-  status: draft
+  status: approved
   created: "2026-12-03"
   updated: "2026-12-03"
   traces:

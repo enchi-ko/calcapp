@@ -48,8 +48,11 @@ workflow:
     - activity: plan
       completed_at: "2026-12-03T13:55:29Z"
       notes: "Sprint 1 opened — 5 tasks, 5/10 points; goal: harden v0.1"
-  active: reqs
-  pending: [design, preview, tests, produce, review, deliver]
+    - activity: reqs
+      completed_at: "2026-12-03T14:15:45Z"
+      notes: "8 requirements approved (4 functional + 4 quality); OQ-001 resolved; REQ-104 promoted to Must"
+  active: design
+  pending: [preview, tests, produce, review, deliver]
   skipped: []
 
 coherence:

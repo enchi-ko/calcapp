@@ -103,13 +103,17 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 0
     summarized: false
 
-last_activity: "/gse:assess"           # e.g., /gse:produce
-last_activity_timestamp: "2026-12-03T13:47:37Z"            # ISO 8601 timestamp
+last_activity: "/gse:reqs"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-03T14:15:45Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
 # Scoped to the current sprint — reset when `/gse:plan --strategic` creates a new sprint.
-activity_history: []                   # list of { activity, completed_at, sprint, notes } — scoped to sprint 1 (sprint 0 history archived in plan.yaml.workflow.completed)
+activity_history:                      # list of { activity, completed_at, sprint, notes } — scoped to sprint 1
+  - activity: /gse:reqs
+    completed_at: "2026-12-03T14:15:45Z"
+    sprint: 1
+    notes: "8 requirements approved (4 functional + 4 quality); OQ-001 resolved (DEC-006); REQ-104 promoted to Must (DEC-007)"
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
