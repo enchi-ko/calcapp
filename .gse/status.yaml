@@ -3,7 +3,7 @@
 # Schema aligned with current spec (see VERSION file at repository root)
 
 gse_version: "0.93.5"                   # filled by /gse:hug from VERSION registry at project init
-current_sprint: 0                      # 0 = pre-first-sprint baseline (just after /gse:hug); PLAN promotes to 1 (first GSE-managed sprint) — see go.md Adopt Step 5 — Set baseline
+current_sprint: 1                      # 1 after the first /gse:plan --strategic promotion
 current_phase: LC01                    # LC00 | LC01 | LC02 | LC03
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
@@ -109,23 +109,7 @@ last_activity_timestamp: "2026-12-03T13:47:37Z"            # ISO 8601 timestamp
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
 # Scoped to the current sprint — reset when `/gse:plan --strategic` creates a new sprint.
-activity_history:                      # list of { activity, completed_at, sprint, notes }
-  - activity: /gse:hug
-    completed_at: "2026-12-03T13:26:03Z"
-    sprint: 0
-    notes: "Profile established — Enchi, beginner, collaborative, learning goals Git/Scrum/Agile/UX"
-  - activity: /gse:go
-    completed_at: "2026-12-03T13:26:03Z"
-    sprint: 0
-    notes: "Setup finalized — complexity assessment chose Full mode; dev-tool dependency audit fixed (0 vulnerabilities)"
-  - activity: /gse:collect
-    completed_at: "2026-12-03T13:43:49Z"
-    sprint: 0
-    notes: "Internal inventory — 45 files; 9 source + 8 test (41 passing); pre-GSE notes; 0 GSE-labelled artefacts; clean git"
-  - activity: /gse:assess
-    completed_at: "2026-12-03T13:47:37Z"
-    sprint: 0
-    notes: "Gap analysis — v0.1 features covered but 0 formal records; 5 candidate hardening tasks seeded in the backlog pool (from open review findings)"
+activity_history: []                   # list of { activity, completed_at, sprint, notes } — scoped to sprint 1 (sprint 0 history archived in plan.yaml.workflow.completed)
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change

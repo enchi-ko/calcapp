@@ -1,0 +1,66 @@
+# GSE-One Sprint Plan
+# Created by /gse:plan --strategic. Maintained by orchestrator throughout sprint.
+# Target: .gse/plan.yaml
+
+version: 1
+id: PLN-001
+sprint: 1
+mode: full
+status: active
+goal: "Harden CalcApp v0.1 — close the open review findings and firm up the tests."
+
+tasks:
+  - id: TASK-001
+    order: 1
+    complexity: 1
+    branch: gse/sprint-01/feat/date-validation
+  - id: TASK-002
+    order: 2
+    complexity: 1
+    branch: gse/sprint-01/feat/storage-guard
+  - id: TASK-003
+    order: 3
+    complexity: 1
+    branch: gse/sprint-01/feat/safe-expense-id
+  - id: TASK-004
+    order: 4
+    complexity: 1
+    branch: gse/sprint-01/feat/error-page
+  - id: TASK-005
+    order: 5
+    complexity: 1
+    branch: gse/sprint-01/test/stronger-tests
+
+budget:
+  total: 5
+  consumed: 0
+  remaining: 5
+
+workflow:
+  expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
+  completed:
+    - activity: collect
+      completed_at: "2026-12-03T13:43:49Z"
+      notes: "Internal inventory — 45 files; 0 GSE-labelled artefacts"
+    - activity: assess
+      completed_at: "2026-12-03T13:47:37Z"
+      notes: "Gap analysis — features covered, records missing; 5 hardening tasks seeded"
+    - activity: plan
+      completed_at: "2026-12-03T13:55:29Z"
+      notes: "Sprint 1 opened — 5 tasks, 5/10 points; goal: harden v0.1"
+  active: reqs
+  pending: [design, preview, tests, produce, review, deliver]
+  skipped: []
+
+coherence:
+  last_evaluated: "2026-12-03T13:55:29Z"
+  scope_changes: []
+  alerts: []
+
+risks:
+  - description: "The hardening tasks touch the same storage/date code paths; parallel edits could conflict."
+    likelihood: low
+    mitigation: "Execute the tasks in the planned order on the integration branch; integrate sequentially."
+
+created: "2026-12-03T13:55:29Z"
+updated: "2026-12-03T13:55:29Z"
