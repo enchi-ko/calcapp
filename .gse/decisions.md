@@ -69,3 +69,16 @@
 - **Rationale:** A strengthened test base lands before the code-path changes (dates, storage), improving the safety net for those transitions. Scope and budget unchanged (5 points).
 - **Consequences:** Now: tests run second instead of last. Scope-neutral, 0 budget impact. Reversible via a further tactical replan. `gse/sprint-01/integration` branch unaffected.
 - **Traces:** derives_from: [TASK-005]
+
+### DEC-006 — Failed-save behaviour: stay on the form (manual retry)
+
+- **Sprint:** 1
+- **Type:** behavioral
+- **Tier:** Gate
+- **Date:** 2026-12-03
+- **Decision:** On a failed save, the app keeps the typed values on the form and shows a message; the user retries by hand. No in-memory hold and no automatic retry.
+- **Context:** OQ-001 (raised at REQ-002 during the requirements draft) asked whether a failed save should preserve the expense on the form (manual retry) or hold it for automatic retry. The user chose to resolve it during REQS rather than defer to DESIGN.
+- **Options considered:** (1) Stay on the form, retry by hand [chosen]; (2) Hold it and retry automatically; (3) Discuss.
+- **Rationale:** Simpler and safest, and it directly satisfies the user's top priority ("never lose an expense") — nothing is lost because the input is preserved and the failure is visible. Avoids the hidden state and complexity of auto-retry.
+- **Consequences:** Now: REQ-002 AC1 and REQ-101 stand as written; DESIGN needs no new mechanism. 3 months: less hidden state in the add flow. Reversible via a new DEC if auto-retry is later wanted.
+- **Traces:** derives_from: [OQ-001, REQ-002]
