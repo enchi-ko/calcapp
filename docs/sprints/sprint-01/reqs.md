@@ -121,7 +121,7 @@ gse:
 - **Metric:** presence of real assertions in the flagged tests
 - **Target:** no flagged test is tautological or mounts the wrong router; each asserts an observable outcome
 - **Measurement:** code review of the flagged tests plus the suite run
-- **Priority:** Should
+- **Priority:** Must
 - **Acceptance Criteria:**
   1. Given the storage tests, when they run, then a wrong-shape JSON payload is covered (an object, a string, and a row without a date).
   2. Given the page tests, when they render, then they mount the memory-router helper, not the real browser router.

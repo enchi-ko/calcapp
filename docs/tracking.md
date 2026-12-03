@@ -52,8 +52,8 @@ Tasks in `.gse/plan.yaml`: 5 (TASK-001…TASK-005) — complexity points: 5
 
 | Activity | What GSE-One proposed | My change or my refusal, and why |
 |---|---|---|
-| `/gse-reqs` | | |
-| My measurable non-functional requirement | | |
+| `/gse-reqs` | 8 requirements (4 functional + 4 quality) covering the 5 hardening tasks. | I promoted "honest tests" (REQ-104) from Should to Must, and answered the parked question: keep the typed expense on the form and retry by hand after a failed save. |
+| My measurable non-functional requirement | | "Never lose an expense" — zero silent loss across the save-failure scenarios (REQ-101, measurable and testable). |
 | `/gse-design` (Gate) | | |
 | `/gse-preview` | | |
 

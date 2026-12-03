@@ -82,3 +82,16 @@
 - **Rationale:** Simpler and safest, and it directly satisfies the user's top priority ("never lose an expense") — nothing is lost because the input is preserved and the failure is visible. Avoids the hidden state and complexity of auto-retry.
 - **Consequences:** Now: REQ-002 AC1 and REQ-101 stand as written; DESIGN needs no new mechanism. 3 months: less hidden state in the add flow. Reversible via a new DEC if auto-retry is later wanted.
 - **Traces:** derives_from: [OQ-001, REQ-002]
+
+### DEC-007 — Promote REQ-104 (honest tests) to Must priority
+
+- **Sprint:** 1
+- **Type:** behavioral
+- **Tier:** Gate
+- **Date:** 2026-12-03
+- **Decision:** Elevate REQ-104 ("the tests prove real behaviour") from Should to Must.
+- **Context:** During requirements review the user chose to change a priority. Honest tests gate trust in every other green result, including the data-safety requirements.
+- **Options considered:** (1) Honest tests → Must [chosen]; (2) Error page → Should; (3) Non-secure context → Must; (4) Discuss.
+- **Rationale:** With "never lose an expense" as the round's top priority, a suite that proves real behaviour is the evidence that priority holds; a green run that proves nothing undermines it.
+- **Consequences:** Now: TASK-005 must be completed, not deferred. 3 months: continued trust in the suite. No budget change (TASK-005 remains 1 point).
+- **Traces:** derives_from: [REQ-104, TASK-005]
