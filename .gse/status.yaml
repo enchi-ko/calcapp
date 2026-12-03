@@ -7,8 +7,8 @@ current_sprint: 1                      # 1 after the first /gse:plan --strategic
 current_phase: LC02                    # LC00 | LC01 | LC02 | LC03 — LC02 since the first engineering activity (REQS) closed
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
-session_paused: true                   # true between /gse:pause and /gse:resume
-pause_checkpoint: "checkpoint-2026-12-03-1516.yaml"                   # filename of the active checkpoint
+session_paused: false                  # true between /gse:pause and /gse:resume
+pause_checkpoint: ""                   # filename of the active checkpoint
 # plan_status removed in v0.20.1 — use .gse/plan.yaml `status` field instead
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
@@ -45,7 +45,7 @@ fix_attempts_on_current_symptom: 0     # triggers devil-advocate escalation at t
 # Deterministic integrity-counter ledger (P15/P16) — stamped by tools/counters.py on every
 # incr/reset of the three counters above. `counters.py health` compares it against
 # activity_history to flag >= 5 transitions without any counter write (backstop, run at go/resume).
-counters_last_write: ""                # ISO 8601 — last integrity-counter write by counters.py
+counters_last_write: "2026-12-03T15:34:22.789872Z"                # ISO 8601 — last integrity-counter write by counters.py
 
 # P6 scope reconciliation — recorded at start of creator activities (produce, task)
 # Used at closure to compute `git diff --name-status <sha>..HEAD` and detect scope drift
@@ -163,7 +163,13 @@ activity_history:                      # list of { activity, completed_at, sprin
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
-task_status_snapshot: {}               # map TASK-id → status at the end of the last /gse:go or /gse:resume — comparison source for sessions_without_progress
+task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume
+  TASK-001: review
+  TASK-002: planned
+  TASK-003: planned
+  TASK-004: planned
+  TASK-005: planned
+  TASK-006: planned
 
 # Review findings counter (used by hooks)
 review_findings_open: 0
