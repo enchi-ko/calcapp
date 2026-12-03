@@ -14,22 +14,22 @@ tasks:
     order: 1
     complexity: 1
     branch: gse/sprint-01/feat/date-validation
-  - id: TASK-002
+  - id: TASK-005
     order: 2
+    complexity: 1
+    branch: gse/sprint-01/test/stronger-tests
+  - id: TASK-002
+    order: 3
     complexity: 1
     branch: gse/sprint-01/feat/storage-guard
   - id: TASK-003
-    order: 3
+    order: 4
     complexity: 1
     branch: gse/sprint-01/feat/safe-expense-id
   - id: TASK-004
-    order: 4
-    complexity: 1
-    branch: gse/sprint-01/feat/error-page
-  - id: TASK-005
     order: 5
     complexity: 1
-    branch: gse/sprint-01/test/stronger-tests
+    branch: gse/sprint-01/feat/error-page
 
 budget:
   total: 5
@@ -53,8 +53,12 @@ workflow:
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-03T13:55:29Z"
-  scope_changes: []
+  last_evaluated: "2026-12-03T13:58:00Z"
+  scope_changes:
+    - timestamp: "2026-12-03T13:58:00Z"
+      trigger: tactical-replan
+      description: "User reordered sprint 1 tasks to 1,5,2,3,4 (tests moved earlier as a checkpoint)."
+      budget_impact: "0"
   alerts: []
 
 risks:
@@ -63,4 +67,4 @@ risks:
     mitigation: "Execute the tasks in the planned order on the integration branch; integrate sequentially."
 
 created: "2026-12-03T13:55:29Z"
-updated: "2026-12-03T13:55:29Z"
+updated: "2026-12-03T13:58:00Z"

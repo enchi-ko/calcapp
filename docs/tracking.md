@@ -44,9 +44,9 @@ Rule of the course: **at least one change or one refusal per activity**. A Gate 
 
 | Gate | What GSE-One proposed | My answers to the 3 questions | My change (split, reorder or remove a task) |
 |---|---|---|---|
-| Sprint plan | | | |
+| Sprint plan | A first work cycle of 5 small hardening tasks (5/10 points), all drawn from the open findings of my own earlier review. | I understand it. If it were wrong I'd spend the cycle hardening the wrong things first. I would have chosen a different order, not a different set. | Reordered to 1 → 5 → 2 → 3 → 4 — I moved the test-strengthening task earlier, as a checkpoint before the code changes. |
 
-Tasks in `.gse/plan.yaml`: ___ — complexity points: ___
+Tasks in `.gse/plan.yaml`: 5 (TASK-001…TASK-005) — complexity points: 5
 
 ### Exercise — Requirements and design
 
