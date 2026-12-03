@@ -33,3 +33,10 @@ inferred:
   team_context: true
   scientific_expertise: true
   language.chat: true
+competency_map:
+  topics:
+    collect-before-planning:
+      level: explained
+      last_session: 2026-12-03
+      mode: quick
+      note: LRN-001
