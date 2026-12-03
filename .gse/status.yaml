@@ -81,8 +81,8 @@ profile_drift_signals: {}              # map of { dimension → { observations: 
 # the ledger bounded in size while preserving historical signal.
 workflow_observations: []              # list of { axis, moment, observation, evidence, severity, timestamp, sprint, summarized: bool }
 
-last_activity: "/gse:go"               # e.g., /gse:produce
-last_activity_timestamp: "2026-12-03T13:26:03Z"            # ISO 8601 timestamp
+last_activity: "/gse:collect"          # e.g., /gse:produce
+last_activity_timestamp: "2026-12-03T13:43:49Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -96,6 +96,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-03T13:26:03Z"
     sprint: 0
     notes: "Setup finalized — complexity assessment chose Full mode; dev-tool dependency audit fixed (0 vulnerabilities)"
+  - activity: /gse:collect
+    completed_at: "2026-12-03T13:43:49Z"
+    sprint: 0
+    notes: "Internal inventory — 45 files; 9 source + 8 test (41 passing); pre-GSE notes; 0 GSE-labelled artefacts; clean git"
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
