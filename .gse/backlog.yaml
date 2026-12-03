@@ -3,7 +3,142 @@
 # Items are either in the pool (sprint: null) or assigned to a sprint.
 # Git state is tracked per-TASK — no separate worktree tracking file.
 
-items: []
+items:
+  - id: TASK-001
+    title: "Store the expense date trimmed and reject non-ISO dates"
+    description: "A date is checked trimmed but stored untrimmed, and only checked for emptiness — so a padded or malformed date is saved and then silently dropped from the monthly total."
+    artefact_type: code
+    sprint: null
+    priority: must
+    complexity: 1
+    traces:
+      implements: []
+      derives_from: [RVW-3, RVW-4]
+    acceptance_criteria: "A date with surrounding spaces is stored trimmed; a non-ISO date is rejected with a field message; every stored expense contributes to the correct month total."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: review
+    origin_ref: "docs/review.md"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-03T13:47:37Z"
+    updated: "2026-12-03T13:47:37Z"
+  - id: TASK-002
+    title: "Guard localStorage reads and writes against errors"
+    description: "Neither getItem nor setItem is guarded; a storage error during the add flow throws before navigate('/') and loses the expense."
+    artefact_type: code
+    sprint: null
+    priority: should
+    complexity: 1
+    traces:
+      implements: []
+      derives_from: [RVW-5]
+    acceptance_criteria: "With storage throwing, loading an expense list never throws, and adding an expense surfaces a message instead of losing it silently."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: review
+    origin_ref: "docs/review.md"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-03T13:47:37Z"
+    updated: "2026-12-03T13:47:37Z"
+  - id: TASK-003
+    title: "Generate expense ids without a secure context"
+    description: "crypto.randomUUID() needs a secure context; over plain HTTP or on older browsers it is undefined and submit throws."
+    artefact_type: code
+    sprint: null
+    priority: should
+    complexity: 1
+    traces:
+      implements: []
+      derives_from: [RVW-6]
+    acceptance_criteria: "Submitting works when crypto.randomUUID is unavailable (fallback path), and the generated id is still unique within the list."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: review
+    origin_ref: "docs/review.md"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-03T13:47:37Z"
+    updated: "2026-12-03T13:47:37Z"
+  - id: TASK-004
+    title: "Add an error page for unknown routes and render errors"
+    description: "No errorElement is defined, so unknown paths and render errors show the default error screen or a blank page."
+    artefact_type: code
+    sprint: null
+    priority: could
+    complexity: 1
+    traces:
+      implements: []
+      derives_from: [RVW-11]
+    acceptance_criteria: "Visiting an unknown path shows a friendly error page with a link home, never a blank page."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: review
+    origin_ref: "docs/review.md"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-03T13:47:37Z"
+    updated: "2026-12-03T13:47:37Z"
+  - id: TASK-005
+    title: "Strengthen the tests that prove nothing"
+    description: "Several tests are tautological, mount the wrong router, or assert too little (RVW-7, RVW-8, RVW-9, RVW-10, RVW-12)."
+    artefact_type: test
+    sprint: null
+    priority: should
+    complexity: 1
+    traces:
+      implements: []
+      derives_from: [RVW-7, RVW-8, RVW-9, RVW-10, RVW-12]
+    acceptance_criteria: "Each flagged test asserts a real behaviour — storage tests cover wrong-shape JSON, and no test is tautological."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: review
+    origin_ref: "docs/review.md"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-03T13:47:37Z"
+    updated: "2026-12-03T13:47:37Z"
   # list of:
   # - id: TASK-NNN                       # Unique, never recycled
   #   title: ""                          # Short one-line title
