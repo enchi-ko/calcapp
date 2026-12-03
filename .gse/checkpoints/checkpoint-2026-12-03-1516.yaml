@@ -1,0 +1,52 @@
+# GSE-One Session Checkpoint
+# Created by /gse:pause. Read by /gse:resume.
+
+timestamp: "2026-12-03T15:16:50Z"
+user: "Enchi"
+last_task: "TASK-001"
+note: "Paused after TASK-001 (dates) — produced, 48/48 tests green, status review. Next in the user's reorder (1→5→2→3→4→6) is TASK-005 (strengthen the weak tests)."
+
+status_snapshot:
+  current_phase: "LC02"
+  current_sprint: 1
+  last_activity: "/gse:produce"
+  last_activity_timestamp: "2026-12-03T15:16:50Z"
+  health_score: 0.0
+
+backlog_sprint_snapshot:
+  tasks:
+    TASK-001:
+      status: review
+      complexity: 1
+      branch: gse/sprint-01/feat/date-validation
+    TASK-002:
+      status: planned
+      complexity: 1
+      branch: gse/sprint-01/feat/storage-guard
+    TASK-003:
+      status: planned
+      complexity: 1
+      branch: gse/sprint-01/feat/safe-expense-id
+    TASK-004:
+      status: planned
+      complexity: 1
+      branch: gse/sprint-01/feat/error-page
+    TASK-005:
+      status: planned
+      complexity: 1
+      branch: gse/sprint-01/test/stronger-tests
+    TASK-006:
+      status: planned
+      complexity: 2
+      branch: gse/sprint-01/feat/ui-polish
+
+git_state:
+  current_branch: "main"
+  head: "994a2372e3d70386df2bc373f74a656fead17755"
+  clean: true
+  worktrees:
+    - path: .worktrees/sprint-01-feat-date-validation
+      branch: gse/sprint-01/feat/date-validation
+      task: TASK-001
+      last_commit: "b8f43eb6c8529fe2616114379116cd81c07a52e0"
+      clean: true
