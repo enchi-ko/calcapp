@@ -1,0 +1,45 @@
+# Decision Journal
+
+<!-- Append DEC-NNN entries below. Gate/Inform: full format. Auto-tier: logged in decisions-auto.log. -->
+<!-- Target: .gse/decisions.md -->
+<!-- This is the AUTHORITATIVE format — spec §11 and activities reference this template. -->
+
+### DEC-001 — Working mode: Full
+
+- **Sprint:** 0
+- **Type:** scope-shaping
+- **Tier:** Gate
+- **Date:** 2026-12-03
+- **Decision:** Manage the CalcApp project in Full mode.
+- **Context:** First `/gse:go` on the project after HUG; no sprint defined yet. Complexity assessment ran over the 7 structural signals.
+- **Options considered:** (1) Full [recommended]; (2) Lightweight; (3) Discuss.
+- **Excluded alternative:** Micro mode — excluded because the project has a manifest, a git history and far more than two source files (triviality pre-filter of spec §14.3 Step 6.2 fails).
+- **Rationale:** CI/CD is present (`.github/workflows/ci.yml` + `Dockerfile`), an existing test suite (7 files) and several entry points — these trigger the Full rules (spec §14.3 Step 6.2, rules 2 and 3). The user confirmed Full.
+- **Consequences:** Now: more activities per sprint (COLLECT > ASSESS > PLAN > REQS > DESIGN > PREVIEW > TESTS > PRODUCE > REVIEW > DELIVER). 3 months: richer documentation, 8-dimension health, higher ceremony. 1 year: stronger traceability and review at the cost of more steps. Reversible: mode can be lowered later.
+- **Traces:** derives_from: []
+
+### DEC-002 — Fix development-tool vulnerabilities now
+
+- **Sprint:** 0
+- **Type:** behavioral
+- **Tier:** Gate
+- **Date:** 2026-12-03
+- **Decision:** Update the development tooling now, via a dedicated branch, to clear the reported vulnerabilities.
+- **Context:** `/gse:go` dependency audit (`npm audit`) reported 12 vulnerabilities (8 moderate, 1 high, 3 critical). Production dependencies were unaffected (0 vulnerabilities with `--omit=dev`).
+- **Options considered:** (1) Fix now [recommended]; (2) Later as its own small task; (3) Leave it; (4) Discuss.
+- **Rationale:** All affected packages are build/test tools (vitest, cross-spawn, minimatch, typescript-eslint, ws). The update stayed inside the pinned `package.json` ranges — only `package-lock.json` changed. Post-update: lint clean, 41/41 tests pass, build succeeds.
+- **Consequences:** Now: one short branch + merge (~18s install). 3 months: clean audit signal in CI. 1 year: no recurring alert noise. Reversible: lock file only.
+- **Traces:** derives_from: []
+
+### DEC-003 — Merge the dependency fix into main
+
+- **Sprint:** 0
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-03
+- **Decision:** Merge `fix/dev-tool-vulnerabilities` into `main` (fast-forward) and delete the branch.
+- **Context:** Merge strategy is an always-Gate category; the branch was green (lint, 41/41 tests, build).
+- **Options considered:** (1) Merge it [recommended]; (2) Keep it on the branch; (3) Discuss.
+- **Rationale:** A merge is the sanctioned path for finished work into the main line — direct commits to `main` are blocked by the guardrail except for record-only commits. Fast-forward keeps a single clean commit.
+- **Consequences:** Now: `main` advances one commit; 0 vulnerabilities. Reversible via `git revert`.
+- **Traces:** derives_from: []
