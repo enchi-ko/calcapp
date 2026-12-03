@@ -37,8 +37,8 @@ Rule of the course: **at least one change or one refusal per activity**. A Gate 
 
 | Gate | What GSE-One proposed | My answers to the 3 questions | My choice |
 |---|---|---|---|
-| Mode | | | |
-| Commit straight on `main` (guardrail) | | | |
+| Mode | Use the **Full** way of working: more steps per sprint, full documentation and reviews (recommended for this project because it has an automated CI pipeline and an existing test suite). | I understand it. If it were wrong, I'd lose time on extra steps I didn't really need. I would have chosen the same. | **Full** |
+| Commit straight on `main` (guardrail) | A direct commit to the main line was refused; GSE-One explained the "records-only" exception (project state, the dashboard, the ignore file may go on main, real work may not). | I understand it. If it were wrong, the main line would become messy and hard to follow. I would have chosen the same. | Keep work on branches; merge into the main line only when the tests are green. |
 
 ### Exercise — Plan the sprint
 
