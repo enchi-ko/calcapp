@@ -216,10 +216,10 @@ items:
     priority: should
     complexity: 1
     traces:
-      implements: [REQ-107]
+      implements: []
       derives_from: []
     acceptance_criteria: "Running test:coverage inside a task worktree reports the real coverage of the changed modules (not 0%); eslint does not scan or fail on .worktrees copies; the strategy's 80% coverage target becomes verifiable per task."
-    status: fixing
+    status: done
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -382,7 +382,7 @@ items:
       implements: [REQ-005, REQ-106, REQ-107]
       derives_from: [PLN-002]
     acceptance_criteria: "The dashboard offers a category filter (default: all categories); selecting one category shows only the matching expenses; the empty state adapts when nothing matches; the filter is keyboard-accessible and announced."
-    status: fixing
+    status: done
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -402,7 +402,7 @@ items:
       timestamp: "2026-12-04T14:15:00Z"
       pass_rate: 100
       code_coverage: null
-      summary: "117/117 tests pass (11 files); lint clean; build green. New TST-026..041. Coverage unmeasured in the task workspace (TASK-007 not yet merged)."
+      summary: "117/117 tests pass (11 files); lint clean; build green. New TST-044..041. Coverage unmeasured in the task workspace (TASK-007 not yet merged)."
     created: "2026-12-04T13:05:00Z"
     updated: "2026-12-04T14:15:00Z"
   - id: TASK-013

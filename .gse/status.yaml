@@ -268,9 +268,17 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-04T14:55:00Z"
     sprint: 2
     summarized: false
+  - axis: "quality_trends+workflow_health"
+    moment: "activity_close:/gse:fix (pass 2)"
+    observation: "skip — pass 2 cleared the remaining MEDIUMs (traceability/evidence): REQ-005 ACs numbered, TASK-007's false link removed (DEC-020), sprint-2 TSTs renumbered 044..060; two evidence items deferred with an explicit record. review_findings_open 0; all HIGH fixed."
+    evidence: "bf526d2; 121/121 tests; TASK-012/007 done, TASK-011 deferred"
+    severity: info
+    timestamp: "2026-12-04T15:05:00Z"
+    sprint: 2
+    summarized: false
 
 last_activity: "/gse:fix"              # e.g., /gse:produce
-last_activity_timestamp: "2026-12-04T14:55:00Z"            # ISO 8601 timestamp
+last_activity_timestamp: "2026-12-04T15:05:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -324,6 +332,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-04T14:55:00Z"
     sprint: 2
     notes: "FIX pass 1 (commit 7adf508) — all 5 HIGH fixed (permanent live region; TASK-011 re-opened; policy test; DA section; design/OQ-003) + 9 MEDIUM/LOW; META: 5 MEDIUM remain (RVW-146 AC numbering, 147 REQ-102 evidence, 148 coverage re-measure, 170 TASK-007 link, 174 TST collision). TASK-012/007 stay fixing; TASK-011 deferred."
+  - activity: /gse:fix
+    completed_at: "2026-12-04T15:05:00Z"
+    sprint: 2
+    notes: "FIX pass 2 (commit bf526d2) — RVW-146 (REQ-005 ACs numbered AC1..AC9), RVW-170 (TASK-007 link removed + DEC-020), RVW-174 (TSTs renumbered 044..060); RVW-147/148 deferred with record. TASK-012/007 → done; review_findings_open 0."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # reset at sprint-2 promotion
@@ -343,7 +355,7 @@ task_status_snapshot:                  # map TASK-id → status at the end of th
   TASK-013: delivered
 
 # Review findings counter (used by hooks)
-review_findings_open: 5
+review_findings_open: 0
 
 # /gse:audit history — appended by /gse:audit Step 6 after each audit execution.
 # Used for trend analysis (spec §14 Methodology Audit) and /gse:audit --auto cooldown checks.

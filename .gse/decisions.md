@@ -255,3 +255,17 @@
 - **Consequences:** Now: nothing changes in the running app; 4 pool tasks captured (TASK-015..018). 3 months: a coherent, branded UI. 1 year: a reusable style foundation — revisit with a Gate if a CSS framework or design system is ever introduced (a stack change).
 - **Reversibility:** Medium cost (a visual overhaul is hard to half-do).
 - **Traces:** derives_from: [REQ-105], decided_by: [TASK-015, TASK-016, TASK-017, TASK-018]
+
+### DEC-020 — TASK-007 (tooling) proceeds without a traced requirement, via the guardrail's Override path
+
+- **Sprint:** 2
+- **Type:** methodology-deviation
+- **Tier:** Gate
+- **Date:** 2026-12-04
+- **Decision:** Produce TASK-007 (the worktree coverage/lint fix) with **no** linked requirement, using the "No PRODUCE without REQS" Hard guardrail's **Override** exit. The earlier `implements: [REQ-107]` link is removed as a false trail.
+- **Context:** TASK-007 is pure tooling (`artefact_type: config`) with no user-facing behaviour; the guardrail requires a REQ traced to the task. During PRODUCE the task was linked to REQ-107 to satisfy the guardrail, but that relation is untrue — REQ-107 is the filter helper (RVW-170).
+- **Options considered:** (1) trace to a false REQ [rejected — the link was not true]; (2) **remove the link and record the guardrail Override** [chosen]; (3) author a dedicated tooling NFR [deferred — not warranted for a one-off config fix].
+- **Excluded alternative:** a dedicated tooling NFR — excluded: disproportionate for a local `.worktrees` exclude fix; revisit if tooling work becomes recurring.
+- **Rationale:** a tooling task legitimately has no user-facing requirement; the guardrail's designed exit is an explicit Override recorded as a DEC.
+- **Consequences:** Now: TASK-007 traces to no REQ (honest graph). 3 months: traceability stays accurate. 1 year: prefer a tooling NFR if such work recurs. Reversible: low.
+- **Traces:** derives_from: [RVW-170], decided_by: [TASK-007]

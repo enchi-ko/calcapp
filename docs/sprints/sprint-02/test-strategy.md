@@ -20,10 +20,10 @@ Carries over `docs/sprints/sprint-01/test-strategy.md`. **What changes:** one ne
 
 | Level | Share | This sprint |
 |-------|------:|-------------|
-| Unit (pure helpers) | 50 % | `filterByCategory` (TST-035..037) |
-| Integration (components) | 35 % | Home dashboard states (TST-026..034, 038..040) |
+| Unit (pure helpers) | 50 % | `filterByCategory` (TST-053..037) |
+| Integration (components) | 35 % | Home dashboard states (TST-044..034, 038..040) |
 | E2E | 10 % | none new (existing flows still run) |
-| Policy | 5 % | candidate: framework-free domain module (TST-041) |
+| Policy | 5 % | candidate: framework-free domain module (TST-059) |
 
 Coverage target: **80 % on changed code** (per config `testing.coverage.minimum: 60` as a floor). Every `must` REQ has at least one test.
 
@@ -31,37 +31,37 @@ Coverage target: **80 % on changed code** (per config `testing.coverage.minimum:
 
 | TST | Traces | Checks |
 |-----|--------|--------|
-| TST-026 | REQ-005 AC1 | Default "All": every expense listed newest-first; total = month total of all |
-| TST-027 | REQ-005 AC2 | Selecting a category shows only that category's rows |
-| TST-028 | REQ-005 AC3 | The month total equals the **filtered** category's current-month total |
-| TST-029 | REQ-005 AC4 | Empty category → "No expenses in {category}", total `0.00 €` |
-| TST-030 | REQ-005 AC4 (RQ-02) | Rows only outside the current month → rows listed, total `0.00 €` |
-| TST-031 | REQ-005 AC5 | Returning to **All** restores the full list + full total |
-| TST-032 | REQ-005 AC6 / RVW-138 | No stored expenses → "No expenses yet", and the filter is hidden |
-| TST-033 | REQ-005 AC7 / RVW-133 | Delete while filtered removes exactly that row and saves from the **full** list (carrying `unreadable` forward); filter unchanged |
-| TST-034 | REQ-005 AC8 / RVW-136 | The total is labelled **"Total this month"** |
+| TST-044 | REQ-005 AC1 | Default "All": every expense listed newest-first; total = month total of all |
+| TST-045 | REQ-005 AC2 | Selecting a category shows only that category's rows |
+| TST-046 | REQ-005 AC3 | The month total equals the **filtered** category's current-month total |
+| TST-047 | REQ-005 AC4 | Empty category → "No expenses in {category}", total `0.00 €` |
+| TST-048 | REQ-005 AC5 (RQ-02) | Rows only outside the current month → rows listed, total `0.00 €` |
+| TST-049 | REQ-005 AC6 | Returning to **All** restores the full list + full total |
+| TST-050 | REQ-005 AC8 / RVW-138 | No stored expenses → "No expenses yet", and the filter is hidden |
+| TST-051 | REQ-005 AC9 / RVW-133 | Delete while filtered removes exactly that row and saves from the **full** list (carrying `unreadable` forward); filter unchanged |
+| TST-052 | REQ-005 AC7 / RVW-136 | The total is labelled **"Total this month"** |
 
 ## Verification tests (from DESIGN)
 
 | TST | Traces | Checks |
 |-----|--------|--------|
-| TST-035 | DES-006 | `filterByCategory(rows, 'all')` returns all rows in order, as a copy (never mutates the input) |
-| TST-036 | DES-006 | `filterByCategory(rows, category)` returns exactly the matching rows |
-| TST-037 | DES-006 | `filterByCategory` preserves each row's `id` (the generic `<T extends ExpenseDraft>`) |
+| TST-053 | DES-006 | `filterByCategory(rows, 'all')` returns all rows in order, as a copy (never mutates the input) |
+| TST-054 | DES-006 | `filterByCategory(rows, category)` returns exactly the matching rows |
+| TST-055 | DES-006 | `filterByCategory` preserves each row's `id` (the generic `<T extends ExpenseDraft>`) |
 
 ## Accessibility tests (from REQ-106)
 
 | TST | Traces | Checks |
 |-----|--------|--------|
-| TST-038 | REQ-106 AC1 | The control has a programmatic label naming it as the category filter |
-| TST-039 | REQ-106 AC2 | The control is keyboard-operable and has a visible focus ring |
-| TST-040 | REQ-106 AC4 / RVW-137 | A **permanently-mounted** `role="status"` region announces normal, empty and post-delete outcomes |
+| TST-056 | REQ-106 AC1 | The control has a programmatic label naming it as the category filter |
+| TST-057 | REQ-106 AC2 | The control is keyboard-operable and has a visible focus ring |
+| TST-058 | REQ-106 AC4 / RVW-137 | A **permanently-mounted** `role="status"` region announces normal, empty and post-delete outcomes |
 
 ## Candidate policy test (Inform-tier proposal)
 
 | TST | Traces | Enforces |
 |-----|--------|----------|
-| TST-041 | DES-006, RVW-132 | `src/expense.ts` + `src/money.ts` (the domain modules) import neither React nor `src/storage.ts` — the framework-free boundary. Tool: a **static source scan with a negative control** (no new dependency; the earlier claim of `ts-arch`/`dependency-cruiser` was wrong — RVW-166). **Accepted 2026-12-04.** |
+| TST-059 | DES-006, RVW-132 | `src/expense.ts` + `src/money.ts` (the domain modules) import neither React nor `src/storage.ts` — the framework-free boundary. Tool: a **static source scan with a negative control** (no new dependency; the earlier claim of `ts-arch`/`dependency-cruiser` was wrong — RVW-166). **Accepted 2026-12-04.** |
 
 ## Test data management
 
@@ -69,7 +69,7 @@ Pure builders (no shared fixtures); `localStorage` cleared between tests (existi
 
 ## Rationale
 
-ATDD fits: each REQ-005 acceptance criterion is a user-visible behaviour that is cheap to express as a failing test first. The filter logic is pure (fast, deterministic unit tests), and the dashboard interactions map cleanly onto Testing Library. The month-vs-all-time scope split is the highest-risk area (RVW-136/137), so it is covered by explicit tests (TST-028/030/034).
+ATDD fits: each REQ-005 acceptance criterion is a user-visible behaviour that is cheap to express as a failing test first. The filter logic is pure (fast, deterministic unit tests), and the dashboard interactions map cleanly onto Testing Library. The month-vs-all-time scope split is the highest-risk area (RVW-136/137), so it is covered by explicit tests (TST-046/030/034).
 
 **Alternative considered:** test-after (write the filter, then tests). Excluded: the sprint's whole point is a small, well-understood behaviour where a failing-first test is quick and catches the scope mistakes. *Now:* slightly slower start. *3 months:* no difference. *1 year:* no difference.
 

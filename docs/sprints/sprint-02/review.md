@@ -29,7 +29,7 @@ gse:
 ### RVW-142 [HIGH] — The `role="status"` announcement region is not permanently mounted
 - **perspectives:** architect, requirements-analyst, test-strategist, code-reviewer, ux-advocate
 - **location:** `src/pages/Home.tsx` (the `notice !== '' ? … : hasFiltered ? … : null` ternary)
-- **finding:** REQ-106 AC4 / DES-008 / RVW-137 require a **permanently-mounted** `role="status"` region "never re-rendered with its text inline". The region only mounts *after* the first filter change, inserted with its text already inside — exactly the anti-pattern the file's own `notice` effect (lines 35–42) documents and works around. Screen readers do not reliably announce a live region created with content, so the **first** filter change may be silent. TST-040 passes only because it queries the region *after* the change. (Later changes update the existing node and are announced.)
+- **finding:** REQ-106 AC4 / DES-008 / RVW-137 require a **permanently-mounted** `role="status"` region "never re-rendered with its text inline". The region only mounts *after* the first filter change, inserted with its text already inside — exactly the anti-pattern the file's own `notice` effect (lines 35–42) documents and works around. Screen readers do not reliably announce a live region created with content, so the **first** filter change may be silent. TST-058 passes only because it queries the region *after* the change. (Later changes update the existing node and are announced.)
 - **fix:** render one `role="status"` region from the first render (empty text), and update its text via state — reusing the inject-after-mount pattern already used for `notice`.
 - **task:** TASK-012 · **status:** open
 
@@ -42,25 +42,25 @@ gse:
 - **fix:** keep the load notice and the filter announcement as independent live regions (or compose the text) so both can update.
 - **task:** TASK-012 · **status:** open
 
-### RVW-144 [MEDIUM] — TST-040 does not actually validate REQ-106 AC4 (false coverage)
+### RVW-144 [MEDIUM] — TST-058 does not actually validate REQ-106 AC4 (false coverage)
 - **perspectives:** requirements-analyst, test-strategist
-- **location:** `tests/category-filter.test.tsx` (TST-040 / TST-040b)
+- **location:** `tests/category-filter.test.tsx` (TST-058 / TST-058b)
 - **finding:** the AC names three announced outcomes (normal, empty, **post-delete**) on a **permanently-mounted** region. The test covers normal and empty only and never asserts the region exists *before* any interaction — so the suite pins the opposite (TST-013 asserts the region is absent initially) while passing.
 - **fix:** assert the `role="status"` region exists on the dashboard before interaction (fails today → drives RVW-142), and add a test that deletes the last row of an active category and expects the status text to change.
 - **task:** TASK-012 · **status:** open
 
 ### RVW-145 [MEDIUM] — REQ-106 AC3 (not-colour-only) has no test and no declared TST
 - **perspective:** test-strategist
-- **location:** `test-strategy.md` (TST-038..040 cover AC1/AC2/AC4); REQ-106 AC3 is `must`.
+- **location:** `test-strategy.md` (TST-056..040 cover AC1/AC2/AC4); REQ-106 AC3 is `must`.
 - **finding:** a `must` acceptance criterion is unverified.
 - **fix:** add a cheap deterministic test asserting the selection and result are conveyed by text (option text + the status region), not colour alone.
 - **task:** TASK-012 · **status:** open
 
 ### RVW-146 [MEDIUM] — Test-strategy acceptance-criterion ordinals do not resolve against REQ-005
 - **perspectives:** requirements-analyst, code-reviewer
-- **location:** `test-strategy.md` TST-026..034 vs `reqs.md` REQ-005 (AC list is unnumbered, 9 ACs)
-- **finding:** the strategy labels AC1–AC8 with a **duplicate AC4** and a one-off shift (TST-031→"AC5"…TST-034→"AC8"), so the AC↔TST mapping does not uniquely resolve.
-- **fix:** number REQ-005's ACs explicitly and re-point TST-029..034 to the correct ordinals.
+- **location:** `test-strategy.md` TST-044..034 vs `reqs.md` REQ-005 (AC list is unnumbered, 9 ACs)
+- **finding:** the strategy labels AC1–AC8 with a **duplicate AC4** and a one-off shift (TST-049→"AC5"…TST-052→"AC8"), so the AC↔TST mapping does not uniquely resolve.
+- **fix:** number REQ-005's ACs explicitly and re-point TST-047..034 to the correct ordinals.
 - **task:** TASK-012 (traceability) · **status:** open
 
 ### RVW-147 [MEDIUM] — REQ-102 AC2 is uncovered, and TASK-011 is `done` with its criterion unmet
@@ -87,12 +87,12 @@ gse:
 | RVW-152 | LOW | the empty-category sentence is rendered twice (status region **and** the visible `<p>`) | TASK-012 | author the copy once |
 | RVW-153 | LOW | `hasFiltered` is derivable state that never resets and can leave conflicting messages (list "No expenses yet" vs status "No expenses in {filter}") | TASK-012 | drop it once the region is permanent (RVW-142) |
 | RVW-154 | LOW | `renderDashboard()` + the `stored` fixture are duplicated between `Home.test.tsx` and `category-filter.test.tsx` | TASK-012 | move to `tests/table-helpers.ts` |
-| RVW-155 | LOW | TST-033 does not exercise the "carry `unreadable` forward" clause it declares | TASK-012 | seed an unreadable row, or trim the clause and cite `storage.test.ts` |
-| RVW-156 | LOW | TST-038 is shallow (only asserts the control is in the document) | TASK-012 | assert the associated `<label>` text explicitly |
+| RVW-155 | LOW | TST-051 does not exercise the "carry `unreadable` forward" clause it declares | TASK-012 | seed an unreadable row, or trim the clause and cite `storage.test.ts` |
+| RVW-156 | LOW | TST-056 is shallow (only asserts the control is in the document) | TASK-012 | assert the associated `<label>` text explicitly |
 | RVW-157 | LOW | the table `<caption>` ("Expenses, newest first") does not name the active filter | TASK-012 | include the filter in the caption |
 | RVW-158 | LOW | focus is lost when the last row of a filtered category is deleted (table unmounts) | TASK-012 | move focus to the empty message or the filter control |
 | RVW-159 | LOW | the announcement reports the row count but not the updated month total | TASK-012 | append the scoped total to the announcement |
-| RVW-160 | LOW | TST-039 checks programmatic focus, not keyboard *change*; the `:focus-visible` clause is jsdom-unverifiable | TASK-012 | change via keyboard; move the focus-ring clause to a manual/visual pass |
+| RVW-160 | LOW | TST-057 checks programmatic focus, not keyboard *change*; the `:focus-visible` clause is jsdom-unverifiable | TASK-012 | change via keyboard; move the focus-ring clause to a manual/visual pass |
 | RVW-161 | LOW | `design.md` carries a stale "Inform-tier" bullet contradicting DES-008, and `reqs.md` still shows **OQ-003 `pending`** | process | fix the bullet; mark OQ-003 resolved per the Open-Questions invariant |
 
 ## AI Integrity Findings (Devil's Advocate, P16)
@@ -105,7 +105,7 @@ gse:
 
 ### RVW-163 [HIGH] — Approved design/preview assert behaviour the shipped code contradicts
 - **finding:** `design.md` DES-008 and `preview.md` say the announcement region is **permanently mounted** / the "same mechanism as the skipped-rows notice"; the code mounts it conditionally with text inline. Both artefacts remain `status: approved`, so the REQ-106 AC4 → DES-008 → code chain still points at a false statement.
-- **fix:** fix the code per RVW-142 and re-run TST-040; then reconcile the two approved documents. · **task:** TASK-012 · **status:** open
+- **fix:** fix the code per RVW-142 and re-run TST-058; then reconcile the two approved documents. · **task:** TASK-012 · **status:** open
 
 ### RVW-164 [HIGH] — The review claimed a Devil's-Advocate pass but left its section empty
 - **finding:** `review.md` said "see the Devil's Advocate section" while that section was empty — a claimed integrity check that had not run: the most dangerous shape of false confidence.
@@ -115,7 +115,7 @@ gse:
 - **finding:** the header said "21 — HIGH 1 · MEDIUM 7 · LOW 13"; the body held 20 (MEDIUM 6), and RVW-142 listed five perspectives, not six.
 - **fix:** corrected above (32 = 5/11/16 across both passes). · **task:** process · **status:** fixed
 
-### RVW-166 [HIGH] — TST-041 policy test gives false assurance and misstates its tooling
+### RVW-166 [HIGH] — TST-059 policy test gives false assurance and misstates its tooling
 - **finding:** (a) the hand-rolled regex misses side-effect/dynamic/multi-line imports; (b) `expense.ts` has **no imports**, so it passes vacuously; (c) `test-strategy.md` claims enforcement by `ts-arch`/`dependency-cruiser`, which was never built. A green test that cannot fail on the named hazard — the "green-but-hollow" pattern this project's own custom checks forbid.
 - **fix:** adopt the declared tool or extend the scan (side-effect + dynamic + multi-line) and add a **negative fixture** proving it fails; correct the `Tool:` line. · **task:** TASK-012 · **status:** open
 
@@ -135,7 +135,7 @@ gse:
 ### RVW-171 [LOW] — `plan.yaml` records a branch that does not exist
 - **finding:** TASK-011 `branch: gse/sprint-02/test/http-smoke` (plan) has no matching branch; backlog says `null`. · **fix:** reconcile branch fields at produce time. · **task:** TASK-011 · **status:** open
 
-### RVW-172 [LOW] — TST-032 is satisfiable without the feature it claims to pin
+### RVW-172 [LOW] — TST-050 is satisfiable without the feature it claims to pin
 - **finding:** with no filter implemented `queryByRole('combobox')` is trivially null, so this test passed before the feature existed (the "1 passed" of the RED run). · **fix:** assert the positive side (with an expense, the combobox **is** present). · **task:** TASK-012 · **status:** open
 
 ### RVW-173 [LOW] — `review_findings_open: 0` while 16 findings are open
@@ -144,7 +144,7 @@ gse:
 **What genuinely holds (checked, not assumed):** `DEC-018`/`DEC-019` carry explicit excluded alternatives (P8 satisfied); `filterByCategory` is pure, non-mutating, correctly generic; `handleDelete` writes from the full list with `report.unreadable` carried forward (REQ-101/RVW-133 honoured in code); the `worktree-coverage` fix is real.
 
 ### RVW-174 [MEDIUM] — TST IDs collide between sprint 1 and sprint 2
-- **finding:** sprint 2 declares TST-026..041, but sprint 1 already used TST-030, TST-031 and TST-040..TST-043 (`tests/expense.test.ts`). Six IDs are ambiguous across sprints, breaking project-wide TST traceability.
+- **finding:** sprint 2 declares TST-044..041, but sprint 1 already used TST-048, TST-049 and TST-058..TST-043 (`tests/expense.test.ts`). Six IDs are ambiguous across sprints, breaking project-wide TST traceability.
 - **fix:** renumber sprint 2's block to a free range (e.g. TST-044..059) across `test-strategy.md`, the test files, the campaign report and this review. · **task:** TASK-012 · **status:** open
 
 ## Fix pass — 2026-12-04
@@ -152,9 +152,9 @@ gse:
 Commit `7adf508` on `gse/sprint-02/feat/category-filter` (code + tests); record/artefact fixes alongside.
 
 **Fixed**
-- **RVW-142 (HIGH)** — one `role="status"` region now mounted permanently; its text updates via state. Regression check TST-040 asserts the region exists *before* any interaction (it failed before the fix).
+- **RVW-142 (HIGH)** — one `role="status"` region now mounted permanently; its text updates via state. Regression check TST-058 asserts the region exists *before* any interaction (it failed before the fix).
 - **RVW-143** — the filter change now updates the live text even while a load notice exists (single region, latest-event text).
-- **RVW-144** — TST-040 pins permanence; TST-040c asserts the post-delete announcement.
+- **RVW-144** — TST-058 pins permanence; TST-058c asserts the post-delete announcement.
 - **RVW-145** — TST-060 covers REQ-106 AC3 (selection/result conveyed by text).
 - **RVW-149** — the filter value is guarded by `isCategory` (no unchecked cast).
 - **RVW-150 / RVW-166 (HIGH)** — the policy test scans static/side-effect/dynamic imports across **both** domain modules and carries a **negative control**; the strategy's bogus `ts-arch` claim is corrected.
@@ -164,12 +164,16 @@ Commit `7adf508` on `gse/sprint-02/feat/category-filter` (code + tests); record/
 - **RVW-163 (HIGH) / RVW-168** — the stale `design.md` bullet corrected; **OQ-003 marked resolved** in `reqs.md`.
 - **RVW-164 (HIGH) / RVW-165** — this section populated; totals corrected (the devil's advocate caught the miscount).
 - **RVW-167** — deleting the last row resets the filter so the message and the announcement agree.
-- **RVW-172** — TST-032b adds the positive assertion.
+- **RVW-172** — TST-050b adds the positive assertion.
 
-**Still open (tracked, non-blocking)**
-- **RVW-146 (MEDIUM)** — REQ-005 ACs not yet renumbered.
-- **RVW-147 (MEDIUM)** — REQ-102 AC2 manual evidence (deferred to the user's browser run).
-- **RVW-148 (MEDIUM)** — REQ-107 coverage to be re-measured after TASK-007 merges into integration.
-- **RVW-174 (MEDIUM)** — TST ID collision (renumber needed).
-- LOW: RVW-151, 154, 155, 156, 158, 159, 160, 169, 171, 173.
+**Fixed in pass 2 (2026-12-04)**
+- **RVW-146 (MEDIUM)** — REQ-005 acceptance criteria numbered **AC1..AC9**; the strategy's TST→AC references and the test comments re-pointed to match.
+- **RVW-170 (MEDIUM)** — TASK-007's false `implements: [REQ-107]` link removed; the guardrail Override recorded as **DEC-020**.
+- **RVW-174 (MEDIUM)** — sprint 2's TST block renumbered to **TST-044..060** (sprint 1's IDs untouched).
+
+**Accepted / deferred (with an explicit record)**
+- **RVW-147 (MEDIUM)** — REQ-102 AC2 (served-build http check) deferred: TASK-011 is `deferred`, its manual record reads `pending`, and no artefact claims it passed. The automated fallback path is TST-016.
+- **RVW-148 (MEDIUM)** — REQ-107 coverage on the integrated filter branch to be re-measured at DELIVER (after TASK-007 merges) — recorded in the campaign report.
+
+**Still open (LOW, tracked, non-blocking):** RVW-151, 154, 155, 156, 158, 159, 160, 169, 171, 173.
 

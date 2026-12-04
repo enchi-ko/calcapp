@@ -41,15 +41,15 @@ Requirements below cover the one code task in the sprint. The other three tasks 
 - **Description:** As the app user, I want to narrow the dashboard list to a single category, so that I can review one kind of spending without the rest.
 - **Context:** today the dashboard lists every stored expense (`src/pages/Home.tsx`) newest-first, with a month total for the current calendar month (`monthTotal` in `src/money.ts`). The filter narrows both the list and the month total; the existing list/scope split (list = all rows, total = current month) is unchanged.
 - **Acceptance criteria:**
-  - **Given** the dashboard with the filter on **All** (the default), **when** it renders, **then** every stored expense is listed newest-first and the total is the current-month total of all expenses (unchanged behaviour).
-  - **Given** the filter is set to one category, **when** the list renders, **then** only expenses of that category appear.
-  - **Given** the filter is set to one category, **when** the total renders, **then** it is the current calendar month's total for that category **only**.
-  - **Given** the filter is set to a category with no expenses in the list at all, **when** the list renders, **then** the dashboard shows a message that names the category (e.g. "No expenses in Food" — list scope: the list is all-time, only the total is month-scoped) and the total reads `0.00 €`.
-  - **Given** a category has rows, but none dated in the current month, **when** the filter is on that category, **then** the list shows those older rows and the total reads `0.00 €` (no empty message — the list is not empty).
-  - **Given** a category filter is active, **when** the user returns the filter to **All**, **then** all expenses and the full month total reappear.
-  - **Given** a filtered list shows rows from an earlier month, **when** the total renders, **then** its label names its scope (**"Total this month"**), so the month-only total is not read as the list total (RVW-136).
-  - **Given** there are no stored expenses at all, **when** the dashboard renders, **then** the existing "No expenses yet" empty state is shown, whatever the filter is.
-  - **Given** a filtered view, **when** the user deletes a row, **then** the row is removed from the list and from storage and the view stays on the same category (no data loss — REQ-101 holds).
+  - **AC1 (Given):** the dashboard with the filter on **All** (the default), **when** it renders, **then** every stored expense is listed newest-first and the total is the current-month total of all expenses (unchanged behaviour).
+  - **AC2 (Given):** the filter is set to one category, **when** the list renders, **then** only expenses of that category appear.
+  - **AC3 (Given):** the filter is set to one category, **when** the total renders, **then** it is the current calendar month's total for that category **only**.
+  - **AC4 (Given):** the filter is set to a category with no expenses in the list at all, **when** the list renders, **then** the dashboard shows a message that names the category (e.g. "No expenses in Food" — list scope: the list is all-time, only the total is month-scoped) and the total reads `0.00 €`.
+  - **AC5 (Given):** a category has rows, but none dated in the current month, **when** the filter is on that category, **then** the list shows those older rows and the total reads `0.00 €` (no empty message — the list is not empty).
+  - **AC6 (Given):** a category filter is active, **when** the user returns the filter to **All**, **then** all expenses and the full month total reappear.
+  - **AC7 (Given):** a filtered list shows rows from an earlier month, **when** the total renders, **then** its label names its scope (**"Total this month"**), so the month-only total is not read as the list total (RVW-136).
+  - **AC8 (Given):** there are no stored expenses at all, **when** the dashboard renders, **then** the existing "No expenses yet" empty state is shown, whatever the filter is.
+  - **AC9 (Given):** a filtered view, **when** the user deletes a row, **then** the row is removed from the list and from storage and the view stays on the same category (no data loss — REQ-101 holds).
 - **Open questions:** OQ-002 (control form), OQ-003 (persistence of the selection).
 - **Traces:** derives_from: [TASK-012]
 

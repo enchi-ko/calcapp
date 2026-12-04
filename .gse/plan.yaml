@@ -62,8 +62,11 @@ workflow:
     - activity: review
       completed_at: "2026-12-04T14:40:00Z"
       notes: "6 perspectives + devil's advocate (isolated) — 32 findings (5 HIGH, 11 MEDIUM, 16 LOW); TASK-012/007/011 → fixing; FIX inserted."
-  active: fix
-  pending: [deliver]
+    - activity: fix
+      completed_at: "2026-12-04T15:05:00Z"
+      notes: "FIX passes 1+2 — all 5 HIGH fixed + 12 MEDIUM/LOW (live region permanent; policy test real; ACs numbered; TSTs renumbered; TASK-007 link fixed); 2 MEDIUM deferred with record (RVW-147/148); TASK-012/007 → done; TASK-011 deferred."
+  active: deliver
+  pending: []
   skipped: []
 
 coherence:
