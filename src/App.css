@@ -15,3 +15,72 @@ body {
   margin: 0 auto;
   padding: 2rem 1rem;
 }
+
+/* Keyboard focus must stay visible (REQ-105). */
+:focus-visible {
+  outline: 2px solid #14417a;
+  outline-offset: 2px;
+}
+
+/* Messages: icon + bold text + colour — never colour alone (REQ-105 / TST-018). */
+.alert,
+.notice {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  padding: 0.75rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+.alert--error {
+  background: #fdecea;
+  border-color: #e0a3a0;
+  color: #8a1c14;
+}
+
+.notice {
+  background: #eef4fd;
+  border-color: #a9c3e8;
+  color: #14417a;
+}
+
+.alert strong,
+.notice strong {
+  font-weight: 700;
+}
+
+/* Expense list: a readable table that wraps at narrow widths (REQ-105). */
+.expenses {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin-top: 1rem;
+}
+
+.expenses th,
+.expenses td {
+  text-align: left;
+  padding: 0.5rem;
+  border-bottom: 1px solid #ddd;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.expenses th {
+  border-bottom: 2px solid #bbb;
+}
+
+/* Narrow screens: tighten spacing; the table wraps instead of scrolling sideways. */
+@media (max-width: 480px) {
+  .app {
+    padding: 1rem 0.75rem;
+  }
+
+  .expenses th,
+  .expenses td {
+    padding: 0.35rem;
+    font-size: 0.9rem;
+  }
+}

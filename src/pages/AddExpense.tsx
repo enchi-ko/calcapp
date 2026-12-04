@@ -54,8 +54,9 @@ export default function AddExpense() {
     <main className="app">
       <h1>Add Expense</h1>
       {saveError !== null && (
-        <p role="alert" tabIndex={-1} ref={alertRef} key={attempt}>
-          {saveError}
+        <p className="alert alert--error" role="alert" tabIndex={-1} ref={alertRef} key={attempt}>
+          <span aria-hidden="true">⚠️</span>
+          <strong>{saveError}</strong>
         </p>
       )}
       <ExpenseForm onAdd={handleAdd} />
