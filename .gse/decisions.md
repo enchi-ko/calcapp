@@ -199,3 +199,16 @@
 - **Rationale:** the category is chosen from a fixed `<select>`, so a user cannot produce a variant; the only source is hand-edited or legacy storage, where a value that is not exactly known is better treated as malformed (and surfaced via the notice) than silently coerced.
 - **Consequences:** Now: a stored `"food"` row is skipped and counted — visible via the notice, never silently coerced. 3 months: consistent with the strict read guard; no legacy normalisation needed at this size. 1 year: revisit if the category input ever becomes free-text. Reversible: low cost (a trim/case-fold is a small change).
 - **Traces:** derives_from: [REQ-001], decided_by: [TASK-008, RVW-029]
+
+### DEC-016 — A large list must still work correctly (no speed target)
+
+- **Sprint:** 1
+- **Type:** non-functional
+- **Tier:** Inform
+- **Date:** 2026-12-04
+- **Decision:** Cover **correctness at ~1,000 expenses** (load, total, render) with one cheap check. **No performance/speed target** is set this sprint.
+- **Context:** the quality checklist accepted *"no performance target this round"* but never stated that a large list still **loads, totals and renders**; TASK-009 surfaced that gap.
+- **Options considered:** (1) accept & note — no code; (2) **prove correctness at 1,000** [chosen]; (3) set an explicit maximum and warn/refuse beyond it.
+- **Rationale:** a correctness guarantee at a realistic ceiling is cheap and catches "it crashes / loses rows / totals wrong" without committing to a speed budget the app does not need yet.
+- **Consequences:** Now: ~0.7 s added to the suite (one 1,000-row render). 3 months: confidence the list holds at realistic use. 1 year: a baseline to grow a real speed budget on. Reversible: low cost.
+- **Traces:** derives_from: [REQ-101, REQ-105], decided_by: [TASK-009]
