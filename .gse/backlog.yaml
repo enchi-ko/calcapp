@@ -15,15 +15,15 @@ items:
       implements: []
       derives_from: [RVW-3, RVW-4]
     acceptance_criteria: "A date with surrounding spaces is stored trimmed; a non-ISO date is rejected with a field message; every stored expense contributes to the correct month total."
-    status: review
+    status: done
     requires_review: true
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-04T12:15:00Z"
     origin: review
     origin_ref: "docs/review.md"
     git:
       branch: "gse/sprint-01/feat/date-validation"
-      branch_status: active
+      branch_status: merged
       worktree: ".worktrees/sprint-01-feat-date-validation"
       worktree_status: active
       last_commit: "2026-12-03T15:25:00Z"
@@ -83,15 +83,15 @@ items:
       implements: []
       derives_from: [RVW-6]
     acceptance_criteria: "Submitting works when crypto.randomUUID is unavailable (fallback path), and the generated id is still unique within the list."
-    status: review
+    status: done
     requires_review: true
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-04T12:15:00Z"
     origin: review
     origin_ref: "docs/review.md"
     git:
       branch: "gse/sprint-01/feat/safe-expense-id"
-      branch_status: active
+      branch_status: merged
       worktree: ".worktrees/sprint-01-feat-safe-expense-id"
       worktree_status: active
       last_commit: "2026-12-04T11:59:00Z"
@@ -117,15 +117,15 @@ items:
       implements: []
       derives_from: [RVW-11]
     acceptance_criteria: "Visiting an unknown path shows a friendly error page with a link home, never a blank page."
-    status: review
+    status: done
     requires_review: true
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-04T12:15:00Z"
     origin: review
     origin_ref: "docs/review.md"
     git:
       branch: "gse/sprint-01/feat/error-page"
-      branch_status: active
+      branch_status: merged
       worktree: ".worktrees/sprint-01-feat-error-page"
       worktree_status: active
       last_commit: "2026-12-04T12:00:00Z"
@@ -151,15 +151,15 @@ items:
       implements: []
       derives_from: [RVW-7, RVW-8, RVW-9, RVW-10, RVW-12]
     acceptance_criteria: "Each flagged test asserts a real behaviour — storage tests cover wrong-shape JSON, and no test is tautological."
-    status: review
+    status: done
     requires_review: true
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-04T12:15:00Z"
     origin: review
     origin_ref: "docs/review.md"
     git:
       branch: "gse/sprint-01/test/stronger-tests"
-      branch_status: active
+      branch_status: merged
       worktree: ".worktrees/sprint-01-test-stronger-tests"
       worktree_status: active
       last_commit: "2026-12-03T16:40:00Z"
@@ -185,15 +185,15 @@ items:
       implements: [REQ-105]
       derives_from: [DES-005]
     acceptance_criteria: "At a 375px-wide viewport the dashboard and the messages wrap with no horizontal scroll and no clipped text; each alert/notice uses an icon plus bold text plus colour (never colour alone); keyboard focus is visible."
-    status: review
+    status: done
     requires_review: true
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-04T12:15:00Z"
     origin: user
     origin_ref: "preview feedback"
     git:
       branch: "gse/sprint-01/feat/ui-polish"
-      branch_status: active
+      branch_status: merged
       worktree: ".worktrees/sprint-01-feat-ui-polish"
       worktree_status: active
       last_commit: "2026-12-04T12:01:00Z"
