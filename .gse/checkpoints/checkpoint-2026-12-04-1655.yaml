@@ -1,0 +1,748 @@
+# GSE-One checkpoint — 2026-12-04T15:27:51Z
+# Saved by /gse:pause. Resume with /gse:resume.
+
+# --- status.yaml ---
+# GSE-One Project Status
+# Auto-maintained by the GSE-One agent. Do not edit manually.
+# Schema aligned with current spec (see VERSION file at repository root)
+
+gse_version: "0.93.5"                   # filled by /gse:hug from VERSION registry at project init
+current_sprint: 3                      # incremented by /gse:plan --strategic at sprint promotion
+current_phase: LC03                    # LC00 | LC01 | LC02 | LC03 — LC03: sprint 3 delivered (v0.4) + compounded
+
+# Session pause state (set by /gse:pause, cleared by /gse:resume)
+session_paused: false                  # true between /gse:pause and /gse:resume
+pause_checkpoint: ""                   # filename of the active checkpoint (stale day-2 checkpoint superseded)
+# plan_status removed in v0.20.1 — use .gse/plan.yaml `status` field instead
+# (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
+
+health:
+  score: 8.8                           # Composite score 0-10 (at delivery)
+  dimensions:
+    requirements_coverage: 8           # REQ-102 AC2 deferred (manual check)
+    test_pass_rate: 10                 # 121/121 green at delivery
+    design_debt: 9                     # stale artefacts corrected; low remaining debt
+    review_findings: 8                 # all HIGH fixed; MEDIUMs fixed or deferred with record
+    complexity_budget: 10              # 5/5, not over
+    traceability: 9                    # ACs numbered, TSTs renumbered, link corrected
+    git_hygiene: 9                     # sprint branches delivered+cleaned; one stale sprint-1 docs branch
+    ai_integrity: 7                    # DA caught real issues earlier; remaining LOWs tracked
+  last_computed: "2026-12-04T16:45:00Z"  # ISO 8601 timestamp
+
+# (Sprint complexity budget lives in plan.yaml.budget, per gse-orchestrator.md Sprint Plan
+# Maintenance. Micro mode — no plan.yaml — has no budget by design.
+# A top-level `complexity:` block was previously declared here but had no writer; retired in v0.52.0.)
+
+# P16 pushback detection — see spec P16 for increment/reset rules
+# Incremented: Gate decision accepted without modification, single-word confirmation of artefact
+# Reset to 0: user selects Discuss, asks why, modifies proposal, rejects option, or checkpoint triggers
+# Writes go through tools/counters.py (incr/reset) — never hand-edit (see counters_last_write below)
+consecutive_acceptances: 2             # primary counter — triggers pushback at threshold (beginner=3, intermediate=5, expert=8)
+pushback_dismissed: 0                  # times user chose "Everything looks good" — if >=2, suppress for rest of sprint
+
+# P16 root-cause discipline — see spec P16 "Root-Cause Discipline before patching" for rules
+# Incremented: patch applied but symptom persists (user reports again, or evidence test still fails)
+# Reset to 0: user confirms resolution, symptom explicitly changes, or new sprint promotion
+# Writes go through tools/counters.py (incr/reset) — never hand-edit
+fix_attempts_on_current_symptom: 0     # triggers devil-advocate escalation at threshold (beginner=2, intermediate=3, expert=4)
+
+# Deterministic integrity-counter ledger (P15/P16) — stamped by tools/counters.py on every
+# incr/reset of the three counters above. `counters.py health` compares it against
+# activity_history to flag >= 5 transitions without any counter write (backstop, run at go/resume).
+counters_last_write: "2026-12-04T13:56:19.362957Z"                # ISO 8601 — last integrity-counter write by counters.py
+
+# P6 scope reconciliation — recorded at start of creator activities (produce, task)
+# Used at closure to compute `git diff --name-status <sha>..HEAD` and detect scope drift
+# Cleared at activity closure; empty when not in a creator activity
+activity_start_sha: ""                 # cleared at closure — TASK-007 producer activity
+
+# P14 coach agent — pedagogy-axis history (spec P14 + agents/coach.md)
+# Each entry records a preamble offered by the coach and the user's response.
+# Used to respect `not-interested` (permanent suppress) and `not-now` (activity-scoped).
+# Persists across /gse:pause / /gse:resume.
+learning_preambles:                     # list of { topic, offered_at, sprint, response, lrn_ref, timestamp }
+  - topic: "collect-before-planning"
+    offered_at: "2026-12-03T13:44:47Z"
+    sprint: 0
+    response: "quick"
+    lrn_ref: LRN-001
+    timestamp: "2026-12-03T13:44:47Z"
+  - topic: "red-green-commits"
+    offered_at: "2026-12-03T15:20:00Z"
+    sprint: 1
+    response: "deep"
+    lrn_ref: LRN-002
+    timestamp: "2026-12-03T15:20:00Z"
+
+# P14 coach agent — inferred-gap ledger (only populated if coach.proactive_gap_detection: true)
+# Running record of friction patterns the coach observes during the sprint (pedagogy axis).
+# Reviewed at /gse:compound Axe 3; may seed new learning_goals with user consent.
+detected_gaps: []                      # list of { concept, source, occurrences, last_seen, addressed_by_lrn }
+
+# Coach agent — profile-calibration axis (persistent drift signals)
+# Accumulates observations where the user's behavior diverges from the declared HUG profile
+# (e.g., declared beginner but consistently skips explanations; declared autonomous but asks
+# for Gate on every low-risk decision). Debounced across sessions to avoid over-reacting.
+# Reviewed at /gse:compound Axe 3; may propose /gse:hug --update with user consent.
+profile_drift_signals: {}              # map of { dimension → { observations: int, last_seen, direction, evidence: [] } }
+
+# Coach agent — cross-sprint workflow-axes ledger (persistent)
+# Accumulates observations from the 7 workflow-monitoring axes
+# (sprint_velocity, workflow_health, quality_trends, engagement_pattern,
+#  process_deviation, sustainability, profile_calibration) throughout
+# the project's lifetime. Required by trend-based axes (quality_trends,
+# sprint_velocity, sustainability) that need ≥ 3 sprints of history.
+# At each sprint close, /gse:compound Axe 2 summarizes raw observations
+# into condensed trend entries (but does NOT purge them) — this keeps
+# the ledger bounded in size while preserving historical signal.
+workflow_observations:                 # list of { axis, moment, observation, evidence, severity, timestamp, sprint, summarized: bool }
+  - axis: pedagogy
+    moment: "activity_start:/gse:collect"
+    observation: "Proposed a quick overview — why inventory precedes planning (matches 'Agile workflows' goal); user accepted (quick)."
+    evidence: "coach propose → user chose option 1 (Quick overview)"
+    severity: info
+    timestamp: "2026-12-03T13:44:47Z"
+    sprint: 0
+    summarized: false
+  - axis: "profile_calibration+sprint_velocity+workflow_health+quality_trends+engagement_pattern+process_deviation+sustainability"
+    moment: "activity_start:/gse:collect"
+    observation: "skip — workflow axes (2-8) not activated at activity start; no sprint history yet (baseline)"
+    evidence: "coach skip block"
+    severity: info
+    timestamp: "2026-12-03T13:44:47Z"
+    sprint: 0
+    summarized: false
+  - axis: pedagogy
+    moment: "/gse:pause"
+    observation: "Proposed a deep session on red→green commits + corrective commits (matches 'Git and version control'); user accepted (deep)."
+    evidence: "coach propose → user chose option 2 (Deep session)"
+    severity: info
+    timestamp: "2026-12-03T15:20:00Z"
+    sprint: 1
+    summarized: false
+  - axis: sustainability
+    moment: "/gse:pause"
+    observation: "Session ran end-to-end (9 activities) in one sitting; advised splitting the remaining 5 tasks across 2-3 shorter sessions."
+    evidence: "coach advise (severity low); sprint 1 = 7 pts, 1 delivered"
+    severity: low
+    timestamp: "2026-12-03T15:20:00Z"
+    sprint: 1
+    summarized: false
+  - axis: "sprint_velocity+quality_trends+workflow_health+process_deviation+profile_calibration+engagement_pattern"
+    moment: "/gse:pause"
+    observation: "skip — insufficient history / healthy signals (no deviations, no acceptance drift)"
+    evidence: "coach skip blocks"
+    severity: info
+    timestamp: "2026-12-03T15:20:00Z"
+    sprint: 1
+    summarized: false
+  - axis: workflow_health
+    moment: "/gse:go after recovery check"
+    observation: "Worktree isolation silently breaks two quality checks — coverage and lint never see the task worktree, so per-task evidence is weaker than it looks."
+    evidence: "TASK-001 + TASK-005 test_evidence.code_coverage null despite 48/48 and 41/41 pass; coverage reports 0% inside .worktrees/**; eslint does not ignore .worktrees; config coverage.minimum 60 unverifiable per task"
+    severity: medium
+    timestamp: "2026-12-04T09:06:06Z"
+    sprint: 1
+    summarized: false
+  - axis: workflow_health
+    moment: "/gse:go after recovery check"
+    observation: "Git hygiene loose ends left open at the last pause — one unmerged `docs/sprint-01-measurements` branch and two lingering merged chore branches."
+    evidence: "docs/sprint-01-measurements not merged to main; chore/gse-one and chore/gse-update still present; git.cleanup_on_deliver true will sweep the merged ones at deliver"
+    severity: low
+    timestamp: "2026-12-04T09:06:06Z"
+    sprint: 1
+    summarized: false
+  - axis: "profile_calibration+sprint_velocity+quality_trends+engagement_pattern+process_deviation+sustainability"
+    moment: "/gse:go after recovery check"
+    observation: "skip — no drift, no ≥3-sprint history, sprint 1 all evidence passing, counters healthy, no deviations; sustainability already advised at last pause"
+    evidence: "coach skip block"
+    severity: info
+    timestamp: "2026-12-04T09:06:06Z"
+    sprint: 1
+    summarized: false
+  - axis: workflow_health
+    moment: "/gse:go after recovery check"
+    observation: "Orchestrator cursor lagged the task board: status.yaml/plan.yaml last written mid-TASK-002 while backlog+git show TASK-002 done/merged, TASK-003/004/006 produced (review), TASK-008/009 done, TASK-007 added. Resynced cursor; stale day-2 pause checkpoint superseded and cleared."
+    evidence: "backlog.yaml updated_at 2026-12-04T12:01 vs status.yaml 2026-12-03T15:42; review.md on main stale vs review commits on integration"
+    severity: medium
+    timestamp: "2026-12-04T12:15:00Z"
+    sprint: 1
+    summarized: false
+  - axis: workflow_health
+    moment: "/gse:go after recovery check"
+    observation: "Cursor drift recurred after DELIVER+COMPOUND: status.yaml.last_activity was /gse:go@12:15 while activity_history held deliver@12:20 and compound@12:35, and plan.yaml.workflow.active stayed 'review' with budget.consumed=2 against a completed 7/7 sprint."
+    evidence: "status.yaml vs activity_history; plan.yaml.workflow.active=review, pending=[review,deliver], budget.consumed=2; v0.2 tagged. Resynced this /gse:go (workflow→completed, budget 7/7)."
+    severity: medium
+    timestamp: "2026-12-04T12:59:45Z"
+    sprint: 1
+    summarized: false
+  - axis: workflow_health
+    moment: "/gse:go after recovery check"
+    observation: "Git-hygiene leftovers changed state at delivery: docs/sprint-01-measurements (one unmerged commit, not an ancestor of main) was neither merged nor swept, and cleanup_on_deliver did not remove the two merged chore/* branches (worktrees were cleaned, branches were not)."
+    evidence: "docs/sprint-01-measurements @7b1a611 (docs/tracking.md +5/-5) not in main; chore/gse-one, chore/gse-update merged yet still present; git worktree list shows only the main tree."
+    severity: low
+    timestamp: "2026-12-04T12:59:45Z"
+    sprint: 1
+    summarized: false
+  - axis: "profile_calibration+sprint_velocity+quality_trends+engagement_pattern+process_deviation+sustainability"
+    moment: "/gse:go after recovery check"
+    observation: "skip (decision: clean) — no profile drift, 1 sprint of history (need >=3 for trends), 100% test pass-rate with all findings resolved, no acceptance drift, every LC02 activity ran, sprint 1 = 7 pts over 2 days within spec §8."
+    evidence: "coach skip block; profile_drift_signals{} empty; counters consecutive_acceptances=0, pushback_dismissed=0"
+    severity: info
+    timestamp: "2026-12-04T12:59:45Z"
+    sprint: 1
+    summarized: false
+  - axis: workflow_health
+    moment: "sprint promotion (/gse:plan --strategic)"
+    observation: "Sprint 1 recorded 38 review findings (2 HIGH) but FIX never ran as its own activity — no `fix` entry between review and deliver, the fixes live in review.md 'Fix pass' blocks, and every TASK jumped straight to done with no `fixing` intermediate."
+    evidence: "plan.yaml.workflow.completed had no `fix`; review.md carries two 'Fix pass' blocks (RVW-027..038, RVW-039..065); backlog TASKs at done with no reviewed/fixing state."
+    severity: medium
+    timestamp: "2026-12-04T13:05:00Z"
+    sprint: 2
+    summarized: false
+  - axis: sprint_velocity
+    moment: "sprint promotion (/gse:plan --strategic)"
+    observation: "No velocity trend computable (1 sprint). Sprint 1's plan grew 5→7 pts mid-sprint (+2 preview feedback) with ~4 pts of ad-hoc work outside the plan; sprint 2's pool was 3 pts of infra/verification debt with no feature goal — addressed once sprint-2 intent is set."
+    evidence: "sprint 1 plan 5→7 (scope_changes: preview-feedback +2), consumed 7/7; ad-hoc TASK-007/008/009 ≈4 pts; pool 3 pts, all debt; ASSESS 'feature goal undefined'."
+    severity: low
+    timestamp: "2026-12-04T13:05:00Z"
+    sprint: 2
+    summarized: false
+  - axis: quality_trends
+    moment: "sprint promotion (/gse:plan --strategic)"
+    observation: "skip — insufficient history (1 sprint; need >=3). Baseline recorded: 100% pass rate every task, 38 findings (2 HIGH + 15 MEDIUM + 21 LOW) all resolved, both HIGH caught pre-delivery. Revisit at sprint-3 close."
+    evidence: "coach skip block"
+    severity: info
+    timestamp: "2026-12-04T13:05:00Z"
+    sprint: 2
+    summarized: false
+  - axis: sustainability
+    moment: "sprint promotion (/gse:plan --strategic)"
+    observation: "skip — no new signal. Sprint 1 = 7 pts over ~1.5 days within spec §8; the single-sitting advice from the last /gse:pause stands (reused as history); sprint 2's small pool is not a sustainability risk."
+    evidence: "coach skip block"
+    severity: info
+    timestamp: "2026-12-04T13:05:00Z"
+    sprint: 2
+    summarized: false
+  - axis: "workflow_health+process_deviation"
+    moment: "activity_close:/gse:produce (TASK-007)"
+    observation: "skip — clean first production: guardrails handled (REQ-107 linked to the tooling task), no scope drift (2 files, both aligned), 100/100 tests, coverage now measurable at 98.01 % inside the workspace."
+    evidence: "git diff 98fa5f8..HEAD = eslint.config.js + vite.config.ts, both traced REQ-107; plan budget 1/5 consumed"
+    severity: info
+    timestamp: "2026-12-04T14:12:00Z"
+    sprint: 2
+    summarized: false
+  - axis: "workflow_health+process_deviation"
+    moment: "activity_close:/gse:produce (TASK-012)"
+    observation: "skip — clean ATDD production: acceptance tests written and seen failing first (12 red), code made them green; scope aligned (final commit range traced REQ-005/106/107); one acceptance-test mechanics revision confined to its own test commit; coverage still unmeasurable in the workspace until TASK-007 merges."
+    evidence: "117/117 tests; git diff 98fa5f8..HEAD traced to REQ-005/106/107; eslint clean; tsc+build green."
+    severity: info
+    timestamp: "2026-12-04T14:15:00Z"
+    sprint: 2
+    summarized: false
+  - axis: "workflow_health+process_deviation"
+    moment: "activity_close:/gse:produce (TASK-010)"
+    observation: "skip — clean test-task production: one file (TST-021), scope aligned, 101/101 green."
+    evidence: "1 file changed; trace REQ-002"
+    severity: info
+    timestamp: "2026-12-04T14:19:00Z"
+    sprint: 2
+    summarized: false
+  - axis: "process_deviation+quality_trends"
+    moment: "activity_close:/gse:produce (TASK-011)"
+    observation: "advise — TASK-011 is a manual browser check the agent cannot run; recorded evidence status: skipped with the procedure + the automated equivalent (TST-016). Watch at REVIEW/DELIVER: one sprint task carries unperformed human evidence."
+    evidence: "test-reports/TST-025-manual.md result: pending; TST-016 passes"
+    severity: low
+    timestamp: "2026-12-04T14:24:00Z"
+    sprint: 2
+    summarized: false
+  - axis: "quality_trends+workflow_health+engagement_pattern"
+    moment: "activity_close:/gse:review"
+    observation: "advise — first review of sprint 2 surfaced 5 HIGH + 11 MEDIUM, notably a must-REQ a11y outcome not truly met (RVW-142), a state-integrity violation (TASK-011 done on skipped evidence, RVW-162), and a false-assurance policy test (RVW-166). The standard review and the devil's advocate disagreed on severity for two items — evidence that adversarial review adds signal. Action: FIX before DELIVER."
+    evidence: "review.md — 32 findings; review_findings_open 16; TASK-011 done→fixing"
+    severity: medium
+    timestamp: "2026-12-04T14:40:00Z"
+    sprint: 2
+    summarized: false
+  - axis: "quality_trends+engagement_pattern"
+    moment: "activity_close:/gse:fix"
+    observation: "advise — the review caught two must-requirement gaps the produce phase missed (a11y region, policy-test false assurance) and the devil's advocate caught the review's own miscount — the layered review is earning its keep. Remaining items are traceability/evidence, not correctness."
+    evidence: "5 HIGH fixed (7adf508); review_findings_open 16→5; 121/121 tests"
+    severity: low
+    timestamp: "2026-12-04T14:55:00Z"
+    sprint: 2
+    summarized: false
+  - axis: "quality_trends+workflow_health"
+    moment: "activity_close:/gse:fix (pass 2)"
+    observation: "skip — pass 2 cleared the remaining MEDIUMs (traceability/evidence): REQ-005 ACs numbered, TASK-007's false link removed (DEC-020), sprint-2 TSTs renumbered 044..060; two evidence items deferred with an explicit record. review_findings_open 0; all HIGH fixed."
+    evidence: "bf526d2; 121/121 tests; TASK-012/007 done, TASK-011 deferred"
+    severity: info
+    timestamp: "2026-12-04T15:05:00Z"
+    sprint: 2
+    summarized: false
+  - axis: "workflow_health+quality_trends+process_deviation+sprint_velocity+sustainability+engagement_pattern+profile_calibration"
+    moment: "sprint_close (/gse:compound Axe 2)"
+    observation: "summarized — sprint 2 signal: 90 % of planned points delivered (1 deferred manual check); 32 review findings, all HIGH fixed in 2 passes; two must-requirement gaps escaped to REVIEW (a11y region, hollow policy test); one state-integrity violation. Trend: review is catching real defects the produce phase misses; quality signal improving but traceability/state hygiene lag."
+    evidence: "review.md (32 findings) · plan-summary.md outcome metrics · RVW-142/162/166"
+    severity: medium
+    timestamp: "2026-12-04T15:35:00Z"
+    sprint: 2
+    summarized: true
+
+last_activity: "/gse:integrate"         # e.g., /gse:produce
+last_activity_timestamp: "2026-12-04T16:52:00Z"            # ISO 8601 timestamp
+
+# Per-activity completion history (appended by orchestrator at each transition).
+# Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
+# Scoped to the current sprint — reset when `/gse:plan --strategic` creates a new sprint.
+activity_history:                      # list of { activity, completed_at, sprint, notes } — scoped to sprint 3
+
+# Sprint 3 history (sprint 2 archived in docs/sprints/sprint-02/plan-summary.md)
+  - activity: /gse:collect
+    completed_at: "2026-12-04T16:00:00Z"
+    sprint: 3
+    notes: "Sprint-3 inventory — 12 src files, 11 test files, 2.3 KB plain CSS, 3 deps; backlog compacted (13 shipped TASKs → backlog-archive.yaml)."
+  - activity: /gse:assess
+    completed_at: "2026-12-04T16:03:00Z"
+    sprint: 3
+    notes: "Gap analysis — the DEC-019 UI direction is uncovered on all four counts (tokens, layout, mobile targets, dark mode)."
+  - activity: /gse:plan
+    completed_at: "2026-12-04T16:06:00Z"
+    sprint: 3
+    notes: "Sprint 3 opened (PLN-003) — 4 UI tasks, 6/10 points; foundation → layout → mobile → dark mode."
+  - activity: /gse:reqs
+    completed_at: "2026-12-04T15:45:00Z"
+    sprint: 3
+    notes: "REQ-108..113 approved; quality pass applied (RQ-06..21)."
+  - activity: /gse:design
+    completed_at: "2026-12-04T15:50:00Z"
+    sprint: 3
+    notes: "DES-009..015 approved."
+  - activity: /gse:preview
+    completed_at: "2026-12-04T15:52:00Z"
+    sprint: 3
+    notes: "Static mockup approved (light + dark, contrast AA)."
+  - activity: /gse:tests
+    completed_at: "2026-12-04T15:54:00Z"
+    sprint: 3
+    notes: "TST-061..077 approved; honest split."
+  - activity: /gse:produce
+    completed_at: "2026-12-04T16:02:00Z"
+    sprint: 3
+    notes: "4 tasks produced; 157/157 tests; budget 6/6."
+  - activity: /gse:review
+    completed_at: "2026-12-04T16:12:00Z"
+    sprint: 3
+    notes: "6 perspectives + devil's advocate — 13 findings (2 HIGH, 6 MEDIUM, 5 LOW) + 15 AI-integrity; security clean."
+  - activity: /gse:fix
+    completed_at: "2026-12-04T16:20:00Z"
+    sprint: 3
+    notes: "All HIGH + MEDIUM fixed + DA findings (RVW-180..206); 173/173 tests."
+  - activity: /gse:deliver
+    completed_at: "2026-12-04T16:35:00Z"
+    sprint: 3
+    notes: "Sprint 3 delivered to main — 4 UI tasks, v0.4 tagged and pushed; branches/worktrees cleaned; plan completed; manual checks TST-074/075 passed."
+  - activity: /gse:compound
+    completed_at: "2026-12-04T16:45:00Z"
+    sprint: 3
+    notes: "Capitalization — 3 axes. Axe 2: 8 observations → 5 themes (test honesty, review self-governance, artefact authority, decision traceability, branch ordering) → local export. Axe 3: competency map + LRN-005 proposed."
+  - activity: /gse:integrate
+    completed_at: "2026-12-04T16:52:00Z"
+    sprint: 3
+    notes: "Routed sprint-3 capitalisation — Axe 1: 2 review checks + TASK-020/021/022 (ARIA roles, mirror direction, CSP); Axe 2: local export; Axe 3: LRN-005 written. Sprint cycle complete."
+sessions_without_progress: 0           # reset at sprint-2 promotion
+task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume
+  TASK-001: done
+  TASK-002: done
+  TASK-003: done
+  TASK-004: done
+  TASK-005: done
+  TASK-006: done
+  TASK-007: planned
+  TASK-008: done
+  TASK-009: done
+  TASK-010: planned
+  TASK-011: planned
+  TASK-012: planned
+  TASK-013: delivered
+
+# Review findings counter (used by hooks)
+review_findings_open: 0
+
+# /gse:audit history — appended by /gse:audit Step 6 after each audit execution.
+# Used for trend analysis (spec §14 Methodology Audit) and /gse:audit --auto cooldown checks.
+# Capped at last 20 entries; older entries are summarized per audit.md Step 6.
+audit_history: []                      # list of { timestamp, trigger, findings_total, findings_applied, findings_deferred, report_ref }
+
+# --- plan.yaml ---
+# GSE-One Sprint Plan
+# Created by /gse:plan --strategic. Maintained by orchestrator throughout sprint.
+# Target: .gse/plan.yaml
+
+version: 1
+id: PLN-003
+sprint: 3
+mode: full
+status: completed
+goal: "Give CalcApp its 'calm & focused' look — sage accent, header bar + cards, phone-friendly targets, and dark mode (DEC-019)."
+
+tasks:
+  - id: TASK-015
+    order: 1
+    complexity: 2
+    branch: gse/sprint-03/docs/ui-foundation
+  - id: TASK-016
+    order: 2
+    complexity: 2
+    branch: gse/sprint-03/feat/header-cards
+  - id: TASK-017
+    order: 3
+    complexity: 1
+    branch: gse/sprint-03/feat/mobile-touches
+  - id: TASK-018
+    order: 4
+    complexity: 1
+    branch: gse/sprint-03/feat/dark-mode
+
+budget:
+  total: 6
+  consumed: 6
+  remaining: 0
+
+workflow:
+  expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
+  completed:
+    - activity: collect
+      completed_at: "2026-12-04T16:00:00Z"
+      notes: "Sprint-3 inventory — 12 src files, 11 test files, 2.3 KB plain CSS, 3 deps; backlog compacted (13 shipped TASKs → backlog-archive.yaml)."
+    - activity: assess
+      completed_at: "2026-12-04T16:03:00Z"
+      notes: "Gap analysis — the whole DEC-019 UI direction is UNCOVERED (no design system, no header/cards, no mobile targets, no dark mode). Four pool tasks close it."
+    - activity: plan
+      completed_at: "2026-12-04T16:06:00Z"
+      notes: "Sprint 3 opened — 4 UI tasks, 6/10 points; order: foundation → layout → mobile → dark mode."
+    - activity: reqs
+      completed_at: "2026-12-04T15:45:00Z"
+      approximate: true
+      notes: "REQ-108..113 approved (tokens, header+cards, phone targets, dark mode, contrast, no-new-dependency); quality pass applied (RQ-06..21: table semantics preserved, color-scheme, control-border contrast, AC4 narrowed, priorities aligned)."
+    - activity: design
+      completed_at: "2026-12-04T15:50:00Z"
+      notes: "DES-009..015 approved — tokens + dark override, header in Layout, phone card = table row, contrast via token mirror + computed test, color-scheme, error page excluded."
+    - activity: preview
+      completed_at: "2026-12-04T15:52:00Z"
+      approximate: true
+      notes: "Static mockup approved (docs/sprints/sprint-03/preview.html) — light + dark shown; measured contrast all AA."
+    - activity: tests
+      completed_at: "2026-12-04T15:54:00Z"
+      notes: "Test strategy approved — TST-061..077; honest split (contrast computed, CSS scans, 2 manual checks)."
+    - activity: produce
+      completed_at: "2026-12-04T16:02:00Z"
+      notes: "4 tasks produced — tokens+contrast (TASK-015), header+cards (TASK-016), mobile targets (TASK-017), dark mode (TASK-018); 157/157 tests, lint+build green; budget 6/6."
+    - activity: review
+      completed_at: "2026-12-04T16:12:00Z"
+      notes: "6 perspectives + devil's advocate — 13 findings (2 HIGH, 6 MEDIUM, 5 LOW); security clean."
+    - activity: fix
+      completed_at: "2026-12-04T16:20:00Z"
+      notes: "All HIGH + MEDIUM fixed (link token, mirror↔CSS drift guard, dark card edges, type scale, quiet Delete, deps test, honest semantics claim); 172/172 tests."
+    - activity: deliver
+      completed_at: "2026-12-04T16:30:00Z"
+      notes: "Sprint 3 delivered to main — 4 UI tasks, v0.4 tagged; branches/worktrees cleaned; plan completed."
+  active: null
+  pending: []
+  skipped: []
+
+coherence:
+  last_evaluated: "2026-12-04T16:06:00Z"
+  scope_changes: []
+  alerts: []
+
+risks:
+  - description: "A visual overhaul touches every screen at once; a mid-sprint change of direction is expensive to unwind."
+    likelihood: medium
+    mitigation: "PREVIEW the palette + layout before any code (DEC-019 direction is fixed), and land the foundation (tokens) before the components that consume it."
+  - description: "Dark mode can break contrast and the 'never colour alone' rule for status messages."
+    likelihood: medium
+    mitigation: "Build both themes on the same tokens; re-run the message tests; check contrast in both themes."
+
+created: "2026-12-04T16:06:00Z"
+updated: "2026-12-04T16:06:00Z"
+
+# --- backlog.yaml ---
+# GSE-One Unified Backlog
+# Single source of truth for all work items (TASK).
+# Items are either in the pool (sprint: null) or assigned to a sprint.
+# Git state is tracked per-TASK — no separate worktree tracking file.
+
+items:
+  - id: TASK-011
+    title: "Run the http-build manual smoke check (TST-025, REQ-102 AC2)"
+    description: "TST-025 is recorded but unperformed: serve the production build over plain http, add an expense, and confirm no error is thrown end-to-end (the id fallback covers the secure-context gap). Needs a real browser — human evidence for REQ-102 AC2."
+    artefact_type: test
+    sprint: 2
+    priority: could
+    complexity: 1
+    traces:
+      implements: [REQ-102]
+      derives_from: []
+    acceptance_criteria: "The production build served over http lets a user add an expense with no thrown error end-to-end; the check is recorded as performed in test-reports/TST-025-manual.md."
+    status: deferred
+    requires_review: false
+    delivered_at: null
+    completed_at: "2026-12-04T14:24:00Z"
+    origin: advisor
+    origin_ref: "compound sprint 1 technical debt (TST-025)"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    test_evidence:
+      status: skipped
+      campaign_ref: "docs/sprints/sprint-02/test-reports/TST-025-manual.md"
+      timestamp: "2026-12-04T14:24:00Z"
+      pass_rate: null
+      code_coverage: null
+      summary: "Manual browser check prepared (production build served over http at localhost:3000); pending a user run. Automated equivalent TST-016 passes."
+    created: "2026-12-04T12:59:45Z"
+    updated: "2026-12-04T14:24:00Z"
+  - id: TASK-015
+    title: "UI refresh — design foundation (calm/sage style guide + dark-mode tokens)"
+    description: "Define the reusable style foundation for the calm & focused direction: a sage-green accent on soft neutrals; a spacing scale and a type scale; one deliberate look for buttons, inputs, cards and headings; and dark-mode colour tokens that follow the OS preference. Source: UI planning session 2026-12-04 (DEC-019)."
+    artefact_type: design
+    sprint: 3
+    priority: must
+    complexity: 2
+    traces:
+      implements: [REQ-108, REQ-112]
+      derives_from: [DEC-019]
+    acceptance_criteria: "A written style guide (palette, spacing, type, component styles) plus colour tokens used by the app; a dark theme driven by prefers-color-scheme; both themes meet the contrast the current UI meets."
+    status: delivered
+    requires_review: true
+    delivered_at: "2026-12-04T16:30:00Z"
+    completed_at: null
+    origin: user
+    origin_ref: "UI planning session 2026-12-04 (DEC-019)"
+    git:
+      branch: "gse/sprint-03/docs/ui-foundation"
+      branch_status: deleted
+      worktree: ".worktrees/sprint-03-docs-ui-foundation"
+      worktree_status: removed
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-04T13:56:00Z"
+    updated: "2026-12-04T13:56:00Z"
+  - id: TASK-016
+    title: "UI refresh — header bar + card layout"
+    description: "Apply the layout direction (DEC-019): a slim top bar carrying the app name and the Dashboard/Add nav, and content grouped into soft rounded cards (a total card and an expenses card) on both pages. Keeps the existing routes and behaviour."
+    artefact_type: code
+    sprint: 3
+    priority: must
+    complexity: 2
+    traces:
+      implements: [REQ-109]
+      derives_from: [DEC-019, TASK-015]
+    acceptance_criteria: "Both pages show the header bar + card layout; nav still moves between Dashboard and Add; no layout regression at 375px (no horizontal scroll, no clipped text)."
+    status: delivered
+    requires_review: true
+    delivered_at: "2026-12-04T16:30:00Z"
+    completed_at: null
+    origin: user
+    origin_ref: "UI planning session 2026-12-04 (DEC-019)"
+    git:
+      branch: "gse/sprint-03/feat/header-cards"
+      branch_status: deleted
+      worktree: ".worktrees/sprint-03-feat-header-cards"
+      worktree_status: removed
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-04T13:56:00Z"
+    updated: "2026-12-04T13:56:00Z"
+  - id: TASK-017
+    title: "UI refresh — mobile touches (tappable cards, ≥44px targets)"
+    description: "Mobile ergonomics from DEC-019: make each expense row a full tappable card (including an easy-to-hit Delete), and enlarge the nav links to ≥44px tap targets. Applies on phones; desktop stays calm."
+    artefact_type: code
+    sprint: 3
+    priority: must
+    complexity: 1
+    traces:
+      implements: [REQ-110]
+      derives_from: [DEC-019, TASK-016]
+    acceptance_criteria: "On a phone, each expense row is a single tappable card and Delete is easy to hit; nav links are at least 44px tall; keyboard focus stays visible."
+    status: delivered
+    requires_review: true
+    delivered_at: "2026-12-04T16:30:00Z"
+    completed_at: null
+    origin: user
+    origin_ref: "UI planning session 2026-12-04 (DEC-019)"
+    git:
+      branch: "gse/sprint-03/feat/mobile-touches"
+      branch_status: deleted
+      worktree: ".worktrees/sprint-03-feat-mobile-touches"
+      worktree_status: removed
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-04T13:56:00Z"
+    updated: "2026-12-04T13:56:00Z"
+  - id: TASK-018
+    title: "UI refresh — dark mode following the OS setting"
+    description: "Add a dark theme built on the TASK-015 colour tokens, activated by prefers-color-scheme: dark, so the app follows the phone/OS setting. No manual toggle this round."
+    artefact_type: code
+    sprint: 3
+    priority: must
+    complexity: 1
+    traces:
+      implements: [REQ-111, REQ-112]
+      derives_from: [DEC-019, TASK-015]
+    acceptance_criteria: "With the OS in dark mode the app renders a readable dark theme; with light mode it renders the light theme; status messages keep icon + bold + colour (never colour alone)."
+    status: delivered
+    requires_review: true
+    delivered_at: "2026-12-04T16:30:00Z"
+    completed_at: null
+    origin: user
+    origin_ref: "UI planning session 2026-12-04 (DEC-019)"
+    git:
+      branch: "gse/sprint-03/feat/dark-mode"
+      branch_status: deleted
+      worktree: ".worktrees/sprint-03-feat-dark-mode"
+      worktree_status: removed
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-04T13:56:00Z"
+    updated: "2026-12-04T13:56:00Z"
+  - id: TASK-019
+    title: "Record coverage for the filter change (REQ-107 AC3)"
+    description: "Re-run test:coverage on the integrated branch (TASK-007 now merged) and record the number in TASK-012's test_evidence.code_coverage, closing REQ-107 AC3. Deferred at sprint-2 delivery because coverage was unmeasurable inside the feature worktree (RVW-148)."
+    artefact_type: test
+    sprint: null
+    priority: should
+    complexity: 1
+    traces:
+      implements: [REQ-107]
+      derives_from: [RVW-148]
+    acceptance_criteria: "Coverage of the filter's changed code is recorded and is at or above 80%."
+    status: open
+    requires_review: false
+    delivered_at: null
+    completed_at: null
+    origin: advisor
+    origin_ref: "compound sprint 2 technical debt (RVW-148)"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-04T15:35:00Z"
+    updated: "2026-12-04T15:35:00Z"
+  - id: TASK-020
+    title: "Restore table semantics in the phone expense view"
+    description: "At <=600px the table is displayed as blocks, which drops the implicit table/row/cell ARIA roles and hides the header row, so a screen reader loses the row/column context. Restore it (explicit roles or a list view that keeps labels) and cover it in the manual 375px check."
+    artefact_type: code
+    sprint: null
+    priority: should
+    complexity: 2
+    traces:
+      implements: [REQ-110]
+      derives_from: [RVW-186]
+    acceptance_criteria: "On a phone, a screen reader announces each expense's amount, category and date with their labels; the desktop table is unchanged."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: advisor
+    origin_ref: "compound sprint 3 technical debt (DES-014 / RVW-186)"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-04T16:50:00Z"
+    updated: "2026-12-04T16:50:00Z"
+  - id: TASK-021
+    title: "Guard the mirror-to-CSS direction of the token drift check"
+    description: "TST-063d compares the values the mirror declares against App.css, but a colour token declared in App.css and missing from src/theme.ts is not detected. Extend the check so both directions fail."
+    artefact_type: test
+    sprint: null
+    priority: could
+    complexity: 1
+    traces:
+      implements: [REQ-112]
+      derives_from: [RVW-193]
+    acceptance_criteria: "Adding a --color-* token to App.css without mirroring it in theme.ts fails the suite, with a negative control."
+    status: open
+    requires_review: false
+    delivered_at: null
+    completed_at: null
+    origin: advisor
+    origin_ref: "compound sprint 3 technical debt (RVW-193)"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-04T16:50:00Z"
+    updated: "2026-12-04T16:50:00Z"
+  - id: TASK-022
+    title: "Add a Content-Security-Policy meta tag for the static build"
+    description: "GitHub Pages cannot send response headers, so the deployed app has no CSP. A meta http-equiv Content-Security-Policy is weaker but free defence-in-depth for a static app with no third-party origins. Traces the Sprint 1 security note RVW-018."
+    artefact_type: config
+    sprint: null
+    priority: could
+    complexity: 1
+    traces:
+      implements: []
+      derives_from: [RVW-018]
+    acceptance_criteria: "The built index.html carries a restrictive CSP meta tag; the app still loads, routes and saves expenses with no console violations."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: advisor
+    origin_ref: "sprint 3 review security note (RVW-018 carry-over)"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-04T16:50:00Z"
+    updated: "2026-12-04T16:50:00Z"
+  # list of:
+  # - id: TASK-NNN                       # Unique, never recycled
+  #   title: ""                          # Short one-line title
+  #   description: ""                    # Optional longer description (distinct from title)
+  #   artefact_type: code                # code | requirement | design | test | doc | config | import | spike
+  #   sprint: null                       # null = pool (unplanned), integer = assigned to sprint
+  #   priority: must                     # must | should | could
+  #   complexity: null                   # integer points (P10 unit), null if unestimated
+  #   traces:
+  #     implements: []                   # requirements this task implements [REQ-NNN, ...]
+  #     derives_from: []                 # design/intent this task derives from [DES-NNN, INT-NNN, ...]
+  #   acceptance_criteria: ""            # User-visible success definition
+  #   status: open                       # open | planned | in-progress | review | reviewed | fixing | done | delivered | deferred
+  #   requires_review: true              # set false for complexity <= 1 OR --no-review OR spikes
+  #   origin: plan | review | collect | user | import | ad-hoc | advisor
+  #   git:
+  #     branch: null                     # e.g., gse/sprint-01/feat/auth
+  #     branch_status: null              # null | planned | active | merged | deleted
+  #     worktree: null                   # e.g., .worktrees/sprint-01-feat-auth
+  #     worktree_status: null            # null | active | removed
+  #   test_evidence:
+  #     status: absent                   # absent | pass | fail | skipped
