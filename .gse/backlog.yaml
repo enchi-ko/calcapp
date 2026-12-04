@@ -241,6 +241,33 @@ items:
     github_issue: null
     created: "2026-12-04T09:20:00Z"
     updated: "2026-12-04T11:20:00Z"
+  - id: TASK-009
+    title: "Prove the app still works at ~1,000 expenses"
+    description: "The app loads every saved expense into memory and renders it as a list; nothing covered behaviour at scale. One cheap correctness-at-size check: 1,000 rows still load, total correctly, and render. No speed target (DEC-016)."
+    artefact_type: test
+    sprint: null
+    priority: should
+    complexity: 1
+    traces:
+      implements: [REQ-101, REQ-105]
+      derives_from: []
+    acceptance_criteria: "With 1,000 saved expenses, the app loads them back, computes the correct month total, and renders the dashboard without crashing."
+    status: done
+    requires_review: false
+    delivered_at: null
+    completed_at: "2026-12-04T11:32:00Z"
+    origin: user
+    origin_ref: "user request 2026-12-04 (scale edge case)"
+    git:
+      branch: "gse/sprint-01/test/scale"
+      branch_status: active
+      worktree: ".worktrees/sprint-01-test-scale"
+      worktree_status: active
+      last_commit: "2026-12-04T11:32:00Z"
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-04T11:32:00Z"
+    updated: "2026-12-04T11:32:00Z"
   # list of:
   # - id: TASK-NNN                       # Unique, never recycled
   #   title: ""                          # Short one-line title
