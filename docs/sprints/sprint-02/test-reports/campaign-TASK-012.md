@@ -22,9 +22,9 @@ gse:
 
 | File | TSTs | Covers |
 |------|------|--------|
-| `tests/category-filter.test.tsx` | TST-026..034, 038..040 | the filter's acceptance criteria + accessibility |
-| `tests/expense.test.ts` (added) | TST-035..037 | the pure `filterByCategory` helper |
-| `tests/policy.test.ts` | TST-041 | domain boundary: `expense.ts` imports neither React nor storage |
+| `tests/category-filter.test.tsx` | TST-044..034, 038..040 | the filter's acceptance criteria + accessibility |
+| `tests/expense.test.ts` (added) | TST-053..037 | the pure `filterByCategory` helper |
+| `tests/policy.test.ts` | TST-059 | domain boundary: `expense.ts` imports neither React nor storage |
 
 Updated (label change, RVW-136): `tests/Home.test.tsx`, `tests/AddExpense.test.tsx`, `tests/scale.test.tsx` — `Total:` → `Total this month:`.
 
