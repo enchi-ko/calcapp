@@ -2,6 +2,7 @@ import { createBrowserRouter, Link, Outlet, RouterProvider } from 'react-router'
 import Home from './pages/Home'
 import AddExpense from './pages/AddExpense'
 import ErrorPage from './pages/ErrorPage'
+import { routerBasename } from './basename'
 
 function Layout() {
   return (
@@ -29,7 +30,9 @@ export const routes = [
   },
 ]
 
-const router = createBrowserRouter(routes)
+// Match the base the app is served under (Vite's `base`, e.g. '/calcapp/' on
+// GitHub Pages). Without it the root URL misses every route and shows the error page.
+const router = createBrowserRouter(routes, { basename: routerBasename(import.meta.env.BASE_URL) })
 
 export default function App() {
   return <RouterProvider router={router} />
