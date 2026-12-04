@@ -314,22 +314,29 @@ items:
       implements: [REQ-002]
       derives_from: []
     acceptance_criteria: "An end-to-end test drives a failed save (storage write rejects) then a successful retry, proving the typed expense is preserved and nothing is lost (REQ-002 AC1)."
-    status: planned
+    status: done
     requires_review: false
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-04T14:19:00Z"
     origin: advisor
     origin_ref: "compound sprint 1 technical debt (TST-021)"
     git:
       branch: "gse/sprint-02/test/retry-after-failed-save"
-      branch_status: planned
-      worktree: null
-      worktree_status: null
-      last_commit: null
+      branch_status: active
+      worktree: ".worktrees/sprint-02-test-retry-after-failed-save"
+      worktree_status: active
+      last_commit: "2026-12-04T14:18:00Z"
       uncommitted_changes: 0
     github_issue: null
+    test_evidence:
+      status: pass
+      campaign_ref: null
+      timestamp: "2026-12-04T14:18:00Z"
+      pass_rate: 100
+      code_coverage: null
+      summary: "101/101 tests pass; new TST-021 proves the failed-save retry (REQ-002 AC1); lint clean."
     created: "2026-12-04T12:59:45Z"
-    updated: "2026-12-04T13:23:00Z"
+    updated: "2026-12-04T14:19:00Z"
   - id: TASK-011
     title: "Run the http-build manual smoke check (TST-025, REQ-102 AC2)"
     description: "TST-025 is recorded but unperformed: serve the production build over plain http, add an expense, and confirm no error is thrown end-to-end (the id fallback covers the secure-context gap). Needs a real browser — human evidence for REQ-102 AC2."
