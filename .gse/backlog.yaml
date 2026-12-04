@@ -60,11 +60,11 @@ items:
       branch_status: active
       worktree: ".worktrees/sprint-01-feat-storage-guard"
       worktree_status: active
-      last_commit: null
+      last_commit: "2026-12-04T11:26:00Z"
       uncommitted_changes: 0
     github_issue: null
     created: "2026-12-03T13:47:37Z"
-    updated: "2026-12-03T13:47:37Z"
+    updated: "2026-12-04T11:26:00Z"
   - id: TASK-003
     title: "Generate expense ids without a secure context"
     description: "crypto.randomUUID() needs a secure context; over plain HTTP or on older browsers it is undefined and submit throws."
