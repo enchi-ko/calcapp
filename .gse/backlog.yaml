@@ -396,7 +396,7 @@ items:
     origin_ref: "quick"
     git:
       branch: "gse/quick/github-pages-basename"
-      branch_status: active
+      branch_status: merged
       worktree: null
       worktree_status: null
       last_commit: "2026-12-04T13:17:00Z"
