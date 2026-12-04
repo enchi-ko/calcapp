@@ -11,7 +11,11 @@ function currentMonth(): string {
 }
 
 export default function Home() {
-  const [expenses, setExpenses] = useState<Expense[]>(() => loadExpenses())
+  // Read once on mount: the report carries the rows plus how many were skipped,
+  // so the notice below can reassure the user that nothing was deleted (DEC-012).
+  const [report] = useState(() => loadExpenses())
+  const [expenses, setExpenses] = useState<Expense[]>(report.expenses)
+
   const total = monthTotal(expenses, currentMonth())
   const newestFirst = [...expenses].sort((a, b) => b.date.localeCompare(a.date))
 
@@ -30,6 +34,12 @@ export default function Home() {
     <main className="app">
       <h1>CalcApp</h1>
       <p>Total: {formatAmount(total)}</p>
+      {report.skipped > 0 && (
+        <p role="status">
+          {report.skipped} saved {report.skipped === 1 ? 'entry' : 'entries'} couldn't be read
+          — nothing was deleted.
+        </p>
+      )}
       {expenses.length === 0 ? (
         <p>No expenses yet</p>
       ) : (

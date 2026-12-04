@@ -36,9 +36,9 @@ describe('add expense flow', () => {
 
     expect(screen.getByRole('heading', { name: 'CalcApp' })).toBeInTheDocument()
 
-    const stored = loadExpenses()
-    expect(stored).toHaveLength(1)
-    expect(stored[0]).toEqual({
+    const { expenses } = loadExpenses()
+    expect(expenses).toHaveLength(1)
+    expect(expenses[0]).toEqual({
       id: expect.any(String),
       amount: 42.5,
       category: 'Food',

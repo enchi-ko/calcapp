@@ -10,24 +10,24 @@ describe('saveExpenses and loadExpenses', () => {
   it('loads exactly what was saved', () => {
     saveExpenses(expenses)
 
-    expect(loadExpenses()).toEqual(expenses)
+    expect(loadExpenses().expenses).toEqual(expenses)
   })
 
   it('loads an empty list after saving an empty list', () => {
     saveExpenses(expenses)
     saveExpenses([])
 
-    expect(loadExpenses()).toEqual([])
+    expect(loadExpenses().expenses).toEqual([])
   })
 
   it('returns an empty list when nothing was ever saved', () => {
-    expect(loadExpenses()).toEqual([])
+    expect(loadExpenses()).toEqual({ expenses: [], skipped: 0 })
   })
 
   it('returns an empty list when the stored JSON is corrupt', () => {
     localStorage.setItem(STORAGE_KEY, '{"amount": 42.5, "category":')
 
-    expect(loadExpenses()).toEqual([])
+    expect(loadExpenses()).toEqual({ expenses: [], skipped: 0 })
   })
 
   // Valid JSON is not necessarily a list of expenses: the dashboard spreads and
@@ -37,7 +37,7 @@ describe('saveExpenses and loadExpenses', () => {
     (raw) => {
       localStorage.setItem(STORAGE_KEY, raw)
 
-      expect(loadExpenses()).toEqual([])
+      expect(loadExpenses()).toEqual({ expenses: [], skipped: 0 })
     },
   )
 
@@ -56,19 +56,19 @@ describe('saveExpenses and loadExpenses', () => {
       ]),
     )
 
-    expect(loadExpenses()).toEqual([
+    expect(loadExpenses().expenses).toEqual([
       { id: 'food', amount: 42.5, category: 'Food', date: '2026-11-10' },
     ])
   })
 
   // saveExpenses accepts a bare draft (plan T3), so the read side accepts one too:
   // the guard mirrors the write contract, it does not tighten it.
-  // saveExpenses accepts a bare draft (plan T3), so the read side accepts one too:
-  // the guard mirrors the write contract, it does not tighten it.
   it('keeps a valid draft that carries no id', () => {
     saveExpenses([{ amount: 7.5, category: 'Transport', date: '2026-10-31' }])
 
-    expect(loadExpenses()).toEqual([{ amount: 7.5, category: 'Transport', date: '2026-10-31' }])
+    expect(loadExpenses().expenses).toEqual([
+      { amount: 7.5, category: 'Transport', date: '2026-10-31' },
+    ])
   })
 
   // TST-003 — REQ-101 / DES-002 (read path): the same ISO date rule applies on load.
@@ -84,7 +84,7 @@ describe('saveExpenses and loadExpenses', () => {
       ]),
     )
 
-    expect(loadExpenses()).toEqual([
+    expect(loadExpenses().expenses).toEqual([
       { id: 'good', amount: 42.5, category: 'Food', date: '2026-11-10' },
       { id: 'padded', amount: 1, category: 'Food', date: '2026-11-10' },
     ])

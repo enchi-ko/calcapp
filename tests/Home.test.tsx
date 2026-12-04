@@ -65,7 +65,7 @@ describe('dashboard', () => {
     expect(items[0]).toHaveTextContent('Transport')
     expect(screen.queryByText(/Food/)).not.toBeInTheDocument()
     expect(screen.getByText('Total: 0.00 €')).toBeInTheDocument()
-    expect(loadExpenses()).toEqual([stored[0]])
+    expect(loadExpenses().expenses).toEqual([stored[0]])
   })
 
   it('keeps the list, the total and storage when the deletion is not confirmed', () => {
@@ -82,7 +82,7 @@ describe('dashboard', () => {
 
     expect(screen.getAllByRole('listitem')).toHaveLength(2)
     expect(screen.getByText('Total: 42.50 €')).toBeInTheDocument()
-    expect(loadExpenses()).toEqual(stored)
+    expect(loadExpenses().expenses).toEqual(stored)
   })
 
   // TST-012 — REQ-101 / DEC-012: the dashboard reports entries it could not read.
