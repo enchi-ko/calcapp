@@ -9,7 +9,7 @@ gse:
     decided_by: [DEC-006, DEC-009, DEC-012, DEC-014]
   status: approved
   created: "2026-12-03"
-  updated: "2026-12-03"
+  updated: "2026-12-04"
 ---
 
 # Test Definitions — Sprint 1
@@ -25,6 +25,10 @@ gse:
 - **Pyramid target:** Unit 55% / Integration 40% / Policy 5% — **no browser-E2E layer this sprint** (Playwright not installed; the full-app flows run in jsdom as integration tests, and the one layout check is manual).
 - **Coverage target:** 80% on the modules changed this sprint (project minimum is 60%)
 - **Framework:** Vitest 4 + Testing Library + jsdom (already installed)
+- **Rationale:** three reasons drawn from this project. (1) **Domain** — a local-first, in-browser SPA with no server: risk concentrates in four silent-failure boundaries (validation, persistence, id generation, routing), not in UI breadth, so unit + integration carry the load and a browser layer adds little this sprint. (2) **Must-REQ priorities** — REQ-001, REQ-002, REQ-101 and REQ-104 all say *"never lose data / never let a test lie"*, so each gets a direct acceptance test written **before** the code (ATDD). (3) **Quality gaps** — the ISO-25010 checklist left performance and accessibility deferred/accepted, so there is no perf/a11y suite this round; the effort goes to reliability (REQ-101) and visible-failure usability (REQ-103).
+- **Alternative considered:** **test-after** (write the fix, then the tests). *Now:* slightly faster to a first green build. *3 months:* the sprint's whole value is the silent-failure bugs — a test written after the fix tends to mirror the bug's blind spot, so the regression net would be weakest exactly where the sprint invests. *1 year:* uncovered failure paths accumulate and coverage keeps passing while meaning less. Kept **test-first (ATDD)** as the default; test-after stays allowed where a feature traces no REQ with acceptance criteria.
+- **Revisit when:** a browser runner (Playwright) is added — it restores a real E2E layer and rebalances the pyramid; a security-sensitive module appears (auth, network, payment); a new HIGH quality gap opens; the app gains a sub-domain; or the project mode changes.
+- **CI:** `.github/workflows/ci.yml` runs `npm run lint`, `npm run test:coverage` and `npm run build` on every push and pull request. Unit, integration and the two policy tests (TST-030/031) run in the same job. Coverage target: 80% on the modules changed this sprint (project minimum 60%) — *currently unverifiable inside a task worktree, see the tooling-gap note below and TASK-007*.
 - **Strategy mode:** `testing.strategy: auto` → **acceptance test first** (ATDD) for every code task that traces a REQ with acceptance criteria. Each task starts with its failing acceptance test (committed RED), then the code (GREEN).
 - **Convention:** every implemented test references its id literally (`TST-00N`) and carries a `// Traces: REQ-…` comment, so declared TSTs can be cross-checked against the code (no orphan declarations).
 
@@ -171,3 +175,12 @@ gse:
   retraced to the read path, TST-015 retraced to DES-004, TST-016 gains `isSecureContext === false`,
   TST-018 names all three surfaces, the false "E2E" level removed, TST-024 marked manual.
 - TST ids must appear literally in the implemented tests so the deterministic TST-coverage check passes.
+- **Tooling gap (2026-12-04):** the coverage target cannot be read per task — running `test:coverage`
+  inside a task worktree returns 0% because the vitest exclude pattern `.worktrees/**` matches the
+  workspace's own files via their absolute path, and eslint does not ignore `.worktrees` either.
+  Every `test_evidence.code_coverage` is therefore `null`. Queued as TASK-007.
+- **Orphan check (2026-12-04):** the deterministic TST-coverage pass finds 16 of the 26 declared TSTs
+  without a literal id in the test code. Most belong to not-yet-produced tasks (TASK-003/004/006) —
+  expected. Two belong to the finished TASK-001 — TST-004 (month total) and TST-011 (invalid-date
+  alert): the tests exist but do not carry their `TST-00N` tag; add the tags when those files are
+  next touched.
