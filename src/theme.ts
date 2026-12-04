@@ -1,0 +1,57 @@
+// The design tokens, mirrored in TypeScript so the contrast rules can be tested.
+// App.css is the source of truth for what the browser uses; this mirror exists
+// only so REQ-112 can be a red/green check (jsdom cannot compute CSS).
+// Drift is guarded by tests/contrast.test.ts, which also asserts that the token
+// NAMES here match the ones declared in App.css.
+export type TokenSet = {
+  bg: string
+  surface: string
+  text: string
+  muted: string
+  accent: string
+  accentContrast: string
+  border: string
+  borderStrong: string
+  errBg: string
+  errText: string
+  infoBg: string
+  infoText: string
+}
+
+// "Calm & focused": sage on soft neutrals (DEC-019).
+export const lightTokens: TokenSet = {
+  bg: '#f7f8f6',
+  surface: '#ffffff',
+  text: '#1f2a24',
+  muted: '#5b6b62',
+  accent: '#3f6b4d',
+  accentContrast: '#ffffff',
+  border: '#dde3de',
+  borderStrong: '#7b8a80',
+  errBg: '#fdecea',
+  errText: '#8a1c14',
+  infoBg: '#eaf2ec',
+  infoText: '#2b5540',
+}
+
+function channel(value: number): number {
+  const c = value / 255
+  return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+}
+
+function luminance(hex: string): number {
+  const match = /^#([0-9a-f]{6})$/i.exec(hex)
+  if (match === null) throw new Error(`not a hex colour: ${hex}`)
+  const n = parseInt(match[1], 16)
+  return (
+    0.2126 * channel((n >> 16) & 0xff) +
+    0.7152 * channel((n >> 8) & 0xff) +
+    0.0722 * channel(n & 0xff)
+  )
+}
+
+// WCAG 2.1 contrast ratio: 1 (identical) … 21 (black on white). Symmetric.
+export function contrastRatio(a: string, b: string): number {
+  const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x)
+  return (light + 0.05) / (dark + 0.05)
+}
