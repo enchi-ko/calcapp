@@ -117,7 +117,7 @@ items:
       implements: []
       derives_from: [RVW-11]
     acceptance_criteria: "Visiting an unknown path shows a friendly error page with a link home, never a blank page."
-    status: planned
+    status: review
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -125,11 +125,18 @@ items:
     origin_ref: "docs/review.md"
     git:
       branch: "gse/sprint-01/feat/error-page"
-      branch_status: planned
-      worktree: null
-      worktree_status: null
-      last_commit: null
+      branch_status: active
+      worktree: ".worktrees/sprint-01-feat-error-page"
+      worktree_status: active
+      last_commit: "2026-12-04T12:00:00Z"
       uncommitted_changes: 0
+    test_evidence:
+      status: pass
+      campaign_ref: null
+      timestamp: "2026-12-04T12:00:00Z"
+      pass_rate: 100
+      code_coverage: null
+      summary: "86/86 tests pass on branch gse/sprint-01/feat/error-page; a root errorElement shows the friendly page for unknown paths and render errors (TST-014/015/019)."
     github_issue: null
     created: "2026-12-03T13:47:37Z"
     updated: "2026-12-03T13:47:37Z"
@@ -178,7 +185,7 @@ items:
       implements: [REQ-105]
       derives_from: [DES-005]
     acceptance_criteria: "At a 375px-wide viewport the dashboard and the messages wrap with no horizontal scroll and no clipped text; each alert/notice uses an icon plus bold text plus colour (never colour alone); keyboard focus is visible."
-    status: planned
+    status: review
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -186,11 +193,18 @@ items:
     origin_ref: "preview feedback"
     git:
       branch: "gse/sprint-01/feat/ui-polish"
-      branch_status: planned
-      worktree: null
-      worktree_status: null
-      last_commit: null
+      branch_status: active
+      worktree: ".worktrees/sprint-01-feat-ui-polish"
+      worktree_status: active
+      last_commit: "2026-12-04T12:01:00Z"
       uncommitted_changes: 0
+    test_evidence:
+      status: pass
+      campaign_ref: null
+      timestamp: "2026-12-04T12:01:00Z"
+      pass_rate: 100
+      code_coverage: null
+      summary: "86/86 tests pass on branch gse/sprint-01/feat/ui-polish; the list is a 4-column table, messages carry icon + bold + colour, focus is visible (TST-017, TST-018; 375px is the manual TST-024)."
     github_issue: null
     created: "2026-12-03T14:55:00Z"
     updated: "2026-12-03T14:55:00Z"
