@@ -3,81 +3,63 @@
 # Target: .gse/plan.yaml
 
 version: 1
-id: PLN-002
-sprint: 2
+id: PLN-003
+sprint: 3
 mode: full
-status: completed
-goal: "Add a category filter to the dashboard — narrow the expense list to one category (default: all)."
+status: active
+goal: "Give CalcApp its 'calm & focused' look — sage accent, header bar + cards, phone-friendly targets, and dark mode (DEC-019)."
 
 tasks:
-  - id: TASK-007
+  - id: TASK-015
     order: 1
-    complexity: 1
-    branch: gse/sprint-02/chore/worktree-coverage
-  - id: TASK-012
+    complexity: 2
+    branch: gse/sprint-03/docs/ui-foundation
+  - id: TASK-016
     order: 2
     complexity: 2
-    branch: gse/sprint-02/feat/category-filter
-  - id: TASK-010
+    branch: gse/sprint-03/feat/header-cards
+  - id: TASK-017
     order: 3
     complexity: 1
-    branch: gse/sprint-02/test/retry-after-failed-save
-  - id: TASK-011
+    branch: gse/sprint-03/feat/mobile-touches
+  - id: TASK-018
     order: 4
     complexity: 1
-    branch: gse/sprint-02/test/http-smoke
+    branch: gse/sprint-03/feat/dark-mode
 
 budget:
-  total: 5
-  consumed: 5
-  remaining: 0
+  total: 6
+  consumed: 0
+  remaining: 6
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
   completed:
     - activity: collect
-      completed_at: "2026-12-04T13:01:35Z"
-      notes: "Sprint-2 opening inventory — 46 files, 15 tracked artefacts, 0 external sources, 3 direct deps (0 vulnerabilities)."
+      completed_at: "2026-12-04T16:00:00Z"
+      notes: "Sprint-3 inventory — 12 src files, 11 test files, 2.3 KB plain CSS, 3 deps; backlog compacted (13 shipped TASKs → backlog-archive.yaml)."
     - activity: assess
-      completed_at: "2026-12-04T13:03:00Z"
-      notes: "Gap analysis — core v0.1 features covered; verifiability at risk (TASK-007); next-cycle feature goal set (category filter)."
+      completed_at: "2026-12-04T16:03:00Z"
+      notes: "Gap analysis — the whole DEC-019 UI direction is UNCOVERED (no design system, no header/cards, no mobile targets, no dark mode). Four pool tasks close it."
     - activity: plan
-      completed_at: "2026-12-04T13:23:00Z"
-      notes: "Sprint 2 opened — 4 tasks, 5/10 points; goal: category filter. Promoted from pool; branches named."
-    - activity: reqs
-      completed_at: "2026-12-04T13:38:00Z"
-      notes: "REQ-005/106/107 approved; OQ-002 resolved (dropdown → DEC-018); OQ-003 parked for DESIGN; quality pass fixed 1 HIGH + 1 MEDIUM."
-    - activity: design
-      completed_at: "2026-12-04T13:55:00Z"
-      notes: "DES-006..008 approved — pure filterByCategory helper; labelled <select> with per-visit reset (OQ-003); total = monthTotal(visible). Security pass: 4 LOW, invariants RVW-132/133 pinned."
-    - activity: preview
-      completed_at: "2026-12-04T14:05:00Z"
-      notes: "Static preview approved — 4 wireframe states + interactions; UX pass RVW-136..141 (no HIGH); 136/137/138 adopted into REQ/DES, 140/141 folded into PRODUCE."
-    - activity: tests
-      completed_at: "2026-12-04T14:10:00Z"
-      notes: "Test strategy approved — 16 TSTs for the filter (TST-026..041): validation/filter-verify/a11y + a domain-boundary policy guard; ATDD; 80% coverage on changed code."
-    - activity: produce
-      completed_at: "2026-12-04T14:24:00Z"
-      notes: "4 tasks produced — TASK-007 (tooling, review), TASK-012 (filter, ATDD, review), TASK-010 (retry test, done), TASK-011 (manual http check, done — human evidence pending); budget 5/5."
-    - activity: review
-      completed_at: "2026-12-04T14:40:00Z"
-      notes: "6 perspectives + devil's advocate (isolated) — 32 findings (5 HIGH, 11 MEDIUM, 16 LOW); TASK-012/007/011 → fixing; FIX inserted."
-    - activity: fix
-      completed_at: "2026-12-04T15:05:00Z"
-      notes: "FIX passes 1+2 — all 5 HIGH fixed + 12 MEDIUM/LOW (live region permanent; policy test real; ACs numbered; TSTs renumbered; TASK-007 link fixed); 2 MEDIUM deferred with record (RVW-147/148); TASK-012/007 → done; TASK-011 deferred."
-  active: deliver
-  pending: []
+      completed_at: "2026-12-04T16:06:00Z"
+      notes: "Sprint 3 opened — 4 UI tasks, 6/10 points; order: foundation → layout → mobile → dark mode."
+  active: reqs
+  pending: [design, preview, tests, produce, review, deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-04T13:23:00Z"
+  last_evaluated: "2026-12-04T16:06:00Z"
   scope_changes: []
   alerts: []
 
 risks:
-  - description: "TASK-012 (category filter) changes the dashboard read path that REQ-101's month total and REQ-105's UI polish already touch; the filter/total interaction must be decided at REQS."
-    likelihood: low
-    mitigation: "Settle the filtered-total and empty-state behaviour as requirements before PRODUCE; keep the filter logic in a pure helper with its own tests."
+  - description: "A visual overhaul touches every screen at once; a mid-sprint change of direction is expensive to unwind."
+    likelihood: medium
+    mitigation: "PREVIEW the palette + layout before any code (DEC-019 direction is fixed), and land the foundation (tokens) before the components that consume it."
+  - description: "Dark mode can break contrast and the 'never colour alone' rule for status messages."
+    likelihood: medium
+    mitigation: "Build both themes on the same tokens; re-run the message tests; check contrast in both themes."
 
-created: "2026-12-04T13:23:00Z"
-updated: "2026-12-04T15:20:00Z"
+created: "2026-12-04T16:06:00Z"
+updated: "2026-12-04T16:06:00Z"

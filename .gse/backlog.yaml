@@ -4,339 +4,6 @@
 # Git state is tracked per-TASK — no separate worktree tracking file.
 
 items:
-  - id: TASK-001
-    title: "Store the expense date trimmed and reject non-ISO dates"
-    description: "A date is checked trimmed but stored untrimmed, and only checked for emptiness — so a padded or malformed date is saved and then silently dropped from the monthly total."
-    artefact_type: code
-    sprint: 1
-    priority: must
-    complexity: 1
-    traces:
-      implements: []
-      derives_from: [RVW-3, RVW-4]
-    acceptance_criteria: "A date with surrounding spaces is stored trimmed; a non-ISO date is rejected with a field message; every stored expense contributes to the correct month total."
-    status: done
-    requires_review: true
-    delivered_at: null
-    completed_at: "2026-12-04T12:15:00Z"
-    origin: review
-    origin_ref: "docs/review.md"
-    git:
-      branch: "gse/sprint-01/feat/date-validation"
-      branch_status: merged
-      worktree: ".worktrees/sprint-01-feat-date-validation"
-      worktree_status: active
-      last_commit: "2026-12-03T15:25:00Z"
-      uncommitted_changes: 0
-    github_issue: null
-    test_evidence:
-      status: pass
-      campaign_ref: "docs/sprints/sprint-01/test-reports/campaign-TASK-001.md"
-      timestamp: "2026-12-03T15:25:00Z"
-      pass_rate: 100
-      code_coverage: null
-      summary: "48/48 tests pass (7 files); TST-001/002/003 green"
-    created: "2026-12-03T13:47:37Z"
-    updated: "2026-12-03T15:25:00Z"
-  - id: TASK-002
-    title: "Guard localStorage reads and writes against errors"
-    description: "Neither getItem nor setItem is guarded; a storage error during the add flow throws before navigate('/') and loses the expense."
-    artefact_type: code
-    sprint: 1
-    priority: should
-    complexity: 1
-    traces:
-      implements: []
-      derives_from: [RVW-5]
-    acceptance_criteria: "With storage throwing, loading an expense list never throws, and adding an expense surfaces a message instead of losing it silently."
-    status: done
-    requires_review: true
-    delivered_at: null
-    completed_at: "2026-12-04T11:46:00Z"
-    origin: review
-    origin_ref: "docs/review.md"
-    git:
-      branch: "gse/sprint-01/feat/storage-guard"
-      branch_status: merged
-      worktree: ".worktrees/sprint-01-feat-storage-guard"
-      worktree_status: active
-      last_commit: "2026-12-04T11:46:00Z"
-      uncommitted_changes: 0
-    test_evidence:
-      status: pass
-      campaign_ref: null
-      timestamp: "2026-12-04T11:46:00Z"
-      pass_rate: 100
-      code_coverage: null
-      summary: "83/83 tests pass on branch gse/sprint-01/feat/storage-guard (78 + 5 new). Storage never throws; a failed read is never overwritten (DEC-017); unreadable rows are carried forward; delete failures keep the row; the notice is announced. All 21 review findings (RVW-039..061) addressed."
-    github_issue: null
-    created: "2026-12-03T13:47:37Z"
-    updated: "2026-12-04T11:46:00Z"
-  - id: TASK-003
-    title: "Generate expense ids without a secure context"
-    description: "crypto.randomUUID() needs a secure context; over plain HTTP or on older browsers it is undefined and submit throws."
-    artefact_type: code
-    sprint: 1
-    priority: should
-    complexity: 1
-    traces:
-      implements: []
-      derives_from: [RVW-6]
-    acceptance_criteria: "Submitting works when crypto.randomUUID is unavailable (fallback path), and the generated id is still unique within the list."
-    status: done
-    requires_review: true
-    delivered_at: null
-    completed_at: "2026-12-04T12:15:00Z"
-    origin: review
-    origin_ref: "docs/review.md"
-    git:
-      branch: "gse/sprint-01/feat/safe-expense-id"
-      branch_status: merged
-      worktree: ".worktrees/sprint-01-feat-safe-expense-id"
-      worktree_status: active
-      last_commit: "2026-12-04T11:59:00Z"
-      uncommitted_changes: 0
-    test_evidence:
-      status: pass
-      campaign_ref: null
-      timestamp: "2026-12-04T11:59:00Z"
-      pass_rate: 100
-      code_coverage: null
-      summary: "86/86 tests pass on branch gse/sprint-01/feat/safe-expense-id; newExpenseId prefers crypto.randomUUID and falls back without a secure context (TST-009, TST-016)."
-    github_issue: null
-    created: "2026-12-03T13:47:37Z"
-    updated: "2026-12-03T13:47:37Z"
-  - id: TASK-004
-    title: "Add an error page for unknown routes and render errors"
-    description: "No errorElement is defined, so unknown paths and render errors show the default error screen or a blank page."
-    artefact_type: code
-    sprint: 1
-    priority: could
-    complexity: 1
-    traces:
-      implements: []
-      derives_from: [RVW-11]
-    acceptance_criteria: "Visiting an unknown path shows a friendly error page with a link home, never a blank page."
-    status: done
-    requires_review: true
-    delivered_at: null
-    completed_at: "2026-12-04T12:15:00Z"
-    origin: review
-    origin_ref: "docs/review.md"
-    git:
-      branch: "gse/sprint-01/feat/error-page"
-      branch_status: merged
-      worktree: ".worktrees/sprint-01-feat-error-page"
-      worktree_status: active
-      last_commit: "2026-12-04T12:00:00Z"
-      uncommitted_changes: 0
-    test_evidence:
-      status: pass
-      campaign_ref: null
-      timestamp: "2026-12-04T12:00:00Z"
-      pass_rate: 100
-      code_coverage: null
-      summary: "86/86 tests pass on branch gse/sprint-01/feat/error-page; a root errorElement shows the friendly page for unknown paths and render errors (TST-014/015/019)."
-    github_issue: null
-    created: "2026-12-03T13:47:37Z"
-    updated: "2026-12-03T13:47:37Z"
-  - id: TASK-005
-    title: "Strengthen the tests that prove nothing"
-    description: "Several tests are tautological, mount the wrong router, or assert too little (RVW-7, RVW-8, RVW-9, RVW-10, RVW-12)."
-    artefact_type: test
-    sprint: 1
-    priority: should
-    complexity: 1
-    traces:
-      implements: []
-      derives_from: [RVW-7, RVW-8, RVW-9, RVW-10, RVW-12]
-    acceptance_criteria: "Each flagged test asserts a real behaviour — storage tests cover wrong-shape JSON, and no test is tautological."
-    status: done
-    requires_review: true
-    delivered_at: null
-    completed_at: "2026-12-04T12:15:00Z"
-    origin: review
-    origin_ref: "docs/review.md"
-    git:
-      branch: "gse/sprint-01/test/stronger-tests"
-      branch_status: merged
-      worktree: ".worktrees/sprint-01-test-stronger-tests"
-      worktree_status: active
-      last_commit: "2026-12-03T16:40:00Z"
-      uncommitted_changes: 0
-    github_issue: null
-    test_evidence:
-      status: pass
-      campaign_ref: "docs/sprints/sprint-01/test-reports/campaign-TASK-005.md"
-      timestamp: "2026-12-03T16:40:00Z"
-      pass_rate: 100
-      code_coverage: null
-      summary: "41/41 pass on the branch; mutation-checked (the strengthened money check fails against an Intl mutation)"
-    created: "2026-12-03T13:47:37Z"
-    updated: "2026-12-03T16:40:00Z"
-  - id: TASK-006
-    title: "Responsive, accessible UI polish"
-    description: "Present the expense list as a responsive table; give the alert (failed save / invalid input) and the notice (skipped entries) an icon, bold emphasis, colour and a mobile-friendly layout, with no fixed heights."
-    artefact_type: code
-    sprint: 1
-    priority: should
-    complexity: 2
-    traces:
-      implements: [REQ-105]
-      derives_from: [DES-005]
-    acceptance_criteria: "At a 375px-wide viewport the dashboard and the messages wrap with no horizontal scroll and no clipped text; each alert/notice uses an icon plus bold text plus colour (never colour alone); keyboard focus is visible."
-    status: done
-    requires_review: true
-    delivered_at: null
-    completed_at: "2026-12-04T12:15:00Z"
-    origin: user
-    origin_ref: "preview feedback"
-    git:
-      branch: "gse/sprint-01/feat/ui-polish"
-      branch_status: merged
-      worktree: ".worktrees/sprint-01-feat-ui-polish"
-      worktree_status: active
-      last_commit: "2026-12-04T12:01:00Z"
-      uncommitted_changes: 0
-    test_evidence:
-      status: pass
-      campaign_ref: null
-      timestamp: "2026-12-04T12:01:00Z"
-      pass_rate: 100
-      code_coverage: null
-      summary: "86/86 tests pass on branch gse/sprint-01/feat/ui-polish; the list is a 4-column table, messages carry icon + bold + colour, focus is visible (TST-017, TST-018; 375px is the manual TST-024)."
-    github_issue: null
-    created: "2026-12-03T14:55:00Z"
-    updated: "2026-12-03T14:55:00Z"
-  - id: TASK-007
-    title: "Let coverage and lint see the task workspace"
-    description: "The vitest exclude pattern '.worktrees/**' matches a task workspace's own files by absolute path when test:coverage runs inside .worktrees/<task>/, so coverage reports 0% and every task's test_evidence.code_coverage is null; eslint does not ignore .worktrees at all, so the lint gate scans worktree copies that are not part of the change."
-    artefact_type: config
-    sprint: 2
-    priority: should
-    complexity: 1
-    traces:
-      implements: []
-      derives_from: []
-    acceptance_criteria: "Running test:coverage inside a task worktree reports the real coverage of the changed modules (not 0%); eslint does not scan or fail on .worktrees copies; the strategy's 80% coverage target becomes verifiable per task."
-    status: delivered
-    requires_review: true
-    delivered_at: "2026-12-04T15:20:00Z"
-    completed_at: null
-    origin: advisor
-    origin_ref: "coach /gse:go workflow_health 2026-12-04"
-    git:
-      branch: "gse/sprint-02/chore/worktree-coverage"
-      branch_status: deleted
-      worktree: ".worktrees/sprint-02-chore-worktree-coverage"
-      worktree_status: removed
-      last_commit: "2026-12-04T14:06:00Z"
-      uncommitted_changes: 0
-    github_issue: null
-    test_evidence:
-      status: pass
-      campaign_ref: null
-      timestamp: "2026-12-04T14:06:00Z"
-      pass_rate: 100
-      code_coverage: 98.01
-      summary: "100/100 tests pass; coverage inside a task workspace now reads 98.01% (was 0%); lint clean in the worktree."
-    created: "2026-12-04T09:12:00Z"
-    updated: "2026-12-04T13:23:00Z"
-  - id: TASK-008
-    title: "Widen the field validation tests to cover every field's edges"
-    description: "Add the 15 missing per-field checks suggested for the expense form/record. amount: 0.01 accepted, Infinity/NaN refused, empty refused, negative saved row dropped. category: all 5 valid values accepted, case variant (\"food\") and space variant (\" Food\") — behaviour decision first, non-text saved row dropped. date: whitespace-only -> 'Date is required', leap day (2024-02-29 ok / 2025-02-29 refused), year boundaries (2026-01-01 / 2026-12-31), extra formats ('2026-11-10T00:00:00', '20261110') refused. id: empty '' and non-text dropped. order: category complained before date. screen: a malformed date typed on the form shows the date alert and marks the field. Partial (2026-12-04): the validateExpense and ExpenseForm checks are done on branch gse/sprint-01/test/field-coverage (69/69 green); the storage read-guard row edges (negative amount, non-text category, empty/non-text id) are deferred to land with TASK-002's read-guard rewrite."
-    artefact_type: test
-    sprint: null
-    priority: should
-    complexity: 2
-    traces:
-      implements: [REQ-001, REQ-002]
-      derives_from: [REQ-101, REQ-104]
-    acceptance_criteria: "Every form/record field has its boundary and error cases covered: amount (small positive accepted; non-finite/empty refused), category (all five accepted; case/space variants refused — DEC-015), date (whitespace-only, leap-year, year-boundary, extra formats), and field precedence. The saved-record edges (negative amount, non-text category, empty/non-text id) are deferred to land with the TASK-002 read-guard rewrite."
-    status: done
-    requires_review: true
-    delivered_at: null
-    completed_at: "2026-12-04T11:20:00Z"
-    origin: user
-    origin_ref: "user request 2026-12-04 (field coverage suggestions)"
-    git:
-      branch: "gse/sprint-01/test/field-coverage"
-      branch_status: merged
-      worktree: ".worktrees/sprint-01-test-field-coverage"
-      worktree_status: active
-      last_commit: "2026-12-04T11:25:00Z"
-      uncommitted_changes: 0
-    test_evidence:
-      status: pass
-      campaign_ref: null
-      timestamp: "2026-12-04T11:20:00Z"
-      pass_rate: 100
-      code_coverage: null
-      summary: "68/68 tests pass on branch gse/sprint-01/test/field-coverage (was 48); +20 field-edge checks; coverage unmeasured (tooling gap — TASK-007). Review findings RVW-027..038 resolved."
-    github_issue: null
-    created: "2026-12-04T09:20:00Z"
-    updated: "2026-12-04T11:20:00Z"
-  - id: TASK-009
-    title: "Prove the app still works at ~1,000 expenses"
-    description: "The app loads every saved expense into memory and renders it as a list; nothing covered behaviour at scale. One cheap correctness-at-size check: 1,000 rows still load, total correctly, and render. No speed target (DEC-016)."
-    artefact_type: test
-    sprint: null
-    priority: should
-    complexity: 1
-    traces:
-      implements: [REQ-101, REQ-105]
-      derives_from: []
-    acceptance_criteria: "With 1,000 saved expenses, the app loads them back, computes the correct month total, and renders the dashboard without crashing."
-    status: done
-    requires_review: false
-    delivered_at: null
-    completed_at: "2026-12-04T11:32:00Z"
-    origin: user
-    origin_ref: "user request 2026-12-04 (scale edge case)"
-    git:
-      branch: "gse/sprint-01/test/scale"
-      branch_status: merged
-      worktree: ".worktrees/sprint-01-test-scale"
-      worktree_status: active
-      last_commit: "2026-12-04T11:32:00Z"
-      uncommitted_changes: 0
-    github_issue: null
-    created: "2026-12-04T11:32:00Z"
-    updated: "2026-12-04T11:32:00Z"
-  - id: TASK-010
-    title: "Automate the end-to-end retry after a failed save (TST-021)"
-    description: "TST-021 is declared in test-strategy.md but unimplemented: the recovery half of REQ-002 AC1 (a failed save keeps the typed values, and saving again succeeds) is unproven end-to-end. This implements the deferred automated check."
-    artefact_type: test
-    sprint: 2
-    priority: should
-    complexity: 1
-    traces:
-      implements: [REQ-002]
-      derives_from: []
-    acceptance_criteria: "An end-to-end test drives a failed save (storage write rejects) then a successful retry, proving the typed expense is preserved and nothing is lost (REQ-002 AC1)."
-    status: delivered
-    requires_review: false
-    delivered_at: "2026-12-04T15:20:00Z"
-    completed_at: "2026-12-04T14:19:00Z"
-    origin: advisor
-    origin_ref: "compound sprint 1 technical debt (TST-021)"
-    git:
-      branch: "gse/sprint-02/test/retry-after-failed-save"
-      branch_status: deleted
-      worktree: ".worktrees/sprint-02-test-retry-after-failed-save"
-      worktree_status: removed
-      last_commit: "2026-12-04T14:18:00Z"
-      uncommitted_changes: 0
-    github_issue: null
-    test_evidence:
-      status: pass
-      campaign_ref: null
-      timestamp: "2026-12-04T14:18:00Z"
-      pass_rate: 100
-      code_coverage: null
-      summary: "101/101 tests pass; new TST-021 proves the failed-save retry (REQ-002 AC1); lint clean."
-    created: "2026-12-04T12:59:45Z"
-    updated: "2026-12-04T14:19:00Z"
   - id: TASK-011
     title: "Run the http-build manual smoke check (TST-025, REQ-102 AC2)"
     description: "TST-025 is recorded but unperformed: serve the production build over plain http, add an expense, and confirm no error is thrown end-to-end (the id fallback covers the secure-context gap). Needs a real browser — human evidence for REQ-102 AC2."
@@ -371,128 +38,26 @@ items:
       summary: "Manual browser check prepared (production build served over http at localhost:3000); pending a user run. Automated equivalent TST-016 passes."
     created: "2026-12-04T12:59:45Z"
     updated: "2026-12-04T14:24:00Z"
-  - id: TASK-012
-    title: "Filter the dashboard expense list by category"
-    description: "Add a category filter to the dashboard so the user can narrow the list to a single category (or show all). Picking a category shows only matching expenses; the filtered view states clearly what is shown, and an empty result shows a clear message. Requirements + the exact total/empty-state behaviour are formalised at REQS."
-    artefact_type: code
-    sprint: 2
-    priority: should
-    complexity: 2
-    traces:
-      implements: [REQ-005, REQ-106, REQ-107]
-      derives_from: [PLN-002]
-    acceptance_criteria: "The dashboard offers a category filter (default: all categories); selecting one category shows only the matching expenses; the empty state adapts when nothing matches; the filter is keyboard-accessible and announced."
-    status: delivered
-    requires_review: true
-    delivered_at: "2026-12-04T15:20:00Z"
-    completed_at: null
-    origin: user
-    origin_ref: "user request 2026-12-04 (category filter)"
-    git:
-      branch: "gse/sprint-02/feat/category-filter"
-      branch_status: deleted
-      worktree: ".worktrees/sprint-02-feat-category-filter"
-      worktree_status: removed
-      last_commit: "2026-12-04T14:14:00Z"
-      uncommitted_changes: 0
-    github_issue: null
-    test_evidence:
-      status: pass
-      campaign_ref: "docs/sprints/sprint-02/test-reports/campaign-TASK-012.md"
-      timestamp: "2026-12-04T14:15:00Z"
-      pass_rate: 100
-      code_coverage: null
-      summary: "117/117 tests pass (11 files); lint clean; build green. New TST-044..041. Coverage unmeasured in the task workspace (TASK-007 not yet merged)."
-    created: "2026-12-04T13:05:00Z"
-    updated: "2026-12-04T14:15:00Z"
-  - id: TASK-013
-    title: "Serve the router under the build base so GitHub Pages opens on the dashboard"
-    description: "The GitHub Pages build is served at /calcapp/ (DEPLOY_BASE=/calcapp/), but createBrowserRouter was created with no basename, so the root URL /calcapp/ matched no route and the errorElement rendered 'Something went wrong'. Taking the basename from Vite's import.meta.env.BASE_URL fixes it."
-    artefact_type: code
-    sprint: null
-    priority: should
-    complexity: 1
-    traces:
-      implements: []
-      derives_from: []
-    acceptance_criteria: "Opening the deployed app root shows the dashboard, and a deep link under the base still resolves; locally (base '/') behaviour is unchanged."
-    status: delivered
-    requires_review: false
-    delivered_at: "2026-12-04T13:17:00Z"
-    completed_at: "2026-12-04T13:17:00Z"
-    origin: ad-hoc
-    origin_ref: "quick"
-    git:
-      branch: "gse/quick/github-pages-basename"
-      branch_status: merged
-      worktree: null
-      worktree_status: null
-      last_commit: "2026-12-04T13:17:00Z"
-      uncommitted_changes: 0
-    github_issue: null
-    test_evidence:
-      status: pass
-      campaign_ref: null
-      timestamp: "2026-12-04T13:17:00Z"
-      pass_rate: 100
-      code_coverage: null
-      summary: "100/100 tests pass (9 files); new tests/basename.test.tsx reproduces the /calcapp/ miss and proves the basename fix; lint clean; DEPLOY_BASE=/calcapp/ build green."
-    created: "2026-12-04T13:17:00Z"
-    updated: "2026-12-04T13:17:00Z"
-  - id: TASK-014
-    title: "Space the header navigation links apart"
-    description: "The global CSS reset (`* { margin: 0; padding: 0 }`) left the 'Dashboard' and 'Add Expense' links flush together with no gap, and App.css had no `nav` rule to re-add one. A `nav { display: flex; gap: 1rem }` rule restores the spacing."
-    artefact_type: code
-    sprint: null
-    priority: should
-    complexity: 1
-    traces:
-      implements: []
-      derives_from: [REQ-105]
-    acceptance_criteria: "The 'Dashboard' and 'Add Expense' links are visually separated by at least 4px on every page (Dashboard and Add Expense)."
-    status: delivered
-    requires_review: false
-    delivered_at: "2026-12-04T13:25:00Z"
-    completed_at: "2026-12-04T13:25:00Z"
-    origin: ad-hoc
-    origin_ref: "quick"
-    git:
-      branch: "gse/quick/nav-spacing"
-      branch_status: merged
-      worktree: null
-      worktree_status: null
-      last_commit: "2026-12-04T13:25:00Z"
-      uncommitted_changes: 0
-    github_issue: null
-    test_evidence:
-      status: pass
-      campaign_ref: null
-      timestamp: "2026-12-04T13:25:00Z"
-      pass_rate: 100
-      code_coverage: null
-      summary: "CSS-only change (no behavioural test); full suite 100/100 still green, lint clean. Spacing is verified by the `nav { gap: 1rem }` rule (16px, >= the 4px asked)."
-    created: "2026-12-04T13:25:00Z"
-    updated: "2026-12-04T13:25:00Z"
   - id: TASK-015
     title: "UI refresh — design foundation (calm/sage style guide + dark-mode tokens)"
     description: "Define the reusable style foundation for the calm & focused direction: a sage-green accent on soft neutrals; a spacing scale and a type scale; one deliberate look for buttons, inputs, cards and headings; and dark-mode colour tokens that follow the OS preference. Source: UI planning session 2026-12-04 (DEC-019)."
     artefact_type: design
-    sprint: null
+    sprint: 3
     priority: should
     complexity: 2
     traces:
       implements: [REQ-105]
       derives_from: [DEC-019]
     acceptance_criteria: "A written style guide (palette, spacing, type, component styles) plus colour tokens used by the app; a dark theme driven by prefers-color-scheme; both themes meet the contrast the current UI meets."
-    status: open
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: user
     origin_ref: "UI planning session 2026-12-04 (DEC-019)"
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-03/docs/ui-foundation"
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
@@ -504,22 +69,22 @@ items:
     title: "UI refresh — header bar + card layout"
     description: "Apply the layout direction (DEC-019): a slim top bar carrying the app name and the Dashboard/Add nav, and content grouped into soft rounded cards (a total card and an expenses card) on both pages. Keeps the existing routes and behaviour."
     artefact_type: code
-    sprint: null
+    sprint: 3
     priority: should
     complexity: 2
     traces:
       implements: [REQ-105]
       derives_from: [DEC-019, TASK-015]
     acceptance_criteria: "Both pages show the header bar + card layout; nav still moves between Dashboard and Add; no layout regression at 375px (no horizontal scroll, no clipped text)."
-    status: open
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: user
     origin_ref: "UI planning session 2026-12-04 (DEC-019)"
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-03/feat/header-cards"
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
@@ -531,22 +96,22 @@ items:
     title: "UI refresh — mobile touches (tappable cards, ≥44px targets)"
     description: "Mobile ergonomics from DEC-019: make each expense row a full tappable card (including an easy-to-hit Delete), and enlarge the nav links to ≥44px tap targets. Applies on phones; desktop stays calm."
     artefact_type: code
-    sprint: null
+    sprint: 3
     priority: should
     complexity: 1
     traces:
       implements: [REQ-105, REQ-106]
       derives_from: [DEC-019, TASK-016]
     acceptance_criteria: "On a phone, each expense row is a single tappable card and Delete is easy to hit; nav links are at least 44px tall; keyboard focus stays visible."
-    status: open
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: user
     origin_ref: "UI planning session 2026-12-04 (DEC-019)"
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-03/feat/mobile-touches"
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
@@ -558,22 +123,22 @@ items:
     title: "UI refresh — dark mode following the OS setting"
     description: "Add a dark theme built on the TASK-015 colour tokens, activated by prefers-color-scheme: dark, so the app follows the phone/OS setting. No manual toggle this round."
     artefact_type: code
-    sprint: null
+    sprint: 3
     priority: could
     complexity: 1
     traces:
       implements: [REQ-105]
       derives_from: [DEC-019, TASK-015]
     acceptance_criteria: "With the OS in dark mode the app renders a readable dark theme; with light mode it renders the light theme; status messages keep icon + bold + colour (never colour alone)."
-    status: open
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: user
     origin_ref: "UI planning session 2026-12-04 (DEC-019)"
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-03/feat/dark-mode"
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null

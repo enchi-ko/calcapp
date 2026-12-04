@@ -3,8 +3,8 @@
 # Schema aligned with current spec (see VERSION file at repository root)
 
 gse_version: "0.93.5"                   # filled by /gse:hug from VERSION registry at project init
-current_sprint: 2                      # incremented by /gse:plan --strategic at sprint promotion
-current_phase: LC03                    # LC00 | LC01 | LC02 | LC03 — LC03: sprint 2 delivered (v0.3)
+current_sprint: 3                      # incremented by /gse:plan --strategic at sprint promotion
+current_phase: LC01                    # LC00 | LC01 | LC02 | LC03 — LC01: sprint 3 opened (UI refresh)
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
 session_paused: false                  # true between /gse:pause and /gse:resume
@@ -285,79 +285,27 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 2
     summarized: true
 
-last_activity: "/gse:integrate"        # e.g., /gse:produce
-last_activity_timestamp: "2026-12-04T15:40:00Z"            # ISO 8601 timestamp
+last_activity: "/gse:plan"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-04T16:06:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
 # Scoped to the current sprint — reset when `/gse:plan --strategic` creates a new sprint.
-activity_history:                      # list of { activity, completed_at, sprint, notes } — scoped to sprint 2
-  - activity: /gse:task (quick)
-    completed_at: "2026-12-04T13:26:00Z"
-    sprint: 2
-    notes: "Quick fix TASK-014 — nav link spacing (root cause: global CSS reset, no nav rule); CSS-only, 100/100 tests + lint green; merged to main."
-  - activity: /gse:reqs
-    completed_at: "2026-12-04T13:38:00Z"
-    sprint: 2
-    notes: "Sprint 2 requirements approved — REQ-005 (category filter) + REQ-106 (a11y) + REQ-107 (maintainability); OQ-002 resolved (dropdown, DEC-018); OQ-003 → DESIGN."
-  - activity: /gse:design
-    completed_at: "2026-12-04T13:55:00Z"
-    sprint: 2
-    notes: "DES-006..008 approved; OQ-003 resolved (reset per visit); security pass 4 LOW + invariants RVW-132/133; inform-tier choices accepted as-is."
-  - activity: /gse:backlog (UI planning)
-    completed_at: "2026-12-04T13:56:00Z"
-    sprint: 2
-    notes: "Guided UI-planning session — calm/focused, sage accent, header+cards, mobile touches, style guide+dark mode (DEC-019); captured as pool TASK-015..018."
-  - activity: /gse:preview
-    completed_at: "2026-12-04T14:05:00Z"
-    sprint: 2
-    notes: "Static preview approved (category filter, 4 states); UX pass RVW-136..141; 136/137/138 adopted, 140/141 → PRODUCE."
-  - activity: /gse:tests
-    completed_at: "2026-12-04T14:10:00Z"
-    sprint: 2
-    notes: "Test strategy approved — 16 TSTs (TST-026..041); ATDD; guard test TST-041 accepted."
-  - activity: /gse:produce
-    completed_at: "2026-12-04T14:12:00Z"
-    sprint: 2
-    notes: "TASK-007 produced (worktree coverage/lint fix) — 100/100 tests, coverage 98.01% inside the workspace; scope reconciled (aligned); status review."
-  - activity: /gse:produce
-    completed_at: "2026-12-04T14:15:00Z"
-    sprint: 2
-    notes: "TASK-012 produced (category filter, ATDD) — 117/117 tests, lint+build green; scope reconciled (aligned); status review. Coverage unmeasured in the workspace (TASK-007 unmerged)."
-  - activity: /gse:produce
-    completed_at: "2026-12-04T14:19:00Z"
-    sprint: 2
-    notes: "TASK-010 produced (TST-021 e2e retry after failed save) — 101/101 tests, lint clean; scope reconciled (aligned); complexity 1 → done."
-  - activity: /gse:produce
-    completed_at: "2026-12-04T14:24:00Z"
-    sprint: 2
-    notes: "TASK-011 prepared (TST-025 http-build manual check) — production build served over http at localhost:3000; steps + record provided; evidence skipped/manual (needs a browser; automated equivalent TST-016 passes). All 4 sprint tasks produced."
-  - activity: /gse:review
-    completed_at: "2026-12-04T14:40:00Z"
-    sprint: 2
-    notes: "6 perspectives + devil's advocate (isolated) — 32 findings (5 HIGH, 11 MEDIUM, 16 LOW). TASK-012/007/011 → fixing. Next: FIX."
-  - activity: /gse:fix
-    completed_at: "2026-12-04T14:55:00Z"
-    sprint: 2
-    notes: "FIX pass 1 (commit 7adf508) — all 5 HIGH fixed (permanent live region; TASK-011 re-opened; policy test; DA section; design/OQ-003) + 9 MEDIUM/LOW; META: 5 MEDIUM remain (RVW-146 AC numbering, 147 REQ-102 evidence, 148 coverage re-measure, 170 TASK-007 link, 174 TST collision). TASK-012/007 stay fixing; TASK-011 deferred."
-  - activity: /gse:fix
-    completed_at: "2026-12-04T15:05:00Z"
-    sprint: 2
-    notes: "FIX pass 2 (commit bf526d2) — RVW-146 (REQ-005 ACs numbered AC1..AC9), RVW-170 (TASK-007 link removed + DEC-020), RVW-174 (TSTs renumbered 044..060); RVW-147/148 deferred with record. TASK-012/007 → done; review_findings_open 0."
-  - activity: /gse:deliver
-    completed_at: "2026-12-04T15:20:00Z"
-    sprint: 2
-    notes: "Sprint 2 delivered to main — 3 tasks (TASK-007/010/012), v0.3 tagged; branches/worktrees cleaned; plan completed; TASK-011 deferred (REQ-102 AC2 known limit)."
-  - activity: /gse:compound
-    completed_at: "2026-12-04T15:35:00Z"
-    sprint: 2
-    notes: "Capitalization — 3 axes. Axe 2: 8 observations → 5 themes (requirement verifiability, state integrity, test honesty, guardrail fit, review self-quality) → local export (methodology-feedback.md). Axe 3: competency map + LRN-004 proposed."
-  - activity: /gse:integrate
-    completed_at: "2026-12-04T15:40:00Z"
-    sprint: 2
-    notes: "Routed sprint-2 capitalisation — Axe 1: negative-control review check + TASK-019 (coverage re-measure); Axe 2: local export (handoff absent); Axe 3: LRN-004 written + competency map updated. Sprint cycle complete."
+activity_history:                      # list of { activity, completed_at, sprint, notes } — scoped to sprint 3
 
-# Stale sprint detection (complexity/session-based, not calendar-based)
+# Sprint 3 history (sprint 2 archived in docs/sprints/sprint-02/plan-summary.md)
+  - activity: /gse:collect
+    completed_at: "2026-12-04T16:00:00Z"
+    sprint: 3
+    notes: "Sprint-3 inventory — 12 src files, 11 test files, 2.3 KB plain CSS, 3 deps; backlog compacted (13 shipped TASKs → backlog-archive.yaml)."
+  - activity: /gse:assess
+    completed_at: "2026-12-04T16:03:00Z"
+    sprint: 3
+    notes: "Gap analysis — the DEC-019 UI direction is uncovered on all four counts (tokens, layout, mobile targets, dark mode)."
+  - activity: /gse:plan
+    completed_at: "2026-12-04T16:06:00Z"
+    sprint: 3
+    notes: "Sprint 3 opened (PLN-003) — 4 UI tasks, 6/10 points; foundation → layout → mobile → dark mode."
 sessions_without_progress: 0           # reset at sprint-2 promotion
 task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume
   TASK-001: done
