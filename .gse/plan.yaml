@@ -59,8 +59,14 @@ workflow:
     - activity: produce
       completed_at: "2026-12-04T16:02:00Z"
       notes: "4 tasks produced — tokens+contrast (TASK-015), header+cards (TASK-016), mobile targets (TASK-017), dark mode (TASK-018); 157/157 tests, lint+build green; budget 6/6."
-  active: review
-  pending: [deliver]
+    - activity: review
+      completed_at: "2026-12-04T16:12:00Z"
+      notes: "6 perspectives + devil's advocate — 13 findings (2 HIGH, 6 MEDIUM, 5 LOW); security clean."
+    - activity: fix
+      completed_at: "2026-12-04T16:20:00Z"
+      notes: "All HIGH + MEDIUM fixed (link token, mirror↔CSS drift guard, dark card edges, type scale, quiet Delete, deps test, honest semantics claim); 172/172 tests."
+  active: deliver
+  pending: []
   skipped: []
 
 coherence:

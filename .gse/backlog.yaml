@@ -49,7 +49,7 @@ items:
       implements: [REQ-108, REQ-112]
       derives_from: [DEC-019]
     acceptance_criteria: "A written style guide (palette, spacing, type, component styles) plus colour tokens used by the app; a dark theme driven by prefers-color-scheme; both themes meet the contrast the current UI meets."
-    status: review
+    status: done
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -76,7 +76,7 @@ items:
       implements: [REQ-109]
       derives_from: [DEC-019, TASK-015]
     acceptance_criteria: "Both pages show the header bar + card layout; nav still moves between Dashboard and Add; no layout regression at 375px (no horizontal scroll, no clipped text)."
-    status: review
+    status: done
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -103,7 +103,7 @@ items:
       implements: [REQ-110]
       derives_from: [DEC-019, TASK-016]
     acceptance_criteria: "On a phone, each expense row is a single tappable card and Delete is easy to hit; nav links are at least 44px tall; keyboard focus stays visible."
-    status: review
+    status: done
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -130,7 +130,7 @@ items:
       implements: [REQ-111, REQ-112]
       derives_from: [DEC-019, TASK-015]
     acceptance_criteria: "With the OS in dark mode the app renders a readable dark theme; with light mode it renders the light theme; status messages keep icon + bold + colour (never colour alone)."
-    status: review
+    status: done
     requires_review: true
     delivered_at: null
     completed_at: null
