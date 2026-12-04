@@ -13,6 +13,9 @@ const notYourCode = [...configDefaults.exclude, '.worktrees/**', '.gse-sandbox/*
 
 export default defineConfig({
   plugins: [react()],
+  // GitHub Pages serves a project site under /<repo>/. The Pages workflow sets
+  // DEPLOY_BASE=/calcapp/; local dev, tests and preview keep the default '/'.
+  base: process.env.DEPLOY_BASE ?? '/',
   // `npm start` / `npm run preview` serve the built app (dist/) on $PORT (default 3000)
   preview: {
     port: Number(process.env.PORT) || 3000,
