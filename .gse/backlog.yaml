@@ -377,6 +377,40 @@ items:
     github_issue: null
     created: "2026-12-04T13:05:00Z"
     updated: "2026-12-04T13:05:00Z"
+  - id: TASK-013
+    title: "Serve the router under the build base so GitHub Pages opens on the dashboard"
+    description: "The GitHub Pages build is served at /calcapp/ (DEPLOY_BASE=/calcapp/), but createBrowserRouter was created with no basename, so the root URL /calcapp/ matched no route and the errorElement rendered 'Something went wrong'. Taking the basename from Vite's import.meta.env.BASE_URL fixes it."
+    artefact_type: code
+    sprint: null
+    priority: should
+    complexity: 1
+    traces:
+      implements: []
+      derives_from: []
+    acceptance_criteria: "Opening the deployed app root shows the dashboard, and a deep link under the base still resolves; locally (base '/') behaviour is unchanged."
+    status: delivered
+    requires_review: false
+    delivered_at: "2026-12-04T13:17:00Z"
+    completed_at: "2026-12-04T13:17:00Z"
+    origin: ad-hoc
+    origin_ref: "quick"
+    git:
+      branch: "gse/quick/github-pages-basename"
+      branch_status: active
+      worktree: null
+      worktree_status: null
+      last_commit: "2026-12-04T13:17:00Z"
+      uncommitted_changes: 0
+    github_issue: null
+    test_evidence:
+      status: pass
+      campaign_ref: null
+      timestamp: "2026-12-04T13:17:00Z"
+      pass_rate: 100
+      code_coverage: null
+      summary: "100/100 tests pass (9 files); new tests/basename.test.tsx reproduces the /calcapp/ miss and proves the basename fix; lint clean; DEPLOY_BASE=/calcapp/ build green."
+    created: "2026-12-04T13:17:00Z"
+    updated: "2026-12-04T13:17:00Z"
   # list of:
   # - id: TASK-NNN                       # Unique, never recycled
   #   title: ""                          # Short one-line title
