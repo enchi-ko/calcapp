@@ -221,8 +221,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 2
     summarized: false
 
-last_activity: "/gse:reqs"             # e.g., /gse:produce
-last_activity_timestamp: "2026-12-04T13:38:00Z"            # ISO 8601 timestamp
+last_activity: "/gse:design"           # e.g., /gse:produce
+last_activity_timestamp: "2026-12-04T13:55:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -236,6 +236,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-04T13:38:00Z"
     sprint: 2
     notes: "Sprint 2 requirements approved — REQ-005 (category filter) + REQ-106 (a11y) + REQ-107 (maintainability); OQ-002 resolved (dropdown, DEC-018); OQ-003 → DESIGN."
+  - activity: /gse:design
+    completed_at: "2026-12-04T13:55:00Z"
+    sprint: 2
+    notes: "DES-006..008 approved; OQ-003 resolved (reset per visit); security pass 4 LOW + invariants RVW-132/133; inform-tier choices accepted as-is."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # reset at sprint-2 promotion

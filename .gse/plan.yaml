@@ -47,8 +47,11 @@ workflow:
     - activity: reqs
       completed_at: "2026-12-04T13:38:00Z"
       notes: "REQ-005/106/107 approved; OQ-002 resolved (dropdown → DEC-018); OQ-003 parked for DESIGN; quality pass fixed 1 HIGH + 1 MEDIUM."
-  active: design
-  pending: [preview, tests, produce, review, deliver]
+    - activity: design
+      completed_at: "2026-12-04T13:55:00Z"
+      notes: "DES-006..008 approved — pure filterByCategory helper; labelled <select> with per-visit reset (OQ-003); total = monthTotal(visible). Security pass: 4 LOW, invariants RVW-132/133 pinned."
+  active: preview
+  pending: [tests, produce, review, deliver]
   skipped: []
 
 coherence:
