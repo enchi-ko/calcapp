@@ -111,4 +111,42 @@ describe('add expense flow', () => {
     expect(expenses).toHaveLength(1)
     expect(expenses[0]?.id).toBeTruthy()
   })
+
+  // TST-021 — REQ-002 AC1 (the recovery half, DEC-006): after a failed save the
+  // typed expense is preserved on the form and a retry succeeds — nothing is lost.
+  it('TST-021: after a failed save the typed expense survives a successful retry', () => {
+    const realSetItem = Storage.prototype.setItem
+    let writes = 0
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(function (
+      this: Storage,
+      key: string,
+      value: string,
+    ) {
+      writes += 1
+      // The first write fails; the retry's write goes through.
+      if (writes === 1) throw new Error('quota exceeded')
+      realSetItem.call(this, key, value)
+    })
+
+    renderAddPage()
+    fillForm()
+
+    // Failed: still on the form, every typed value kept, nothing stored — and the
+    // failed write is never persisted.
+    expect(screen.getByRole('heading', { name: 'Add Expense' })).toBeInTheDocument()
+    expect(screen.getByLabelText('Amount')).toHaveValue(42.5)
+    expect(screen.getByLabelText('Category')).toHaveValue('Food')
+    expect(screen.getByLabelText('Date')).toHaveValue('2026-11-10')
+    expect(screen.getByRole('alert')).toHaveTextContent(/still here/i)
+    expect(loadExpenses().expenses).toHaveLength(0)
+
+    // Retry by hand (DEC-006): submit the same values again.
+    fireEvent.click(screen.getByRole('button', { name: 'Add' }))
+
+    // Recovered: back on the dashboard with exactly one expense saved.
+    expect(screen.getByRole('heading', { name: 'CalcApp' })).toBeInTheDocument()
+    const { expenses } = loadExpenses()
+    expect(expenses).toHaveLength(1)
+    expect(expenses[0]).toMatchObject({ amount: 42.5, category: 'Food', date: '2026-11-10' })
+  })
 })
