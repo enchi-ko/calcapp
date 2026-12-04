@@ -49,7 +49,7 @@ items:
       implements: []
       derives_from: [RVW-5]
     acceptance_criteria: "With storage throwing, loading an expense list never throws, and adding an expense surfaces a message instead of losing it silently."
-    status: in-progress
+    status: review
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -60,11 +60,18 @@ items:
       branch_status: active
       worktree: ".worktrees/sprint-01-feat-storage-guard"
       worktree_status: active
-      last_commit: "2026-12-04T11:26:00Z"
+      last_commit: "2026-12-04T11:36:00Z"
       uncommitted_changes: 0
+    test_evidence:
+      status: pass
+      campaign_ref: null
+      timestamp: "2026-12-04T11:36:00Z"
+      pass_rate: 100
+      code_coverage: null
+      summary: "78/78 tests pass on branch gse/sprint-01/feat/storage-guard; the 6 red checks (TST-005..008, TST-010, TST-012) are green. Storage never throws; AddExpense keeps the form on failure; Home shows the skipped-entries notice."
     github_issue: null
     created: "2026-12-03T13:47:37Z"
-    updated: "2026-12-04T11:26:00Z"
+    updated: "2026-12-04T11:36:00Z"
   - id: TASK-003
     title: "Generate expense ids without a secure context"
     description: "crypto.randomUUID() needs a secure context; over plain HTTP or on older browsers it is undefined and submit throws."
