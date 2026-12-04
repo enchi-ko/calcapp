@@ -1,4 +1,4 @@
-import { CATEGORIES, newExpenseId, validateExpense } from '../src/expense'
+import { CATEGORIES, filterByCategory, newExpenseId, validateExpense } from '../src/expense'
 
 describe('CATEGORIES', () => {
   it('is the fixed list from the plan', () => {
@@ -192,5 +192,35 @@ describe('newExpenseId', () => {
     } finally {
       vi.useRealTimers()
     }
+  })
+})
+
+describe('filterByCategory (REQ-005 / DES-006)', () => {
+  const rows = [
+    { id: 'a', amount: 1, category: 'Food' as const, date: '2026-11-01' },
+    { id: 'b', amount: 2, category: 'Transport' as const, date: '2026-10-01' },
+    { id: 'c', amount: 3, category: 'Food' as const, date: '2026-09-01' },
+  ]
+
+  // TST-053 — DES-006: "all" returns every row, in order, as a copy.
+  it('TST-053: "all" returns every row in order and never mutates the input', () => {
+    const result = filterByCategory(rows, 'all')
+
+    expect(result).toEqual(rows)
+    expect(result).not.toBe(rows) // a copy, not the same array
+  })
+
+  // TST-054 — DES-006: a category returns exactly its rows.
+  it('TST-054: a category returns exactly its matching rows', () => {
+    expect(filterByCategory(rows, 'Food').map((r) => r.id)).toEqual(['a', 'c'])
+    expect(filterByCategory(rows, 'Leisure')).toEqual([])
+  })
+
+  // TST-055 — DES-006: the row shape (including id) is preserved.
+  it('TST-055: preserves each row (keeps its id)', () => {
+    const result = filterByCategory(rows, 'Transport')
+
+    expect(result).toHaveLength(1)
+    expect(result[0].id).toBe('b')
   })
 })

@@ -82,3 +82,18 @@ export function newExpenseId(): string {
   }
   return `id-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`
 }
+
+// The dashboard's category filter: one category, or every category ("all").
+// The value is only ever produced by the category <select> (DES-007 / RVW-132).
+export type CategoryFilter = Category | 'all'
+
+// The expenses shown for a chosen filter — a pure list-shaping helper, never a
+// write path (DES-006 / DES-008 / RVW-133). Generic so the dashboard keeps each
+// row's id. "all" returns a copy; the input is never mutated.
+export function filterByCategory<T extends ExpenseDraft>(
+  expenses: readonly T[],
+  filter: CategoryFilter,
+): T[] {
+  if (filter === 'all') return [...expenses]
+  return expenses.filter((expense) => expense.category === filter)
+}

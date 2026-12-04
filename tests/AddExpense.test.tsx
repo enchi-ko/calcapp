@@ -56,7 +56,7 @@ describe('add expense flow', () => {
     expect(items[0]).toHaveTextContent('42.50 €')
     expect(items[0]).toHaveTextContent('Food')
     expect(items[0]).toHaveTextContent('2026-11-10')
-    expect(screen.getByText('Total: 42.50 €')).toBeInTheDocument()
+    expect(screen.getByText('Total this month: 42.50 €')).toBeInTheDocument()
   })
 
   // TST-010 — REQ-002 scenario 1 / REQ-103: a failed save keeps every typed value,
