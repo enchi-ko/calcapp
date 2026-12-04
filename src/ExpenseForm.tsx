@@ -36,7 +36,12 @@ export default function ExpenseForm({ onAdd }: Props) {
 
   return (
     <form onSubmit={handleSubmit}>
-      {error !== null && <p role="alert">{error.message}</p>}
+      {error !== null && (
+        <p className="alert alert--error" role="alert">
+          <span aria-hidden="true">⚠️</span>
+          <strong>{error.message}</strong>
+        </p>
+      )}
 
       <label>
         Amount

@@ -1,5 +1,5 @@
 import { StrictMode } from 'react'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { routes } from '../src/App'
 import { loadExpenses, STORAGE_KEY } from '../src/storage'
@@ -20,6 +20,11 @@ function fillForm(date = '2026-11-10') {
   fireEvent.change(screen.getByLabelText('Category'), { target: { value: 'Food' } })
   fireEvent.change(screen.getByLabelText('Date'), { target: { value: date } })
   fireEvent.click(screen.getByRole('button', { name: 'Add' }))
+}
+
+// The expense rows of the dashboard table, without the header row.
+function bodyRows() {
+  return within(screen.getByRole('table')).getAllByRole('row').slice(1)
 }
 
 describe('add expense flow', () => {
@@ -48,7 +53,7 @@ describe('add expense flow', () => {
       date: '2026-11-10',
     })
 
-    const items = screen.getAllByRole('listitem')
+    const items = bodyRows()
     expect(items).toHaveLength(1)
     expect(items[0]).toHaveTextContent('42.50 €')
     expect(items[0]).toHaveTextContent('Food')
@@ -74,6 +79,9 @@ describe('add expense flow', () => {
     const alert = screen.getByRole('alert')
     expect(alert).toHaveTextContent(/still here/i)
     expect(alert).toHaveFocus()
+    // TST-018 — REQ-105 (scenario 2): icon + bold text, never colour alone.
+    expect(alert.querySelector('[aria-hidden="true"]')).not.toBeNull()
+    expect(alert.querySelector('strong')).not.toBeNull()
   })
 
   // RVW-039 — a failed read must never be overwritten: the add is refused.

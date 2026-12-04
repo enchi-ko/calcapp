@@ -14,6 +14,17 @@ const stored: Expense[] = [
   { id: 'food', amount: 42.5, category: 'Food', date: '2026-11-10' },
 ]
 
+// The expense rows of the table, without the header row.
+function bodyRows() {
+  return within(screen.getByRole('table')).getAllByRole('row').slice(1)
+}
+
+function deleteButtonFor(category: string) {
+  return within(screen.getByText(category).closest('tr') as HTMLElement).getByRole('button', {
+    name: 'Delete',
+  })
+}
+
 describe('dashboard', () => {
   beforeEach(() => {
     // Freeze the clock so "this month" is always November 2026.
@@ -30,7 +41,7 @@ describe('dashboard', () => {
 
     renderDashboard()
 
-    const items = screen.getAllByRole('listitem')
+    const items = bodyRows()
     expect(items).toHaveLength(2)
     expect(items[0]).toHaveTextContent('42.50 €')
     expect(items[0]).toHaveTextContent('Food')
@@ -54,9 +65,9 @@ describe('dashboard', () => {
 
     renderDashboard()
 
-    fireEvent.click(within(screen.getByText(/Food/)).getByRole('button', { name: 'Delete' }))
+    fireEvent.click(deleteButtonFor('Food'))
 
-    const items = screen.getAllByRole('listitem')
+    const items = bodyRows()
     expect(items).toHaveLength(1)
     expect(items[0]).toHaveTextContent('Transport')
     expect(screen.queryByText(/Food/)).not.toBeInTheDocument()
@@ -70,9 +81,9 @@ describe('dashboard', () => {
 
     renderDashboard()
 
-    fireEvent.click(within(screen.getByText(/Food/)).getByRole('button', { name: 'Delete' }))
+    fireEvent.click(deleteButtonFor('Food'))
 
-    expect(screen.getAllByRole('listitem')).toHaveLength(2)
+    expect(bodyRows()).toHaveLength(2)
     expect(screen.getByText('Total: 42.50 €')).toBeInTheDocument()
     expect(loadExpenses().expenses).toEqual(stored)
   })
@@ -87,9 +98,9 @@ describe('dashboard', () => {
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
       throw new Error('quota exceeded')
     })
-    fireEvent.click(within(screen.getByText(/Food/)).getByRole('button', { name: 'Delete' }))
+    fireEvent.click(deleteButtonFor('Food'))
 
-    expect(screen.getAllByRole('listitem')).toHaveLength(2) // the row is kept
+    expect(bodyRows()).toHaveLength(2) // the row is kept
     expect(screen.getByRole('alert')).toHaveTextContent(/couldn't save/i)
   })
 
@@ -107,7 +118,7 @@ describe('dashboard', () => {
     renderDashboard()
 
     expect(screen.getByRole('status')).toHaveTextContent(/2 saved entries couldn't be read/i)
-    expect(screen.getAllByRole('listitem')).toHaveLength(1)
+    expect(bodyRows()).toHaveLength(1)
     expect(screen.getByText('Total: 42.50 €')).toBeInTheDocument()
   })
 
@@ -131,5 +142,32 @@ describe('dashboard', () => {
     expect(screen.getByText('No expenses yet')).toBeInTheDocument()
     expect(screen.getByText('Total: 0.00 €')).toBeInTheDocument()
     expect(screen.getByRole('status')).toHaveTextContent(/couldn't be read/i)
+  })
+
+  // TST-017 — REQ-105 (scenario 3): the expense list is a table.
+  it('TST-017: renders the expense list as a table with a header and one row each', () => {
+    saveExpenses(stored)
+
+    renderDashboard()
+
+    const table = screen.getByRole('table')
+    expect(within(table).getAllByRole('columnheader').map((h) => h.textContent)).toEqual([
+      'Amount',
+      'Category',
+      'Date',
+      'Action',
+    ])
+    expect(within(table).getAllByRole('row')).toHaveLength(3) // header + 2 expenses
+  })
+
+  // TST-018 — REQ-105 (scenario 2): the notice uses icon + bold text, never colour alone.
+  it('TST-018: the skipped notice carries an icon and bold text', () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([{ id: 'bad', amount: 'x' }]))
+
+    renderDashboard()
+
+    const notice = screen.getByRole('status')
+    expect(notice.querySelector('[aria-hidden="true"]')).not.toBeNull()
+    expect(notice.querySelector('strong')).not.toBeNull()
   })
 })

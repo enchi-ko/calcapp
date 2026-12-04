@@ -67,21 +67,48 @@ export default function Home() {
     <main className="app">
       <h1>CalcApp</h1>
       <p>Total: {formatAmount(total)}</p>
-      {deleteError !== null && <p role="alert">{deleteError}</p>}
-      {notice !== '' && <p role="status">{notice}</p>}
+
+      {/* Icon + bold text + colour — status is never colour alone (REQ-105). */}
+      {deleteError !== null && (
+        <p className="alert alert--error" role="alert">
+          <span aria-hidden="true">⚠️</span>
+          <strong>{deleteError}</strong>
+        </p>
+      )}
+      {notice !== '' && (
+        <p className="notice" role="status">
+          <span aria-hidden="true">ℹ️</span>
+          <strong>{notice}</strong>
+        </p>
+      )}
+
       {expenses.length === 0 ? (
         <p>{report.skipped > 0 ? 'No readable expenses to show' : 'No expenses yet'}</p>
       ) : (
-        <ul>
-          {newestFirst.map((expense) => (
-            <li key={expense.id}>
-              {formatAmount(expense.amount)} — {expense.category} — {expense.date}{' '}
-              <button type="button" onClick={() => handleDelete(expense.id)}>
-                Delete
-              </button>
-            </li>
-          ))}
-        </ul>
+        <table className="expenses">
+          <thead>
+            <tr>
+              <th scope="col">Amount</th>
+              <th scope="col">Category</th>
+              <th scope="col">Date</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {newestFirst.map((expense) => (
+              <tr key={expense.id}>
+                <td>{formatAmount(expense.amount)}</td>
+                <td>{expense.category}</td>
+                <td>{expense.date}</td>
+                <td>
+                  <button type="button" onClick={() => handleDelete(expense.id)}>
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       )}
     </main>
   )
