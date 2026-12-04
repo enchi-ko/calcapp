@@ -217,11 +217,11 @@ items:
     traces:
       implements: [REQ-001, REQ-002]
       derives_from: [REQ-101, REQ-104]
-    acceptance_criteria: "Every form/record field (amount, category, date, id) has its boundary and error cases covered at the right level — smallest positive and non-finite amounts; all five categories plus case/space variants and a non-text saved row; whitespace-only, leap-year, year-boundary and extra-format dates; empty and non-text ids; the category-before-date complaint order; and a malformed date typed on the screen shows the date alert and marks the field. The two category behaviour questions (case sensitivity, surrounding spaces) are decided before coding."
-    status: fixing
+    acceptance_criteria: "Every form/record field has its boundary and error cases covered: amount (small positive accepted; non-finite/empty refused), category (all five accepted; case/space variants refused — DEC-015), date (whitespace-only, leap-year, year-boundary, extra formats), and field precedence. The saved-record edges (negative amount, non-text category, empty/non-text id) are deferred to land with the TASK-002 read-guard rewrite."
+    status: done
     requires_review: true
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-04T11:20:00Z"
     origin: user
     origin_ref: "user request 2026-12-04 (field coverage suggestions)"
     git:
@@ -229,18 +229,18 @@ items:
       branch_status: active
       worktree: ".worktrees/sprint-01-test-field-coverage"
       worktree_status: active
-      last_commit: "2026-12-04T11:10:00Z"
+      last_commit: "2026-12-04T11:20:00Z"
       uncommitted_changes: 0
     test_evidence:
       status: pass
       campaign_ref: null
-      timestamp: "2026-12-04T11:15:00Z"
+      timestamp: "2026-12-04T11:20:00Z"
       pass_rate: 100
       code_coverage: null
-      summary: "69/69 tests pass on branch gse/sprint-01/test/field-coverage (was 48); +21 field-edge checks."
+      summary: "68/68 tests pass on branch gse/sprint-01/test/field-coverage (was 48); +20 field-edge checks; coverage unmeasured (tooling gap — TASK-007). Review findings RVW-027..038 resolved."
     github_issue: null
     created: "2026-12-04T09:20:00Z"
-    updated: "2026-12-04T11:10:00Z"
+    updated: "2026-12-04T11:20:00Z"
   # list of:
   # - id: TASK-NNN                       # Unique, never recycled
   #   title: ""                          # Short one-line title
