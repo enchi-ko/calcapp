@@ -269,3 +269,30 @@
 - **Rationale:** a tooling task legitimately has no user-facing requirement; the guardrail's designed exit is an explicit Override recorded as a DEC.
 - **Consequences:** Now: TASK-007 traces to no REQ (honest graph). 3 months: traceability stays accurate. 1 year: prefer a tooling NFR if such work recurs. Reversible: low.
 - **Traces:** derives_from: [RVW-170], decided_by: [TASK-007]
+
+### DEC-021 — The phone expense card is a container, not a tap target (supersedes part of DEC-019)
+
+- **Sprint:** 3
+- **Type:** behavioral
+- **Tier:** Gate
+- **Date:** 2026-12-04
+- **Decision:** On a phone, the expense row is a **card container with a 44px Delete button**; tapping the row body does **nothing**. This supersedes the "tappable expense-card rows" phrase of DEC-019.
+- **Context:** DEC-019 and the approved preview described tappable rows, but the only per-row action in the app is **Delete**. A whole-row tap next to a destructive action invites accidental deletion; the app has no detail/edit view to open.
+- **Options considered:** (1) **inert container + explicit 44px Delete** [chosen]; (2) whole-row tap opens a detail view (new screen — out of scope); (3) whole-row tap deletes (rejected: dangerous).
+- **Excluded alternative:** a row tap that deletes — excluded: one mis-tap from irreversible data loss, against the project's "never lose an expense" priority.
+- **Rationale:** an inert container with an explicit, quiet, thumb-sized button is the safe reading of "tappable card" for a list whose only action is destructive.
+- **Consequences:** Now: REQ-110 AC2 states the row body does nothing. 3 months: revisit if an edit/detail view lands. 1 year: a row tap can then open it. Reversible: low.
+- **Traces:** derives_from: [DEC-019, REQ-110], decided_by: [RVW-197]
+
+### DEC-022 — Sprint-3 documents were committed directly on the main line (process deviation)
+
+- **Sprint:** 3
+- **Type:** methodology-deviation
+- **Tier:** Gate
+- **Date:** 2026-12-04
+- **Decision:** Record that the sprint-3 artefacts (`a2c01ff`) were committed **directly on `main`**, outside the branch/merge discipline, and that the review's "nothing is lost" note understated it.
+- **Context:** AGENTS.md rule 3 allows only the plan, plan labels and merges on the main line; P12 treats main as sacred. The docs were written after the integration branch was cut, so committing them on the branch was impossible without merging first — the correct move, not taken.
+- **Options considered:** (1) **record the deviation** [chosen]; (2) rewrite history to move the commit (rejected: history rewrite); (3) ignore it (rejected: it caused RVW-198).
+- **Rationale:** a recorded deviation keeps the signal; the consequence (fixes that could not be applied on the reviewed branch) is already documented.
+- **Consequences:** Now: the deviation is visible. 3 months: sprint docs should be written **before** cutting the integration branch, or merged forward before REVIEW. Reversible: n/a (record only).
+- **Traces:** derives_from: [RVW-198, RVW-203]
