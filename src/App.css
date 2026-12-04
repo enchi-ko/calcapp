@@ -269,3 +269,12 @@ button {
   font-weight: 700;
   letter-spacing: -0.02em;
 }
+
+/* Delete inside a phone card: a full-width, thumb-sized target (REQ-110 AC2).
+   The row body itself does nothing — only this button acts (DES-014). */
+@media (max-width: 600px) {
+  .expenses td[data-label='Action'] button {
+    width: 100%;
+    min-height: var(--target);
+  }
+}
