@@ -45,3 +45,18 @@ competency_map:
       last_session: 2026-12-03
       mode: deep
       note: LRN-002
+    git-branching-and-merge:
+      level: practised
+      last_session: 2026-12-04
+      mode: quick
+      note: "sprint 1: one branch per task, worktrees, --no-ff merges, tag v0.2"
+    review-driven-development:
+      level: explained
+      last_session: 2026-12-04
+      mode: quick
+      note: "compound Axe 3: reviews caught 2 real defects before delivery"
+    accessibility-patterns:
+      level: explained
+      last_session: 2026-12-04
+      mode: quick
+      note: "compound Axe 3: role=alert/status, icon+text+colour, live-region timing"

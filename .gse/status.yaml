@@ -192,6 +192,14 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-03T15:16:50Z"
     sprint: 1
     notes: "TASK-001 produced (dates) — red→green, 48/48 tests, lint+build clean; status review; scope reconciled (aligned)"
+  - activity: /gse:deliver
+    completed_at: "2026-12-04T12:20:00Z"
+    sprint: 1
+    notes: "Sprint 1 delivered to main — 6 tasks, v0.2 tagged and pushed"
+  - activity: /gse:compound
+    completed_at: "2026-12-04T12:35:00Z"
+    sprint: 1
+    notes: "Capitalization — 3 axes; review caught 2 HIGH defects; methodology feedback exported (dashboard, guardrail); 1 learning note proposed"
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # reset — many TASK statuses changed since the last /gse:go
