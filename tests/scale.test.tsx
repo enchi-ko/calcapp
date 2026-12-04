@@ -1,5 +1,6 @@
-import { render, screen } from '@testing-library/react'
+import { render } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
+import { totalText } from './table-helpers'
 import { routes } from '../src/App'
 import type { ExpenseDraft } from '../src/expense'
 import { monthTotal } from '../src/money'
@@ -40,7 +41,7 @@ describe('scale — a large list still works correctly', () => {
     const router = createMemoryRouter(routes, { initialEntries: ['/'] })
     render(<RouterProvider router={router} />)
 
-    expect(screen.getByText('Total this month: 500.00 €')).toBeInTheDocument()
+    expect(totalText()).toBe('Total this month: 500.00 €')
 
     vi.useRealTimers()
   })

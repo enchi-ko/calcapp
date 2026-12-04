@@ -3,7 +3,7 @@ import { createMemoryRouter, RouterProvider } from 'react-router'
 import { routes } from '../src/App'
 import { loadExpenses, saveExpenses, STORAGE_KEY } from '../src/storage'
 import type { Expense } from '../src/storage'
-import { bodyRows, deleteButtonFor } from './table-helpers'
+import { bodyRows, deleteButtonFor, totalText } from './table-helpers'
 
 function renderDashboard() {
   const router = createMemoryRouter(routes, { initialEntries: ['/'] })
@@ -39,14 +39,14 @@ describe('dashboard', () => {
     expect(items[1]).toHaveTextContent('7.50 €')
     expect(items[1]).toHaveTextContent('Transport')
 
-    expect(screen.getByText('Total this month: 42.50 €')).toBeInTheDocument()
+    expect(totalText()).toBe('Total this month: 42.50 €')
   })
 
   it('says there is nothing to show and totals 0.00 € when there are no expenses', () => {
     renderDashboard()
 
     expect(screen.getByText('No expenses yet')).toBeInTheDocument()
-    expect(screen.getByText('Total this month: 0.00 €')).toBeInTheDocument()
+    expect(totalText()).toBe('Total this month: 0.00 €')
   })
 
   it('deletes only the confirmed expense from the list, the total and storage', () => {
@@ -62,7 +62,7 @@ describe('dashboard', () => {
     expect(items[0]).toHaveTextContent('Transport')
     // the deleted row is gone from the list (the filter's <option>Food</option> is not a row)
     expect(within(screen.getByRole('table')).queryByText('Food')).not.toBeInTheDocument()
-    expect(screen.getByText('Total this month: 0.00 €')).toBeInTheDocument()
+    expect(totalText()).toBe('Total this month: 0.00 €')
     expect(loadExpenses().expenses).toEqual([stored[0]])
   })
 
@@ -75,7 +75,7 @@ describe('dashboard', () => {
     fireEvent.click(deleteButtonFor('Food'))
 
     expect(bodyRows()).toHaveLength(2)
-    expect(screen.getByText('Total this month: 42.50 €')).toBeInTheDocument()
+    expect(totalText()).toBe('Total this month: 42.50 €')
     expect(loadExpenses().expenses).toEqual(stored)
   })
 
@@ -110,7 +110,7 @@ describe('dashboard', () => {
 
     expect(screen.getByRole('status')).toHaveTextContent(/2 saved entries couldn't be read/i)
     expect(bodyRows()).toHaveLength(1)
-    expect(screen.getByText('Total this month: 42.50 €')).toBeInTheDocument()
+    expect(totalText()).toBe('Total this month: 42.50 €')
   })
 
   // TST-013 — REQ-101: no notice when every saved entry was readable. (The status
@@ -133,7 +133,7 @@ describe('dashboard', () => {
     renderDashboard()
 
     expect(screen.getByText('No expenses yet')).toBeInTheDocument()
-    expect(screen.getByText('Total this month: 0.00 €')).toBeInTheDocument()
+    expect(totalText()).toBe('Total this month: 0.00 €')
     expect(screen.getByRole('status')).toHaveTextContent(/couldn't be read/i)
   })
 

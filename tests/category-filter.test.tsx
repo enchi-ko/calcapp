@@ -3,7 +3,7 @@ import { createMemoryRouter, RouterProvider } from 'react-router'
 import { routes } from '../src/App'
 import { loadExpenses, saveExpenses } from '../src/storage'
 import type { Expense } from '../src/storage'
-import { bodyRows } from './table-helpers'
+import { bodyRows, totalText } from './table-helpers'
 
 function renderDashboard() {
   const router = createMemoryRouter(routes, { initialEntries: ['/'] })
@@ -41,7 +41,7 @@ describe('category filter (REQ-005)', () => {
 
     expect(filterSelect()).toHaveValue('all')
     expect(bodyRows()).toHaveLength(4)
-    expect(screen.getByText(/Total this month: 50\.00 €/)).toBeInTheDocument()
+    expect(totalText()).toMatch(/Total this month: 50\.00 €/)
   })
 
   // TST-052 — REQ-005 AC7 / RVW-136: the total names its scope.
@@ -75,7 +75,7 @@ describe('category filter (REQ-005)', () => {
     fireEvent.change(filterSelect(), { target: { value: 'Food' } })
 
     expect(bodyRows()).toHaveLength(2) // 42.50 this month + 10.00 last month
-    expect(screen.getByText(/Total this month: 42\.50 €/)).toBeInTheDocument()
+    expect(totalText()).toMatch(/Total this month: 42\.50 €/)
   })
 
   // TST-047 — REQ-005 AC4: an empty category says so, list-scoped.
@@ -89,7 +89,7 @@ describe('category filter (REQ-005)', () => {
     expect(
       screen.getByText('No expenses in Leisure', { selector: 'p:not([role])' }),
     ).toBeInTheDocument()
-    expect(screen.getByText(/Total this month: 0\.00 €/)).toBeInTheDocument()
+    expect(totalText()).toMatch(/Total this month: 0\.00 €/)
   })
 
   // TST-048 — REQ-005 AC5 boundary (RQ-02): rows only outside this month.
@@ -102,7 +102,7 @@ describe('category filter (REQ-005)', () => {
     const items = bodyRows()
     expect(items).toHaveLength(1)
     expect(items[0]).toHaveTextContent('2026-09-01')
-    expect(screen.getByText(/Total this month: 0\.00 €/)).toBeInTheDocument()
+    expect(totalText()).toMatch(/Total this month: 0\.00 €/)
   })
 
   // TST-049 — REQ-005 AC6: back to All restores everything.
@@ -114,7 +114,7 @@ describe('category filter (REQ-005)', () => {
     fireEvent.change(filterSelect(), { target: { value: 'all' } })
 
     expect(bodyRows()).toHaveLength(4)
-    expect(screen.getByText(/Total this month: 50\.00 €/)).toBeInTheDocument()
+    expect(totalText()).toMatch(/Total this month: 50\.00 €/)
   })
 
   // TST-050 — REQ-005 AC8 / RVW-138: nothing stored → no filter to offer.
