@@ -162,3 +162,4 @@ review:
     - "Never derive a write from a read that may have failed — signal the failure, refuse the write, and carry unreadable rows forward (DEC-017)."
     - "A user-facing claim must be derivable from the implementation, not from the intent (RVW-039)."
     - "A test must fail when the behaviour it names is absent — no green-but-hollow assertions (RVW-027)."
+    - "A guard/policy test ships with a negative control that proves it fails on a violation (RVW-166)."

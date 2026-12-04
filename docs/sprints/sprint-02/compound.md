@@ -114,7 +114,28 @@ Workflow ledger: sprint-2 raw observations across the workflow axes condensed in
 
 ## Integration Outcomes
 
-*Populated by `/gse:integrate`.*
+*Routed by `/gse:integrate` on 2026-12-04.*
+
+### Axe 1 — Project
+
+| Item | Action |
+|------|--------|
+| Lesson: a guard/policy test needs a negative control | Added to `config.yaml → review.custom_checks` |
+| Debt: REQ-107 coverage re-measurement | Pool `TASK-019` created |
+| Debt: REQ-102 AC2 manual check | Already tracked (TASK-011, deferred) |
+
+### Axe 2 — Methodology
+
+| Source observation | Target | Issue URL |
+|--------------------|--------|-----------|
+| 5 themes (requirement verifiability, state integrity, test honesty, guardrail fit, review self-quality) | Local export | — (handoff file absent — route: local export) |
+
+### Axe 3 — Competencies
+
+| Item | Action |
+|------|--------|
+| LRN-004 — layered review & the devil's advocate | Written (`docs/learning/LRN-004-layered-review.md`) |
+| Competency map | Updated (testing, review/AI-integrity, accessibility) |
 
 ## Summary
 

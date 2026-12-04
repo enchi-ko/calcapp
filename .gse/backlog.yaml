@@ -581,6 +581,33 @@ items:
     github_issue: null
     created: "2026-12-04T13:56:00Z"
     updated: "2026-12-04T13:56:00Z"
+  - id: TASK-019
+    title: "Record coverage for the filter change (REQ-107 AC3)"
+    description: "Re-run test:coverage on the integrated branch (TASK-007 now merged) and record the number in TASK-012's test_evidence.code_coverage, closing REQ-107 AC3. Deferred at sprint-2 delivery because coverage was unmeasurable inside the feature worktree (RVW-148)."
+    artefact_type: test
+    sprint: null
+    priority: should
+    complexity: 1
+    traces:
+      implements: [REQ-107]
+      derives_from: [RVW-148]
+    acceptance_criteria: "Coverage of the filter's changed code is recorded and is at or above 80%."
+    status: open
+    requires_review: false
+    delivered_at: null
+    completed_at: null
+    origin: advisor
+    origin_ref: "compound sprint 2 technical debt (RVW-148)"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-04T15:35:00Z"
+    updated: "2026-12-04T15:35:00Z"
   # list of:
   # - id: TASK-NNN                       # Unique, never recycled
   #   title: ""                          # Short one-line title
