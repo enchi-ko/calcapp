@@ -64,8 +64,11 @@ workflow:
     - activity: tests
       completed_at: "2026-12-03T15:03:18Z"
       notes: "Test strategy approved — 29 TSTs (unit/integration/e2e/policy), ATDD, 80% coverage target on changed code"
-  active: produce
-  pending: [produce, review, deliver]
+    - activity: produce
+      completed_at: "2026-12-04T12:01:00Z"
+      notes: "All 6 sprint tasks produced (TASK-002 reviewed+fixed+merged; TASK-001/005 merged to integration; TASK-003/004/006 produced on branches at review); + TASK-008/009 done; budget 7/7"
+  active: review
+  pending: [review, deliver]
   skipped: []
 
 coherence:
