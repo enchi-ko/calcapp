@@ -218,7 +218,7 @@ items:
       implements: [REQ-001, REQ-002]
       derives_from: [REQ-101, REQ-104]
     acceptance_criteria: "Every form/record field (amount, category, date, id) has its boundary and error cases covered at the right level — smallest positive and non-finite amounts; all five categories plus case/space variants and a non-text saved row; whitespace-only, leap-year, year-boundary and extra-format dates; empty and non-text ids; the category-before-date complaint order; and a malformed date typed on the screen shows the date alert and marks the field. The two category behaviour questions (case sensitivity, surrounding spaces) are decided before coding."
-    status: in-progress
+    status: fixing
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -231,6 +231,13 @@ items:
       worktree_status: active
       last_commit: "2026-12-04T11:10:00Z"
       uncommitted_changes: 0
+    test_evidence:
+      status: pass
+      campaign_ref: null
+      timestamp: "2026-12-04T11:15:00Z"
+      pass_rate: 100
+      code_coverage: null
+      summary: "69/69 tests pass on branch gse/sprint-01/test/field-coverage (was 48); +21 field-edge checks."
     github_issue: null
     created: "2026-12-04T09:20:00Z"
     updated: "2026-12-04T11:10:00Z"

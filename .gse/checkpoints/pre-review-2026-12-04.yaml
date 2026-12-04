@@ -1,0 +1,12 @@
+# GSE-One Mini-Checkpoint (pre-review)
+# Created by /gse:review before delegating the parallel review of TASK-008.
+
+timestamp: "2026-12-04T11:15:00Z"
+activity: review
+task: TASK-008
+branch: gse/sprint-01/test/field-coverage
+worktree: .worktrees/sprint-01-test-field-coverage
+base: gse/sprint-01/integration
+head: "6555e56"
+reviewers: [test-strategist, code-reviewer, devil-advocate]
+note: "Test-only change (3 test files). Proportionate review — security/architecture/UX perspectives N/A. Diff: tests/expense.test.ts (+70), tests/ExpenseForm.test.tsx (+16), tests/money.test.ts (title). 69/69 green."
