@@ -33,7 +33,8 @@ describe('monthTotal', () => {
     { amount: 12, category: 'Leisure', date: '2026-11-02' },
   ]
 
-  it('sums only the expenses of the given month', () => {
+  // TST-004 — REQ-001 scenario 3: an expense is counted in the month of its date.
+  it('TST-004: sums only the expenses of the given month', () => {
     expect(monthTotal(expenses, '2026-11')).toBe(54.5)
   })
 

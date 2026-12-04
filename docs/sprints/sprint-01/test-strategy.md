@@ -6,18 +6,19 @@ gse:
   traces:
     derives_from: [PLN-001]
     implements: [REQ-001, REQ-002, REQ-003, REQ-004, REQ-101, REQ-102, REQ-103, REQ-104, REQ-105, DES-001, DES-002, DES-003, DES-004, DES-005]
-    decided_by: [DEC-006, DEC-009, DEC-012, DEC-014]
+    decided_by: [DEC-006, DEC-009, DEC-012, DEC-014, DEC-015]
   status: approved
   created: "2026-12-03"
-  updated: "2026-12-03"
+  updated: "2026-12-04"
 ---
 
 # Test Definitions — Sprint 1
 
 > Test ID convention: TST-001..009 unit, TST-010..019 integration, TST-020..029 E2E,
-> TST-030..039 policy. The `**Level:**` bullet is authoritative (id ranges are visual
-> convenience only). After the specs review (RVW-020..026) the E2E group is relabelled
-> `integration` — no browser runner is installed this sprint.
+> TST-030..039 policy, TST-040..043 unit (field-edge checks added by TASK-008). The
+> `**Level:**` bullet is authoritative (id ranges are visual convenience only). After the
+> specs review (RVW-020..026) the E2E group is relabelled `integration` — no browser runner
+> is installed this sprint.
 
 ## Test Strategy
 
@@ -68,6 +69,23 @@ gse:
 ### TST-009 — newExpenseId prefers randomUUID and falls back when absent
 - **Implements:** REQ-003, REQ-102, DES-003 · **Level:** unit
 - Given `crypto.randomUUID` present → its value is used; given it is undefined → a non-empty id is returned; two fallback ids differ.
+
+### TST-040 — validateExpense amount boundaries
+- **Implements:** REQ-001 · **Level:** unit
+- Given a draft, when validated, then a small positive amount (`0.01`) is accepted; a non-finite amount (`Infinity`/`-Infinity`/`NaN`) or an empty amount is refused with `field: amount`.
+- Note: the rule is `amount > 0` — sub-cent values are accepted this sprint (no cent-precision rule).
+
+### TST-041 — validateExpense category set (exact match)
+- **Implements:** REQ-001 · **Enforces:** DEC-015 · **Level:** unit
+- Given a draft, when validated, then each of the five `CATEGORIES` values is accepted; a value differing by case (`"food"`) or surrounding spaces (`" Food"`) is refused with `field: category`.
+
+### TST-042 — validateExpense date edges
+- **Implements:** REQ-001 · **Level:** unit
+- Given a draft, when validated, then a whitespace-only date is refused as **required** (not malformed); a real calendar date is accepted (incl. leap day `2024-02-29`, year ends `2026-01-01`/`2026-12-31`); an impossible leap day (`2025-02-29`) and extra formats (`2026-11-10T00:00:00`, `20261110`) are refused with `field: date`.
+
+### TST-043 — validateExpense field precedence
+- **Implements:** REQ-001 · **Level:** unit
+- Given several invalid fields at once, when validated, then the amount is reported before the category, and the category before the date.
 
 ## Integration Tests
 
@@ -153,7 +171,7 @@ gse:
 
 | Requirement | Unit | Integration | Manual | Risk |
 |-------------|------|-------------|--------|------|
-| REQ-001 | TST-001, TST-002, TST-004 | TST-011, TST-022 | — | high |
+| REQ-001 | TST-001, TST-002, TST-004, TST-040, TST-041, TST-042, TST-043 | TST-011, TST-022 | — | high |
 | REQ-002 | TST-005, TST-006, TST-007 | TST-010, TST-021, TST-023 | — | high |
 | REQ-003 | TST-009 | TST-016, TST-020 | — | medium |
 | REQ-004 | — | TST-014, TST-015, TST-019 | — | low |
@@ -171,3 +189,4 @@ gse:
   retraced to the read path, TST-015 retraced to DES-004, TST-016 gains `isSecureContext === false`,
   TST-018 names all three surfaces, the false "E2E" level removed, TST-024 marked manual.
 - TST ids must appear literally in the implemented tests so the deterministic TST-coverage check passes.
+- TASK-008 added the field-edge unit checks TST-040..043 (amount boundaries, category exact match under DEC-015, date edges, field precedence). The **on-screen malformed-date** path stays untestable in jsdom (`input[type=date]` blanks an unparseable value) — format rejection is proven at unit level (TST-002, TST-042); TST-011 covers the on-screen *blank-date* alert only.
