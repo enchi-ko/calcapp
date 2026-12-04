@@ -209,7 +209,7 @@ items:
     updated: "2026-12-04T09:12:00Z"
   - id: TASK-008
     title: "Widen the field validation tests to cover every field's edges"
-    description: "Add the 15 missing per-field checks suggested for the expense form/record. amount: 0.01 accepted, Infinity/NaN refused, empty refused, negative saved row dropped. category: all 5 valid values accepted, case variant (\"food\") and space variant (\" Food\") — behaviour decision first, non-text saved row dropped. date: whitespace-only -> 'Date is required', leap day (2024-02-29 ok / 2025-02-29 refused), year boundaries (2026-01-01 / 2026-12-31), extra formats ('2026-11-10T00:00:00', '20261110') refused. id: empty '' and non-text dropped. order: category complained before date. screen: a malformed date typed on the form shows the date alert and marks the field."
+    description: "Add the 15 missing per-field checks suggested for the expense form/record. amount: 0.01 accepted, Infinity/NaN refused, empty refused, negative saved row dropped. category: all 5 valid values accepted, case variant (\"food\") and space variant (\" Food\") — behaviour decision first, non-text saved row dropped. date: whitespace-only -> 'Date is required', leap day (2024-02-29 ok / 2025-02-29 refused), year boundaries (2026-01-01 / 2026-12-31), extra formats ('2026-11-10T00:00:00', '20261110') refused. id: empty '' and non-text dropped. order: category complained before date. screen: a malformed date typed on the form shows the date alert and marks the field. Partial (2026-12-04): the validateExpense and ExpenseForm checks are done on branch gse/sprint-01/test/field-coverage (69/69 green); the storage read-guard row edges (negative amount, non-text category, empty/non-text id) are deferred to land with TASK-002's read-guard rewrite."
     artefact_type: test
     sprint: null
     priority: should
@@ -218,22 +218,22 @@ items:
       implements: [REQ-001, REQ-002]
       derives_from: [REQ-101, REQ-104]
     acceptance_criteria: "Every form/record field (amount, category, date, id) has its boundary and error cases covered at the right level — smallest positive and non-finite amounts; all five categories plus case/space variants and a non-text saved row; whitespace-only, leap-year, year-boundary and extra-format dates; empty and non-text ids; the category-before-date complaint order; and a malformed date typed on the screen shows the date alert and marks the field. The two category behaviour questions (case sensitivity, surrounding spaces) are decided before coding."
-    status: open
+    status: in-progress
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: user
     origin_ref: "user request 2026-12-04 (field coverage suggestions)"
     git:
-      branch: null
-      branch_status: null
-      worktree: null
-      worktree_status: null
-      last_commit: null
+      branch: "gse/sprint-01/test/field-coverage"
+      branch_status: active
+      worktree: ".worktrees/sprint-01-test-field-coverage"
+      worktree_status: active
+      last_commit: "2026-12-04T11:10:00Z"
       uncommitted_changes: 0
     github_issue: null
     created: "2026-12-04T09:20:00Z"
-    updated: "2026-12-04T09:20:00Z"
+    updated: "2026-12-04T11:10:00Z"
   # list of:
   # - id: TASK-NNN                       # Unique, never recycled
   #   title: ""                          # Short one-line title
