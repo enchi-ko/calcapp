@@ -219,7 +219,7 @@ items:
       implements: [REQ-107]
       derives_from: []
     acceptance_criteria: "Running test:coverage inside a task worktree reports the real coverage of the changed modules (not 0%); eslint does not scan or fail on .worktrees copies; the strategy's 80% coverage target becomes verifiable per task."
-    status: review
+    status: fixing
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -348,7 +348,7 @@ items:
       implements: [REQ-102]
       derives_from: []
     acceptance_criteria: "The production build served over http lets a user add an expense with no thrown error end-to-end; the check is recorded as performed in test-reports/TST-025-manual.md."
-    status: done
+    status: fixing
     requires_review: false
     delivered_at: null
     completed_at: "2026-12-04T14:24:00Z"
@@ -382,7 +382,7 @@ items:
       implements: [REQ-005, REQ-106, REQ-107]
       derives_from: [PLN-002]
     acceptance_criteria: "The dashboard offers a category filter (default: all categories); selecting one category shows only the matching expenses; the empty state adapts when nothing matches; the filter is keyboard-accessible and announced."
-    status: review
+    status: fixing
     requires_review: true
     delivered_at: null
     completed_at: null

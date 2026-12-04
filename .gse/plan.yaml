@@ -59,7 +59,10 @@ workflow:
     - activity: produce
       completed_at: "2026-12-04T14:24:00Z"
       notes: "4 tasks produced — TASK-007 (tooling, review), TASK-012 (filter, ATDD, review), TASK-010 (retry test, done), TASK-011 (manual http check, done — human evidence pending); budget 5/5."
-  active: review
+    - activity: review
+      completed_at: "2026-12-04T14:40:00Z"
+      notes: "6 perspectives + devil's advocate (isolated) — 32 findings (5 HIGH, 11 MEDIUM, 16 LOW); TASK-012/007/011 → fixing; FIX inserted."
+  active: fix
   pending: [deliver]
   skipped: []
 

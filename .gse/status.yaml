@@ -4,7 +4,7 @@
 
 gse_version: "0.93.5"                   # filled by /gse:hug from VERSION registry at project init
 current_sprint: 2                      # incremented by /gse:plan --strategic at sprint promotion
-current_phase: LC01                    # LC00 | LC01 | LC02 | LC03 — LC01: sprint 2 planning/requirements
+current_phase: LC02                    # LC00 | LC01 | LC02 | LC03 — LC02: sprint 2 engineering (reqs..produce closed; review done)
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
 session_paused: false                  # true between /gse:pause and /gse:resume
@@ -13,17 +13,17 @@ pause_checkpoint: ""                   # filename of the active checkpoint (stal
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
 health:
-  score: 0.0                           # Composite score 0-10
+  score: 7.4                           # Composite score 0-10
   dimensions:
-    requirements_coverage: 0           # 0-10: % of REQ with linked passing tests
-    test_pass_rate: 0                  # 0-10: % of tests passing
-    design_debt: 0                     # 0-10: inverse of known shortcuts
-    review_findings: 0                 # 0-10: ratio of resolved findings
-    complexity_budget: 0               # 0-10: budget consumption ratio
-    traceability: 0                    # 0-10: % of artefacts with traces
-    git_hygiene: 0                     # 0-10: branch health
-    ai_integrity: 0                    # 0-10: unverified assertions, engagement
-  last_computed: ""                    # ISO 8601 timestamp
+    requirements_coverage: 8           # 0-10: % of REQ with linked passing tests (REQ-102 AC2 uncovered)
+    test_pass_rate: 10                 # 0-10: % of tests passing (117/117 + 101/101, all green)
+    design_debt: 8                     # 0-10: inverse of known shortcuts (stale design.md bullets)
+    review_findings: 2                 # 0-10: ratio of resolved findings (5 HIGH + 11 MEDIUM open, 2 process findings fixed)
+    complexity_budget: 10              # 0-10: budget consumption ratio (5/5, not over)
+    traceability: 7                    # 0-10: % of artefacts with traces (AC↔TST numbering + TASK-007 link issues)
+    git_hygiene: 8                     # 0-10: branch health (one stale sprint-1 docs branch remains)
+    ai_integrity: 6                    # 0-10: unverified assertions, engagement (DA found false-certainty items)
+  last_computed: "2026-12-04T14:40:00Z"  # ISO 8601 timestamp
 
 # (Sprint complexity budget lives in plan.yaml.budget, per gse-orchestrator.md Sprint Plan
 # Maintenance. Micro mode — no plan.yaml — has no budget by design.
@@ -253,8 +253,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 2
     summarized: false
 
-last_activity: "/gse:produce"          # e.g., /gse:produce
-last_activity_timestamp: "2026-12-04T14:24:00Z"            # ISO 8601 timestamp
+last_activity: "/gse:review"           # e.g., /gse:produce
+last_activity_timestamp: "2026-12-04T14:40:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -300,6 +300,18 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-04T14:24:00Z"
     sprint: 2
     notes: "TASK-011 prepared (TST-025 http-build manual check) — production build served over http at localhost:3000; steps + record provided; evidence skipped/manual (needs a browser; automated equivalent TST-016 passes). All 4 sprint tasks produced."
+  - activity: /gse:review
+    completed_at: "2026-12-04T14:40:00Z"
+    sprint: 2
+    notes: "6 perspectives + devil's advocate (isolated) — 32 findings (5 HIGH, 11 MEDIUM, 16 LOW). TASK-012/007/011 → fixing. Next: FIX."
+  - axis: "quality_trends+workflow_health+engagement_pattern"
+    moment: "activity_close:/gse:review"
+    observation: "advise — first review of sprint 2 surfaced 5 HIGH + 11 MEDIUM, notably a must-REQ a11y outcome not truly met (RVW-142), a state-integrity violation (TASK-011 done on skipped evidence, RVW-162), and a false-assurance policy test (RVW-166). The standard review and the devil's advocate disagreed on severity for two items — evidence that adversarial review adds signal. Action: FIX before DELIVER."
+    evidence: "review.md — 32 findings; review_findings_open 16; TASK-011 done→fixing"
+    severity: medium
+    timestamp: "2026-12-04T14:40:00Z"
+    sprint: 2
+    summarized: false
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # reset at sprint-2 promotion
@@ -319,7 +331,7 @@ task_status_snapshot:                  # map TASK-id → status at the end of th
   TASK-013: delivered
 
 # Review findings counter (used by hooks)
-review_findings_open: 0
+review_findings_open: 16
 
 # /gse:audit history — appended by /gse:audit Step 6 after each audit execution.
 # Used for trend analysis (spec §14 Methodology Audit) and /gse:audit --auto cooldown checks.
