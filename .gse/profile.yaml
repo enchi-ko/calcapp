@@ -54,7 +54,7 @@ competency_map:
       level: explained
       last_session: 2026-12-04
       mode: quick
-      note: "compound Axe 3: reviews caught 2 real defects before delivery"
+      note: LRN-003
     accessibility-patterns:
       level: explained
       last_session: 2026-12-04
