@@ -216,10 +216,10 @@ items:
     priority: should
     complexity: 1
     traces:
-      implements: []
+      implements: [REQ-107]
       derives_from: []
     acceptance_criteria: "Running test:coverage inside a task worktree reports the real coverage of the changed modules (not 0%); eslint does not scan or fail on .worktrees copies; the strategy's 80% coverage target becomes verifiable per task."
-    status: planned
+    status: review
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -227,10 +227,10 @@ items:
     origin_ref: "coach /gse:go workflow_health 2026-12-04"
     git:
       branch: "gse/sprint-02/chore/worktree-coverage"
-      branch_status: planned
-      worktree: null
-      worktree_status: null
-      last_commit: null
+      branch_status: active
+      worktree: ".worktrees/sprint-02-chore-worktree-coverage"
+      worktree_status: active
+      last_commit: "2026-12-04T14:06:00Z"
       uncommitted_changes: 0
     github_issue: null
     created: "2026-12-04T09:12:00Z"
