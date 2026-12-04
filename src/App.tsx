@@ -1,16 +1,25 @@
-import { createBrowserRouter, Link, Outlet, RouterProvider } from 'react-router'
+import { createBrowserRouter, NavLink, Outlet, RouterProvider } from 'react-router'
 import Home from './pages/Home'
 import AddExpense from './pages/AddExpense'
 import ErrorPage from './pages/ErrorPage'
 import { routerBasename } from './basename'
 
+// The shared chrome: one header bar on every page (REQ-109 AC1/AC2). The app
+// name is a wordmark, not a heading — each page keeps exactly one <h1>.
 function Layout() {
   return (
     <>
-      <nav>
-        <Link to="/">Dashboard</Link>
-        <Link to="/add">Add Expense</Link>
-      </nav>
+      <header className="header">
+        <span className="brand">
+          CalcApp<span className="brand-dot">.</span>
+        </span>
+        <nav>
+          <NavLink to="/" end>
+            Dashboard
+          </NavLink>
+          <NavLink to="/add">Add Expense</NavLink>
+        </nav>
+      </header>
       <Outlet />
     </>
   )

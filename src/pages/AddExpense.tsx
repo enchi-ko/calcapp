@@ -60,7 +60,9 @@ export default function AddExpense() {
           {saveError}
         </Message>
       )}
-      <ExpenseForm onAdd={handleAdd} />
+      <section className="card" aria-label="Add an expense">
+        <ExpenseForm onAdd={handleAdd} />
+      </section>
     </main>
   )
 }

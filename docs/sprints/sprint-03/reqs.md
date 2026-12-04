@@ -67,7 +67,7 @@ Sprint goal: *give CalcApp its "calm & focused" look — sage accent, header bar
 - **Description:** As the app user on a phone, I want to hit controls with my thumb without aiming, so that I don't mis-tap — especially Delete.
 - **Acceptance criteria:**
   - **AC1:** every interactive control (nav links, form fields, buttons, the category filter) declares a hit area of at least **44 × 44 CSS px** — verified by a CSS-declaration scan; the rendered size at 375px is a recorded manual check. "Phone" means the existing **≤600px** breakpoint.
-  - **AC2:** on a phone viewport, each expense row is **the existing table row displayed as a block card** — the `<table>`, header row and cell semantics are preserved (REQ-105 AC3 / TST-017 still hold); Delete stays inside the row and is ≥44px. Tapping the row body performs **no action** (delete is only the explicit button).
+  - **AC2:** on a phone viewport, each expense row is **the existing table row displayed as a block card** — the same `<table>`/`<tr>`/`<td>` elements are used (REQ-105 AC3 holds for the elements; the ARIA roles are dropped by `display: block` — a recorded limit, checked manually); Delete stays inside the row and is ≥44px. Tapping the row body performs **no action** (delete is only the explicit button).
   - **AC3:** deleting still asks for confirmation and still removes exactly one expense (REQ-101 unchanged).
   - **AC4:** keyboard focus order stays logical (header → filter → list) and the focus ring is visible.
 - **Traces:** derives_from: [TASK-017, DEC-019, REQ-106]

@@ -13,3 +13,10 @@ export function bodyRows(): HTMLElement[] {
 export function deleteButtonFor(category: string) {
   return screen.getByRole('button', { name: new RegExp(`^Delete ${category} `) })
 }
+
+// The text of the total card. The label and the amount are separate elements
+// (REQ-109 card markup), so assertions read the region rather than one text node.
+export function totalText(): string {
+  const region = screen.getByRole('region', { name: 'Total' })
+  return (region.textContent ?? '').replace(/\s+/g, ' ').trim()
+}

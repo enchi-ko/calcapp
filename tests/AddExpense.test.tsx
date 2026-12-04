@@ -22,7 +22,7 @@ function fillForm(date = '2026-11-10') {
   fireEvent.click(screen.getByRole('button', { name: 'Add' }))
 }
 
-import { bodyRows } from './table-helpers'
+import { bodyRows, totalText } from './table-helpers'
 
 describe('add expense flow', () => {
   beforeEach(() => {
@@ -40,7 +40,7 @@ describe('add expense flow', () => {
     renderAddPage()
     fillForm()
 
-    expect(screen.getByRole('heading', { name: 'CalcApp' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Dashboard' })).toBeInTheDocument()
 
     const { expenses } = loadExpenses()
     expect(expenses).toHaveLength(1)
@@ -56,7 +56,7 @@ describe('add expense flow', () => {
     expect(items[0]).toHaveTextContent('42.50 €')
     expect(items[0]).toHaveTextContent('Food')
     expect(items[0]).toHaveTextContent('2026-11-10')
-    expect(screen.getByText('Total this month: 42.50 €')).toBeInTheDocument()
+    expect(totalText()).toBe('Total this month: 42.50 €')
   })
 
   // TST-010 — REQ-002 scenario 1 / REQ-103: a failed save keeps every typed value,
@@ -106,7 +106,7 @@ describe('add expense flow', () => {
     renderAddPage()
     fillForm()
 
-    expect(screen.getByRole('heading', { name: 'CalcApp' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Dashboard' })).toBeInTheDocument()
     const { expenses } = loadExpenses()
     expect(expenses).toHaveLength(1)
     expect(expenses[0]?.id).toBeTruthy()
@@ -144,7 +144,7 @@ describe('add expense flow', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Add' }))
 
     // Recovered: back on the dashboard with exactly one expense saved.
-    expect(screen.getByRole('heading', { name: 'CalcApp' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Dashboard' })).toBeInTheDocument()
     const { expenses } = loadExpenses()
     expect(expenses).toHaveLength(1)
     expect(expenses[0]).toMatchObject({ amount: 42.5, category: 'Food', date: '2026-11-10' })

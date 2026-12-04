@@ -105,8 +105,14 @@ export default function Home() {
 
   return (
     <main className="app">
-      <h1>CalcApp</h1>
-      <p>Total this month: {formatAmount(total)}</p>
+      <h1>Dashboard</h1>
+
+      <section className="card" aria-label="Total">
+        <p className="card-total">
+          <span className="card-total__label">Total this month:</span>{' '}
+          <span className="card-total__value">{formatAmount(total)}</span>
+        </p>
+      </section>
 
       {expenses.length > 0 && (
         <p>
@@ -148,6 +154,7 @@ export default function Home() {
         )}
       </p>
 
+      <section className="card" aria-label="Expenses">
       {expenses.length === 0 ? (
         <p>{report.skipped > 0 ? 'No readable expenses to show' : 'No expenses yet'}</p>
       ) : visible.length === 0 ? (
@@ -185,6 +192,7 @@ export default function Home() {
           </tbody>
         </table>
       )}
+      </section>
     </main>
   )
 }

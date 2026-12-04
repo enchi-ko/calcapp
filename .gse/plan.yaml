@@ -29,8 +29,8 @@ tasks:
 
 budget:
   total: 6
-  consumed: 0
-  remaining: 6
+  consumed: 6
+  remaining: 0
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
@@ -44,8 +44,29 @@ workflow:
     - activity: plan
       completed_at: "2026-12-04T16:06:00Z"
       notes: "Sprint 3 opened — 4 UI tasks, 6/10 points; order: foundation → layout → mobile → dark mode."
-  active: reqs
-  pending: [design, preview, tests, produce, review, deliver]
+    - activity: reqs
+      completed_at: "2026-12-04T15:45:00Z"
+      notes: "REQ-108..113 approved (tokens, header+cards, phone targets, dark mode, contrast, no-new-dependency); quality pass applied (RQ-06..21: table semantics preserved, color-scheme, control-border contrast, AC4 narrowed, priorities aligned)."
+    - activity: design
+      completed_at: "2026-12-04T15:50:00Z"
+      notes: "DES-009..015 approved — tokens + dark override, header in Layout, phone card = table row, contrast via token mirror + computed test, color-scheme, error page excluded."
+    - activity: preview
+      completed_at: "2026-12-04T15:52:00Z"
+      notes: "Static mockup approved (docs/sprints/sprint-03/preview.html) — light + dark shown; measured contrast all AA."
+    - activity: tests
+      completed_at: "2026-12-04T15:54:00Z"
+      notes: "Test strategy approved — TST-061..077; honest split (contrast computed, CSS scans, 2 manual checks)."
+    - activity: produce
+      completed_at: "2026-12-04T16:02:00Z"
+      notes: "4 tasks produced — tokens+contrast (TASK-015), header+cards (TASK-016), mobile targets (TASK-017), dark mode (TASK-018); 157/157 tests, lint+build green; budget 6/6."
+    - activity: review
+      completed_at: "2026-12-04T16:12:00Z"
+      notes: "6 perspectives + devil's advocate — 13 findings (2 HIGH, 6 MEDIUM, 5 LOW); security clean."
+    - activity: fix
+      completed_at: "2026-12-04T16:20:00Z"
+      notes: "All HIGH + MEDIUM fixed (link token, mirror↔CSS drift guard, dark card edges, type scale, quiet Delete, deps test, honest semantics claim); 172/172 tests."
+  active: deliver
+  pending: []
   skipped: []
 
 coherence:

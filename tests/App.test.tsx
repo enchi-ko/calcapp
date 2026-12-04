@@ -13,7 +13,7 @@ describe('App', () => {
   // case exercises the same routes the other page tests do.
   it('shows the CalcApp title on the home page', () => {
     renderAt('/')
-    expect(screen.getByRole('heading', { name: 'CalcApp' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Dashboard' })).toBeInTheDocument()
   })
 
   it('shows the Add Expense heading at /add', () => {

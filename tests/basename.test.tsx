@@ -39,7 +39,7 @@ describe('serving the app under a sub-path (GitHub Pages /calcapp/)', () => {
   // The fix: tell the router the base it is served under.
   it('with the basename, the deployed root /calcapp/ shows the dashboard', () => {
     renderAt('/calcapp/', '/calcapp')
-    expect(screen.getByRole('heading', { name: 'CalcApp' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Dashboard' })).toBeInTheDocument()
   })
 
   it('with the basename, a deep link under the base still resolves', () => {
