@@ -411,6 +411,40 @@ items:
       summary: "100/100 tests pass (9 files); new tests/basename.test.tsx reproduces the /calcapp/ miss and proves the basename fix; lint clean; DEPLOY_BASE=/calcapp/ build green."
     created: "2026-12-04T13:17:00Z"
     updated: "2026-12-04T13:17:00Z"
+  - id: TASK-014
+    title: "Space the header navigation links apart"
+    description: "The global CSS reset (`* { margin: 0; padding: 0 }`) left the 'Dashboard' and 'Add Expense' links flush together with no gap, and App.css had no `nav` rule to re-add one. A `nav { display: flex; gap: 1rem }` rule restores the spacing."
+    artefact_type: code
+    sprint: null
+    priority: should
+    complexity: 1
+    traces:
+      implements: []
+      derives_from: [REQ-105]
+    acceptance_criteria: "The 'Dashboard' and 'Add Expense' links are visually separated by at least 4px on every page (Dashboard and Add Expense)."
+    status: delivered
+    requires_review: false
+    delivered_at: "2026-12-04T13:25:00Z"
+    completed_at: "2026-12-04T13:25:00Z"
+    origin: ad-hoc
+    origin_ref: "quick"
+    git:
+      branch: "gse/quick/nav-spacing"
+      branch_status: active
+      worktree: null
+      worktree_status: null
+      last_commit: "2026-12-04T13:25:00Z"
+      uncommitted_changes: 0
+    github_issue: null
+    test_evidence:
+      status: pass
+      campaign_ref: null
+      timestamp: "2026-12-04T13:25:00Z"
+      pass_rate: 100
+      code_coverage: null
+      summary: "CSS-only change (no behavioural test); full suite 100/100 still green, lint clean. Spacing is verified by the `nav { gap: 1rem }` rule (16px, >= the 4px asked)."
+    created: "2026-12-04T13:25:00Z"
+    updated: "2026-12-04T13:25:00Z"
   # list of:
   # - id: TASK-NNN                       # Unique, never recycled
   #   title: ""                          # Short one-line title
