@@ -74,6 +74,9 @@ describe('add expense flow', () => {
     const alert = screen.getByRole('alert')
     expect(alert).toHaveTextContent(/still here/i)
     expect(alert).toHaveFocus()
+    // TST-018 — REQ-105 (scenario 2): icon + bold text, never colour alone.
+    expect(alert.querySelector('[aria-hidden="true"]')).not.toBeNull()
+    expect(alert.querySelector('strong')).not.toBeNull()
   })
 
   // RVW-039 — a failed read must never be overwritten: the add is refused.

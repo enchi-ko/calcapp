@@ -132,4 +132,31 @@ describe('dashboard', () => {
     expect(screen.getByText('Total: 0.00 €')).toBeInTheDocument()
     expect(screen.getByRole('status')).toHaveTextContent(/couldn't be read/i)
   })
+
+  // TST-017 — REQ-105 (scenario 3): the expense list is a table.
+  it('TST-017: renders the expense list as a table with a header and one row each', () => {
+    saveExpenses(stored)
+
+    renderDashboard()
+
+    const table = screen.getByRole('table')
+    expect(within(table).getAllByRole('columnheader').map((h) => h.textContent)).toEqual([
+      'Amount',
+      'Category',
+      'Date',
+      'Action',
+    ])
+    expect(within(table).getAllByRole('row')).toHaveLength(3) // header + 2 expenses
+  })
+
+  // TST-018 — REQ-105 (scenario 2): the notice uses icon + bold text, never colour alone.
+  it('TST-018: the skipped notice carries an icon and bold text', () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([{ id: 'bad', amount: 'x' }]))
+
+    renderDashboard()
+
+    const notice = screen.getByRole('status')
+    expect(notice.querySelector('[aria-hidden="true"]')).not.toBeNull()
+    expect(notice.querySelector('strong')).not.toBeNull()
+  })
 })

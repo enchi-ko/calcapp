@@ -26,6 +26,17 @@ describe('ExpenseForm', () => {
 
   // Submitting an invalid form must say what is wrong: doing nothing at all is
   // the worst possible answer to a click on Add.
+  // TST-018 — REQ-105 (scenario 2): the invalid-input message uses icon + bold text.
+  it('shows an icon and bold text on the invalid-input message', () => {
+    render(<ExpenseForm onAdd={vi.fn()} />)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Add' }))
+
+    const alert = screen.getByRole('alert')
+    expect(alert.querySelector('[aria-hidden="true"]')).not.toBeNull()
+    expect(alert.querySelector('strong')).not.toBeNull()
+  })
+
   it('reports the first offending field instead of submitting', () => {
     const onAdd = vi.fn()
     render(<ExpenseForm onAdd={onAdd} />)
