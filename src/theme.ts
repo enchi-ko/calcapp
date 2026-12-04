@@ -55,3 +55,20 @@ export function contrastRatio(a: string, b: string): number {
   const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x)
   return (light + 0.05) / (dark + 0.05)
 }
+
+// Dark theme: the same token names with dark values, so every component written
+// against the tokens works unchanged (REQ-111 / DES-009).
+export const darkTokens: TokenSet = {
+  bg: '#121614',
+  surface: '#1a201d',
+  text: '#e8ede9',
+  muted: '#a7b3ab',
+  accent: '#93c7a4',
+  accentContrast: '#121614',
+  border: '#2c3531',
+  borderStrong: '#6b7a72',
+  errBg: '#3a1f1c',
+  errText: '#ffb9ae',
+  infoBg: '#1b2a22',
+  infoText: '#a9d8b8',
+}

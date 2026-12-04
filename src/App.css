@@ -33,6 +33,31 @@
   color-scheme: light;
 }
 
+
+/* ============================================================================
+   Dark theme — follows the operating system (REQ-111, DES-009).
+   The same token NAMES with dark values, so no component needs a variant.
+   `color-scheme` makes the native date input and <select> follow too (DES-013).
+   ========================================================================== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #121614;
+    --color-surface: #1a201d;
+    --color-text: #e8ede9;
+    --color-text-muted: #a7b3ab;
+    --color-accent: #93c7a4;
+    --color-accent-contrast: #121614;
+    --color-border: #2c3531;
+    --color-border-strong: #6b7a72;
+    --color-err-bg: #3a1f1c;
+    --color-err-text: #ffb9ae;
+    --color-info-bg: #1b2a22;
+    --color-info-text: #a9d8b8;
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.3);
+    color-scheme: dark;
+  }
+}
+
 * {
   margin: 0;
   padding: 0;
