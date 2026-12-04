@@ -47,6 +47,7 @@ Requirements below cover the one code task in the sprint. The other three tasks 
   - **Given** the filter is set to a category with no expenses in the list at all, **when** the list renders, **then** the dashboard shows a message that names the category (e.g. "No expenses in Food" — list scope: the list is all-time, only the total is month-scoped) and the total reads `0.00 €`.
   - **Given** a category has rows, but none dated in the current month, **when** the filter is on that category, **then** the list shows those older rows and the total reads `0.00 €` (no empty message — the list is not empty).
   - **Given** a category filter is active, **when** the user returns the filter to **All**, **then** all expenses and the full month total reappear.
+  - **Given** a filtered list shows rows from an earlier month, **when** the total renders, **then** its label names its scope (**"Total this month"**), so the month-only total is not read as the list total (RVW-136).
   - **Given** there are no stored expenses at all, **when** the dashboard renders, **then** the existing "No expenses yet" empty state is shown, whatever the filter is.
   - **Given** a filtered view, **when** the user deletes a row, **then** the row is removed from the list and from storage and the view stays on the same category (no data loss — REQ-101 holds).
 - **Open questions:** OQ-002 (control form), OQ-003 (persistence of the selection).
@@ -65,7 +66,7 @@ Requirements below cover the one code task in the sprint. The other three tasks 
   - The filter control has a programmatic label (an associated `<label>` or `aria-label`) naming it as a category filter.
   - The filter is fully operable by keyboard alone (focusable, changeable, visible `:focus-visible`).
   - The selected state and the filtered result are never conveyed by colour alone (text or icon accompanies any colour).
-  - **Given** the filter changes, **when** the list updates, **then** the change is announced politely (a `role="status"` live region), so a screen-reader user learns the list changed.
+  - **Given** the filter changes, **when** the list updates, **then** the outcome is announced politely in a **permanently-mounted** `role="status"` region (its text updates; it is never re-rendered with its text inline) — covering the normal case ("Showing Food: 2 expenses", pluralised), the empty case ("No expenses in Housing"), and the case where a delete empties the filtered list (RVW-137).
 - **Traces:** derives_from: [TASK-012, REQ-105]
 
 ### REQ-107 — The filter logic is a pure, tested helper

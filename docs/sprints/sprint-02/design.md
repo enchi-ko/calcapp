@@ -107,6 +107,8 @@ Interface: expense.ts — filterByCategory  (new, REQ-005 / REQ-107)
 
 - No new total logic: the existing `monthTotal` runs on `visible` (REQ-005 AC3), so list and total can never disagree about scope.
 - The empty message distinguishes "nothing stored" from "nothing matches the filter" (REQ-005 AC4/AC5).
+- The total line is labelled by scope — **"Total this month"** (RVW-136) — so a filtered list showing older rows above a `0.00 €` total is not read as money missing.
+- The announcement is a **permanently-mounted** `role="status"` region whose text updates, defined for every outcome: normal (`Showing {category}: {n} expense(s)`), empty (`No expenses in {category}`), and post-delete (RVW-137). The filter control is hidden while there are no expenses at all (RVW-138).
 - **Invariant (RVW-133):** list-shaping (`filterByCategory`, `visible`) never feeds a write — `handleDelete` deletes from the full `expenses` list and carries `report.unreadable` forward (REQ-101 / RVW-039).
 - **Trace:** REQ-005 · decided_by: —
 

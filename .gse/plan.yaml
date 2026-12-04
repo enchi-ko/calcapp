@@ -50,8 +50,11 @@ workflow:
     - activity: design
       completed_at: "2026-12-04T13:55:00Z"
       notes: "DES-006..008 approved — pure filterByCategory helper; labelled <select> with per-visit reset (OQ-003); total = monthTotal(visible). Security pass: 4 LOW, invariants RVW-132/133 pinned."
-  active: preview
-  pending: [tests, produce, review, deliver]
+    - activity: preview
+      completed_at: "2026-12-04T14:05:00Z"
+      notes: "Static preview approved — 4 wireframe states + interactions; UX pass RVW-136..141 (no HIGH); 136/137/138 adopted into REQ/DES, 140/141 folded into PRODUCE."
+  active: tests
+  pending: [produce, review, deliver]
   skipped: []
 
 coherence:
