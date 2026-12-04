@@ -36,7 +36,7 @@ gse:
   1. Given the date field contains surrounding spaces, when the expense is added, then the stored date equals the trimmed value.
   2. Given the date is not an ISO date (e.g. `10/11/2026`), when the form is submitted, then it is rejected with a message on the date field and nothing is stored. The field message carries `role="alert"` (one mechanism also satisfies REQ-103).
   3. Given a stored expense with a valid date, when the dashboard shows the month total, then the expense is counted in the month of its date.
-- **Traces:** derives_from (TASK-001) | tested_by (—)
+- **Traces:** derives_from (TASK-001) | tested_by (TST-001, TST-002, TST-004, TST-011, TST-022, TST-040..043)
 
 ### REQ-002 — A failed save never loses the expense silently
 
@@ -49,7 +49,7 @@ gse:
   1. Given storage rejects a write, when the expense is submitted, then the app stays on the form, keeps the typed values, and shows a visible message (the user retries by hand — see DEC-006).
   2. Given storage rejects a read, when the dashboard loads, then it shows the empty state without crashing.
   3. Given storage is unavailable, when the app loads, then no unhandled error is thrown.
-- **Traces:** derives_from (TASK-002) | tested_by (—)
+- **Traces:** derives_from (TASK-002) | tested_by (TST-005, TST-006, TST-007, TST-010, TST-023)
 
 ### REQ-003 — Adding an expense works without a secure context
 
@@ -62,7 +62,7 @@ gse:
   1. Given `crypto.randomUUID` is undefined, when an expense is added, then it is stored with a non-empty id.
   2. Given two expenses added this way, then their ids differ.
   3. Given `crypto.randomUUID` is available, then the app still uses it (no regression).
-- **Traces:** derives_from (TASK-003) | tested_by (—)
+- **Traces:** derives_from (TASK-003) | tested_by (TST-009, TST-016, TST-020)
 
 ### REQ-004 — Unknown paths show a friendly error page
 
@@ -74,7 +74,7 @@ gse:
 - **Acceptance Criteria:**
   1. Given a path that matches no route, when it is opened, then an error page with a link to the dashboard is shown.
   2. Given a render error inside a page, when it occurs, then the same error page is shown.
-- **Traces:** derives_from (TASK-004) | tested_by (—)
+- **Traces:** derives_from (TASK-004) | tested_by (TST-014, TST-015, TST-019)
 
 ## Non-Functional Requirements
 
@@ -89,6 +89,7 @@ gse:
 - **Acceptance Criteria:**
   1. Across the REQ-002 failure scenarios, no expense is lost without a user-visible signal (zero silent loss).
   2. Malformed stored data never deletes valid rows and never crashes the app.
+- **Traces:** derives_from (TASK-002) | tested_by (TST-003, TST-006, TST-008, TST-012)
 
 ### REQ-102 — Compatibility: works without a secure context
 
@@ -101,6 +102,7 @@ gse:
 - **Acceptance Criteria:**
   1. Given `crypto.randomUUID` is undefined and `window.isSecureContext` is false, when an expense is added, then the add flow completes and the expense is stored.
   2. Given the production build served over http, when an expense is added, then no error is thrown.
+- **Traces:** derives_from (TASK-003) | tested_by (TST-009, TST-016)
 
 ### REQ-103 — Usability: failures are visible and actionable
 
@@ -113,6 +115,7 @@ gse:
 - **Acceptance Criteria:**
   1. Given an invalid date, when the form is submitted, then an element with `role="alert"` names the date error.
   2. Given a storage failure, when the expense is submitted, then an element with `role="alert"` reports that the save failed.
+- **Traces:** derives_from (TASK-002) | tested_by (TST-010, TST-011, TST-012)
 
 ### REQ-104 — Maintainability: the tests prove real behaviour
 
@@ -126,6 +129,7 @@ gse:
   1. Given the storage tests, when they run, then a wrong-shape JSON payload is covered (an object, a string, and a row without a date).
   2. Given the page tests, when they render, then they mount the memory-router helper, not the real browser router.
   3. Given the flagged tests, when reviewed, then each asserts a user-visible DOM outcome or a return-value change — no test asserts only that a mock was called.
+- **Traces:** derives_from (TASK-005) | tested_by (TST-008, TST-014)
 
 ### REQ-105 — Usability & visual: readable, responsive surfaces
 
@@ -139,21 +143,21 @@ gse:
   1. Given a 375px-wide viewport, when the dashboard and the add form are shown, then nothing is clipped and there is no horizontal scrolling.
   2. Given the failed-save alert, the invalid-date message and the skipped-entries notice, when each is shown, then it uses an icon plus bold text plus colour — never colour alone.
   3. Given the expense list, when it is shown, then it is presented as a table (amount, category, date, action).
-- **Traces:** derives_from (TASK-006) | tested_by (—)
+- **Traces:** derives_from (TASK-006) | tested_by (TST-017, TST-018, TST-024)
 
 ## Traceability Matrix
 
 | Req ID  | Design | Tests | Status |
 |---------|--------|-------|--------|
-| REQ-001 | DES-002 |       | approved |
-| REQ-002 | DES-001 |       | approved |
-| REQ-003 | DES-003 |       | approved |
-| REQ-004 | DES-004 |       | approved |
-| REQ-101 | DES-001, DES-002 |  | approved |
-| REQ-102 | DES-003 |       | approved |
-| REQ-103 | DES-001 |       | approved |
-| REQ-104 | —       |       | approved |
-| REQ-105 | DES-005 |       | approved |
+| REQ-001 | DES-002 | TST-001, TST-002, TST-004, TST-011, TST-022, TST-040..043 | approved |
+| REQ-002 | DES-001 | TST-005, TST-006, TST-007, TST-010, TST-023 | approved |
+| REQ-003 | DES-003 | TST-009, TST-016, TST-020 | approved |
+| REQ-004 | DES-004 | TST-014, TST-015, TST-019 | approved |
+| REQ-101 | DES-001, DES-002 | TST-003, TST-006, TST-008, TST-012 | approved |
+| REQ-102 | DES-003 | TST-009, TST-016 | approved |
+| REQ-103 | DES-001 | TST-010, TST-011, TST-012 | approved |
+| REQ-104 | —       | TST-008, TST-014 | approved |
+| REQ-105 | DES-005 | TST-017, TST-018, TST-024 | approved |
 
 Task → Requirement coverage: TASK-001→REQ-001, TASK-002→REQ-002/REQ-101, TASK-003→REQ-003/REQ-102, TASK-004→REQ-004, TASK-005→REQ-104.
 

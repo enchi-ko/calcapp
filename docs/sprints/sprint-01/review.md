@@ -75,3 +75,57 @@ No HIGH findings. All MEDIUM and LOW findings were resolved before the strategy 
 - **RVW-031** — a local `expectRejected(input, field)` helper replaces the five copies.
 - **RVW-032 / RVW-033** — the evidence and acceptance criteria are restated to the delivered scope (coverage unmeasured — TASK-007).
 - **RVW-034..038** — test renamed honestly, category table uses a literal list (no longer a mirror), a shared `validDraft`, and comments marking the deliberate choices.
+
+## TASK-002 — storage guard (branch `gse/sprint-01/feat/storage-guard`)
+
+> Review execution: **isolated**. All six perspectives run as separate sub-agents (`code-reviewer`,
+> `security-auditor`, `requirements-analyst`, `architect`, `test-strategist`, `ux-advocate`), plus
+> `devil-advocate` (P16). Reviewer-local ids RVW-060..126 merged/deduplicated here as RVW-039 onward.
+> Diff: `src/storage.ts`, `src/pages/AddExpense.tsx`, `src/pages/Home.tsx` + 4 test files. 78/78 green.
+
+| ID | Sev | Perspective(s) | Location | Finding | Status |
+|----|-----|----------------|----------|---------|--------|
+| RVW-039 | HIGH | devil-advocate + code-reviewer + requirements-analyst + security-auditor + architect | `src/storage.ts`, `src/pages/AddExpense.tsx`, `src/pages/Home.tsx` | **Write-back over a fail-soft / filtered read silently destroys stored rows.** `loadExpenses` collapses a read error, corrupt JSON and a non-array to `{expenses:[],skipped:0}` — indistinguishable from empty. The add (`saveExpenses([...loadExpenses().expenses, …])`) and delete (`saveExpenses(remaining)`) paths then write back only the readable rows, permanently discarding the rest. A transient read failure therefore loses *all* valid rows with no signal — exactly the silent loss REQ-101 AC1 forbids. The notice's "**nothing was deleted**" is false on the next action. | fixed |
+| RVW-040 | MEDIUM | code-reviewer + security-auditor + architect + test-strategist + devil-advocate | `src/pages/Home.tsx` (handleDelete) | The delete path ignores the new `SaveResult` and then `setExpenses(remaining)` unconditionally — a rejected write silently desyncs UI (row gone) and storage (row still there); it reappears on reload. The one caller that reads a value it drops. | fixed |
+| RVW-041 | MEDIUM | code-reviewer + architect + UX + devil-advocate | `src/storage.ts` (loadExpenses) | Corrupt JSON and non-array payloads collapse to `skipped: 0`, so a store full of real (unreadable) data renders as the plain "No expenses yet" with **no notice** — the same "invisible drop" DEC-012 exists to prevent, left uncovered. | fixed |
+| RVW-042 | MEDIUM | ux-advocate + devil-advocate | `src/storage.ts` → `src/pages/AddExpense.tsx` | The failed-save copy ("Could not save the expense — storage is unavailable.") **contradicts the approved preview**, which banned "storage" jargon and specified a reassurance + retry ("…Your entry is still here — try Save again."). Not delivered, and the drop is unrecorded. | fixed |
+| RVW-043 | MEDIUM | ux-advocate + requirements-analyst + code-reviewer + devil-advocate | `src/pages/AddExpense.tsx`, `tests/AddExpense.test.tsx` | **Declared-vs-delivered drift (repeat of RVW-027):** TST-010 declares "focus is on the message"; neither the code (no ref/`.focus()`) nor the test does it. A green suite cited as proof of a behaviour it cannot see. | fixed |
+| RVW-044 | MEDIUM | ux-advocate | `src/pages/AddExpense.tsx` | The error is never cleared, so a **second identical failure** does not re-fire `role="alert"` (same string → no DOM change) — the retry is announced to no one. | fixed |
+| RVW-045 | MEDIUM | ux-advocate | `src/pages/Home.tsx` | The skipped notice is mounted **with its text already inside** (`useState` initializer), so `role="status"` is typically **not announced** (live regions announce *changes*). The role is right; the timing is wrong. | fixed |
+| RVW-046 | MEDIUM | test-strategist + devil-advocate | `tests/Home.test.tsx` (TST-012) | TST-012 asserts only the notice string; it never proves the **valid rows survived** (or the total). A regression reporting a skip but dropping all rows would pass. | fixed |
+| RVW-047 | MEDIUM | test-strategist + requirements-analyst | `tests/Home.test.tsx` | REQ-002 AC2/AC3 ("dashboard shows the empty state / app doesn't crash when storage is unavailable") are covered only by the unit `TST-007`, never at the component mount the AC names. | fixed |
+| RVW-048 | MEDIUM | requirements-analyst | `docs/sprints/sprint-01/reqs.md` | Every REQ still shows `tested_by (—)` and the Traceability Matrix "Tests" column is blank — the REQ→TST links exist only on the test side (P6 gap; DELIVER reads this matrix). | fixed |
+| RVW-049 | LOW | security-auditor | `src/storage.ts` | `isStoredExpense` validates only known fields but the spread carries **extra own properties** (incl. a `__proto__` own key) into the list and back to storage — defence-in-depth; no live exploit. | fixed |
+| RVW-050 | LOW | test-strategist + devil-advocate | `tests/storage.test.ts`, `tests/AddExpense.test.tsx` | Failure-message assertions only match `/save/i` against a mock that throws `"quota exceeded"` — the "fixed string, never the raw exception" contract (RVW-015) has no real assertion. | fixed |
+| RVW-051 | LOW | test-strategist | `tests/*` | Declared TST scenarios are only partially implemented: TST-005's round-trip, TST-012's "2 unreadable rows" (plural branch), TST-008's "non-array counted". Strategy overstates the suite. | fixed |
+| RVW-052 | LOW | code-reviewer | `tests/storage.test.ts`, `tests/AddExpense.test.tsx` | The failure-double (`setItem`/`getItem` spy-throws) is copy-pasted in three places; the per-test `mockRestore()` calls are redundant (`setup.ts` restores globally). | fixed |
+| RVW-053 | LOW | code-reviewer | `src/storage.ts` | The `saveExpenses` `try` wraps `JSON.stringify` too, so a serialisation error is reported as "storage is unavailable" — misleading. | fixed |
+| RVW-054 | LOW | ux-advocate | `src/pages/Home.tsx` | When every stored row is unreadable, the notice ("nothing was deleted") and "No expenses yet" render together and contradict each other. | fixed |
+| RVW-055 | LOW | requirements-analyst | `test-strategy.md`, `src/pages/Home.tsx` | TST-012 is traced to REQ-103 (whose target demands `role="alert"`) but the notice uses `role="status"`; the notice is really a REQ-105/101 surface. | fixed |
+| RVW-056 | LOW | requirements-analyst | `tests/AddExpense.test.tsx` | TST-010 asserts only the Amount field is kept; AC1 says "the typed values" (plural) — Category/Date retention unasserted. | fixed |
+| RVW-057 | LOW | requirements-analyst | `tests/AddExpense.test.tsx` | TST-021 (the end-to-end "allow the write → save again succeeds") is declared but unimplemented — the recovery half of AC1 is unproven. | fixed |
+| RVW-058 | LOW | architect | `src/pages/Home.tsx`, `design.md` | The frozen `report` + mutable `expenses` is a source-of-truth split not captured in the design's Shared State table (or a comment). | fixed |
+| RVW-059 | LOW | architect | `design.md`, `.gse/decisions.md` | Stale contracts: DES-001/DEC-008 still say `loadExpenses … returns []`; the `validateExpense` success variant is documented as `expense` but ships as `value`. | fixed |
+| RVW-060 | LOW | architect | `src/storage.ts` | `saveExpenses` serialises whatever it is given (validation is the caller's responsibility); the concrete `readonly Expense[]` signature lives only in prose. | fixed |
+| RVW-061 | LOW | devil-advocate | git history | The RED acceptance checks (TST-005..008/010/012/013) landed inside a `gse(pause)` checkpoint commit, not a `test:` commit; the one `test:` commit adds an already-passing case. | fixed |
+
+**Top actions (HIGH + MEDIUM):**
+- **RVW-039 (HIGH)** — stop deriving a write from a read that may have failed. Give `loadExpenses` a distinguishable read-failure signal and refuse the add/delete write on it; and either preserve the unreadable rows across writes or change the notice to the truth. **This is the whole point of the sprint.**
+- **RVW-040** — check the delete `SaveResult`; keep the row and show an alert on failure.
+- **RVW-041** — decide what `skipped` means for a corrupt/non-array store (surface it, or record the choice in a DEC).
+- **RVW-042** — restore the approved preview copy (no "storage" jargon; keep the reassurance + retry).
+- **RVW-043 / RVW-046 / RVW-047** — close the declared-vs-delivered test gaps (focus; rows-survived; AC2/AC3 at the UI).
+- **RVW-044 / RVW-045** — clear the error per attempt (re-announce) and inject the notice after mount (so it announces).
+- **RVW-048** — populate REQ `tested_by` + the matrix Tests column.
+
+**Net:** the throw-on-save headline of REQ-002 is met and the result-value idiom is clean. But the fail-soft read plus a read-modify-write reintroduces the exact **silent loss** the sprint exists to remove (RVW-039), the "nothing was deleted" notice is not yet true (RVW-039/041), and a green suite is cited for focus/notice behaviour it does not check (RVW-043/046). Fix before DELIVER.
+
+**Fix pass (2026-12-04) — all 21 findings addressed:**
+- **RVW-039 (HIGH)** — `loadExpenses` now returns `{ expenses, skipped, unreadable, failed }`; a failed read or corrupt/non-array document is `failed: true`, and callers refuse to write on it. Every write carries `unreadable` forward, so rows the guard rejected can never be destroyed. Decided in **DEC-017** ("never lose"). The notice is now true.
+- **RVW-040** — `handleDelete` checks the `SaveResult`; on failure the row is kept and a `role="alert"` is shown.
+- **RVW-041** — a corrupt/non-array store is a *failed read* (not an empty store) and surfaces a notice.
+- **RVW-042** — the failed-save copy is plain and reassuring: "Your browser couldn't save this right now. Your entry is still here — try again."
+- **RVW-043 / RVW-046 / RVW-047** — the failed-save alert now focuses; TST-012 asserts the readable row survives + the total; a new test mounts the dashboard with storage unavailable.
+- **RVW-044 / RVW-045** — the alert remounts on repeat (re-announced); the notice is injected after mount (announced).
+- **RVW-048** — every REQ now carries `tested_by` and the Traceability Matrix "Tests" column is populated.
+- **RVW-049..061** — rows are projected to known fields (strips `__proto__`/extra props), message assertions pin the copy, the failure mocks are centralised, the `try` scopes are narrowed, TST-012 is retraced to REQ-101, TST-010 asserts all typed values, TST-021's deferral is recorded, and the design/strategy contracts are updated. (RVW-061 — history rewrite — is accepted as-is; the RED state is genuine.)

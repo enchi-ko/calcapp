@@ -2,7 +2,7 @@ import { StrictMode } from 'react'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { routes } from '../src/App'
-import { loadExpenses } from '../src/storage'
+import { loadExpenses, STORAGE_KEY } from '../src/storage'
 
 // Render the real routes at /add inside StrictMode: the double render in
 // development must not save the expense twice.
@@ -13,6 +13,13 @@ function renderAddPage() {
       <RouterProvider router={router} />
     </StrictMode>,
   )
+}
+
+function fillForm(date = '2026-11-10') {
+  fireEvent.change(screen.getByLabelText('Amount'), { target: { value: '42.5' } })
+  fireEvent.change(screen.getByLabelText('Category'), { target: { value: 'Food' } })
+  fireEvent.change(screen.getByLabelText('Date'), { target: { value: date } })
+  fireEvent.click(screen.getByRole('button', { name: 'Add' }))
 }
 
 describe('add expense flow', () => {
@@ -28,29 +35,57 @@ describe('add expense flow', () => {
 
   it('stores the submitted expense once, returns to the dashboard and shows it in the list', () => {
     renderAddPage()
-
-    fireEvent.change(screen.getByLabelText('Amount'), { target: { value: '42.5' } })
-    fireEvent.change(screen.getByLabelText('Category'), { target: { value: 'Food' } })
-    fireEvent.change(screen.getByLabelText('Date'), { target: { value: '2026-11-10' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Add' }))
+    fillForm()
 
     expect(screen.getByRole('heading', { name: 'CalcApp' })).toBeInTheDocument()
 
-    const stored = loadExpenses()
-    expect(stored).toHaveLength(1)
-    expect(stored[0]).toEqual({
+    const { expenses } = loadExpenses()
+    expect(expenses).toHaveLength(1)
+    expect(expenses[0]).toEqual({
       id: expect.any(String),
       amount: 42.5,
       category: 'Food',
       date: '2026-11-10',
     })
 
-    // RVW-10 — the other half of the flow: the new expense is visible and counted.
     const items = screen.getAllByRole('listitem')
     expect(items).toHaveLength(1)
     expect(items[0]).toHaveTextContent('42.50 €')
     expect(items[0]).toHaveTextContent('Food')
     expect(items[0]).toHaveTextContent('2026-11-10')
     expect(screen.getByText('Total: 42.50 €')).toBeInTheDocument()
+  })
+
+  // TST-010 — REQ-002 scenario 1 / REQ-103: a failed save keeps every typed value,
+  // shows the plain-language reassurance, and moves focus to the message.
+  it('TST-010: keeps the typed values and shows a focused alert when the save fails', () => {
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('quota exceeded')
+    })
+
+    renderAddPage()
+    fillForm()
+
+    expect(screen.getByRole('heading', { name: 'Add Expense' })).toBeInTheDocument()
+    expect(screen.getByLabelText('Amount')).toHaveValue(42.5)
+    expect(screen.getByLabelText('Category')).toHaveValue('Food')
+    expect(screen.getByLabelText('Date')).toHaveValue('2026-11-10')
+
+    const alert = screen.getByRole('alert')
+    expect(alert).toHaveTextContent(/still here/i)
+    expect(alert).toHaveFocus()
+  })
+
+  // RVW-039 — a failed read must never be overwritten: the add is refused.
+  it('refuses to add when saved expenses could not be read (never overwrites them)', () => {
+    localStorage.setItem(STORAGE_KEY, '{"amount": 42.5, "category":')
+    const setItem = vi.spyOn(Storage.prototype, 'setItem')
+
+    renderAddPage()
+    fillForm()
+
+    expect(screen.getByRole('heading', { name: 'Add Expense' })).toBeInTheDocument()
+    expect(screen.getByRole('alert')).toHaveTextContent(/couldn't be read/i)
+    expect(setItem).not.toHaveBeenCalled()
   })
 })

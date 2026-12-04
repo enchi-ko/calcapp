@@ -25,7 +25,7 @@ describe('scale — a large list still works correctly', () => {
   it('loads 1,000 saved expenses back', () => {
     saveExpenses(makeExpenses())
 
-    expect(loadExpenses()).toHaveLength(COUNT)
+    expect(loadExpenses().expenses).toHaveLength(COUNT)
   })
 
   it('totals 1,000 expenses correctly', () => {
