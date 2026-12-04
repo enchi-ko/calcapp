@@ -43,10 +43,10 @@ items:
     description: "Define the reusable style foundation for the calm & focused direction: a sage-green accent on soft neutrals; a spacing scale and a type scale; one deliberate look for buttons, inputs, cards and headings; and dark-mode colour tokens that follow the OS preference. Source: UI planning session 2026-12-04 (DEC-019)."
     artefact_type: design
     sprint: 3
-    priority: should
+    priority: must
     complexity: 2
     traces:
-      implements: [REQ-105]
+      implements: [REQ-108, REQ-112]
       derives_from: [DEC-019]
     acceptance_criteria: "A written style guide (palette, spacing, type, component styles) plus colour tokens used by the app; a dark theme driven by prefers-color-scheme; both themes meet the contrast the current UI meets."
     status: planned
@@ -70,10 +70,10 @@ items:
     description: "Apply the layout direction (DEC-019): a slim top bar carrying the app name and the Dashboard/Add nav, and content grouped into soft rounded cards (a total card and an expenses card) on both pages. Keeps the existing routes and behaviour."
     artefact_type: code
     sprint: 3
-    priority: should
+    priority: must
     complexity: 2
     traces:
-      implements: [REQ-105]
+      implements: [REQ-109]
       derives_from: [DEC-019, TASK-015]
     acceptance_criteria: "Both pages show the header bar + card layout; nav still moves between Dashboard and Add; no layout regression at 375px (no horizontal scroll, no clipped text)."
     status: planned
@@ -97,10 +97,10 @@ items:
     description: "Mobile ergonomics from DEC-019: make each expense row a full tappable card (including an easy-to-hit Delete), and enlarge the nav links to ≥44px tap targets. Applies on phones; desktop stays calm."
     artefact_type: code
     sprint: 3
-    priority: should
+    priority: must
     complexity: 1
     traces:
-      implements: [REQ-105, REQ-106]
+      implements: [REQ-110]
       derives_from: [DEC-019, TASK-016]
     acceptance_criteria: "On a phone, each expense row is a single tappable card and Delete is easy to hit; nav links are at least 44px tall; keyboard focus stays visible."
     status: planned
@@ -124,10 +124,10 @@ items:
     description: "Add a dark theme built on the TASK-015 colour tokens, activated by prefers-color-scheme: dark, so the app follows the phone/OS setting. No manual toggle this round."
     artefact_type: code
     sprint: 3
-    priority: could
+    priority: must
     complexity: 1
     traces:
-      implements: [REQ-105]
+      implements: [REQ-111, REQ-112]
       derives_from: [DEC-019, TASK-015]
     acceptance_criteria: "With the OS in dark mode the app renders a readable dark theme; with light mode it renders the light theme; status messages keep icon + bold + colour (never colour alone)."
     status: planned
