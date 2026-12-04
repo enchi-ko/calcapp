@@ -4,7 +4,7 @@
 
 gse_version: "0.93.5"                   # filled by /gse:hug from VERSION registry at project init
 current_sprint: 1                      # 1 after the first /gse:plan --strategic promotion
-current_phase: LC02                    # LC00 | LC01 | LC02 | LC03 — LC02 since the first engineering activity (REQS) closed
+current_phase: LC03                    # LC00 | LC01 | LC02 | LC03 — LC03 after sprint 1 delivered (v0.2)
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
 session_paused: false                  # true between /gse:pause and /gse:resume
