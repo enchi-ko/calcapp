@@ -8,18 +8,30 @@ export const STORAGE_KEY = 'calcapp.expenses'
 // guard mirrors the write contract rather than inventing a stricter one.
 export type Expense = ExpenseDraft & { id?: string }
 
-// Saving reports success as a value, never by throwing (DES-001): a storage
-// failure must not abort the add flow and lose the expense (REQ-002).
+// Saving reports success as a value, never by throwing (DES-001).
 export type SaveResult = { ok: true } | { ok: false; message: string }
 
-// Loading reports what it kept and how many rows it could not read, so the
-// dashboard can surface a skipped-rows notice instead of dropping them silently
-// (DEC-012).
-export type LoadReport = { expenses: Expense[]; skipped: number }
+// Fixed, plain-language failure copy — never the raw exception (RVW-015).
+export const SAVE_FAILED_MESSAGE =
+  "Your browser couldn't save this right now. Your entry is still here — try again."
+
+// What a read found:
+// - `expenses`  the valid rows (date-trimmed)
+// - `skipped`   how many rows the guard rejected (they are kept in `unreadable`)
+// - `unreadable` the raw rows the guard rejected, so a later write can carry them
+//   forward instead of destroying them (REQ-101 — never lose an expense)
+// - `failed`    the stored data could not be read at all (a rejected getItem, or a
+//   document that is not a JSON array). Callers MUST NOT write when this is true,
+//   or they would overwrite data they could not see.
+export type LoadReport = {
+  expenses: Expense[]
+  skipped: number
+  unreadable: unknown[]
+  failed: boolean
+}
 
 // Mirrors the rules validateExpense applies on the way in — including the same
-// ISO date rule (DES-002). The dashboard spreads, sorts and formats whatever comes
-// back, so a row it cannot handle is dropped instead of being passed on to crash.
+// ISO date rule (DES-002).
 function isStoredExpense(value: unknown): value is Expense {
   if (typeof value !== 'object' || value === null) return false
 
@@ -36,45 +48,67 @@ function isStoredExpense(value: unknown): value is Expense {
   )
 }
 
-// Never throws: a rejected write comes back as `{ ok: false, message }` with a
-// fixed human string (never the raw exception — RVW-015). It accepts stored rows
-// (with an id) and bare drafts alike — a draft is just an Expense without an id.
-export function saveExpenses(expenses: readonly Expense[]): SaveResult {
+// Project a guarded row to the fields we know, so unknown own properties (e.g. a
+// `__proto__` key from hand-edited JSON) are never carried into memory or storage.
+function toExpense(expense: Expense): Expense {
+  const trimmed = { ...expense, date: expense.date.trim() }
+  if (expense.id === undefined) {
+    return { amount: trimmed.amount, category: trimmed.category, date: trimmed.date }
+  }
+  return { id: trimmed.id, amount: trimmed.amount, category: trimmed.category, date: trimmed.date }
+}
+
+// Never throws. `keep` carries forward rows a previous read could not understand,
+// so a write never silently destroys them.
+export function saveExpenses(
+  expenses: readonly Expense[],
+  keep: readonly unknown[] = [],
+): SaveResult {
+  let payload: string
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(expenses))
+    payload = JSON.stringify([...expenses, ...keep])
+  } catch {
+    return { ok: false, message: SAVE_FAILED_MESSAGE }
+  }
+
+  try {
+    localStorage.setItem(STORAGE_KEY, payload)
     return { ok: true }
   } catch {
-    return { ok: false, message: 'Could not save the expense — storage is unavailable.' }
+    return { ok: false, message: SAVE_FAILED_MESSAGE }
   }
 }
 
-// Never throws: a rejected read reports an empty list; rows the guard cannot
-// accept are counted in `skipped` so the caller can tell the user nothing was
-// deleted.
+// Never throws. A rejected read or an unreadable document is reported as
+// `failed: true` (never mistaken for an empty store); rejected rows are kept in
+// `unreadable` so the caller can preserve them.
 export function loadExpenses(): LoadReport {
   let raw: string | null
   try {
     raw = localStorage.getItem(STORAGE_KEY)
   } catch {
-    return { expenses: [], skipped: 0 }
+    return { expenses: [], skipped: 0, unreadable: [], failed: true }
   }
 
-  if (raw === null) return { expenses: [], skipped: 0 }
+  if (raw === null) return { expenses: [], skipped: 0, unreadable: [], failed: false }
 
   let parsed: unknown
   try {
     parsed = JSON.parse(raw)
   } catch {
-    return { expenses: [], skipped: 0 }
+    return { expenses: [], skipped: 0, unreadable: [], failed: true }
   }
 
-  if (!Array.isArray(parsed)) return { expenses: [], skipped: 0 }
+  if (!Array.isArray(parsed)) return { expenses: [], skipped: 0, unreadable: [], failed: true }
 
-  // A padded date is trimmed and kept; one that is still not a real ISO date is
-  // dropped, so a row can never reach the total with a date it cannot place.
-  const expenses = parsed
-    .filter(isStoredExpense)
-    .map((expense) => ({ ...expense, date: expense.date.trim() }))
+  // A padded date is trimmed and kept; a row that is still not a real ISO date is
+  // set aside (never silently dropped) so it can be carried forward on the next write.
+  const expenses: Expense[] = []
+  const unreadable: unknown[] = []
+  for (const row of parsed) {
+    if (isStoredExpense(row)) expenses.push(toExpense(row))
+    else unreadable.push(row)
+  }
 
-  return { expenses, skipped: parsed.length - expenses.length }
+  return { expenses, skipped: unreadable.length, unreadable, failed: false }
 }

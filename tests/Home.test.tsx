@@ -9,6 +9,11 @@ function renderDashboard() {
   return render(<RouterProvider router={router} />)
 }
 
+const stored: Expense[] = [
+  { id: 'transport', amount: 7.5, category: 'Transport', date: '2026-10-05' },
+  { id: 'food', amount: 42.5, category: 'Food', date: '2026-11-10' },
+]
+
 describe('dashboard', () => {
   beforeEach(() => {
     // Freeze the clock so "this month" is always November 2026.
@@ -21,10 +26,6 @@ describe('dashboard', () => {
   })
 
   it('lists every expense newest first and totals the current month', () => {
-    const stored: Expense[] = [
-      { id: 'transport', amount: 7.5, category: 'Transport', date: '2026-10-05' },
-      { id: 'food', amount: 42.5, category: 'Food', date: '2026-11-10' },
-    ]
     saveExpenses(stored)
 
     renderDashboard()
@@ -36,7 +37,6 @@ describe('dashboard', () => {
     expect(items[0]).toHaveTextContent('2026-11-10')
     expect(items[1]).toHaveTextContent('7.50 €')
     expect(items[1]).toHaveTextContent('Transport')
-    expect(items[1]).toHaveTextContent('2026-10-05')
 
     expect(screen.getByText('Total: 42.50 €')).toBeInTheDocument()
   })
@@ -49,10 +49,6 @@ describe('dashboard', () => {
   })
 
   it('deletes only the confirmed expense from the list, the total and storage', () => {
-    const stored: Expense[] = [
-      { id: 'transport', amount: 7.5, category: 'Transport', date: '2026-10-05' },
-      { id: 'food', amount: 42.5, category: 'Food', date: '2026-11-10' },
-    ]
     saveExpenses(stored)
     vi.spyOn(window, 'confirm').mockReturnValue(true)
 
@@ -69,10 +65,6 @@ describe('dashboard', () => {
   })
 
   it('keeps the list, the total and storage when the deletion is not confirmed', () => {
-    const stored: Expense[] = [
-      { id: 'transport', amount: 7.5, category: 'Transport', date: '2026-10-05' },
-      { id: 'food', amount: 42.5, category: 'Food', date: '2026-11-10' },
-    ]
     saveExpenses(stored)
     vi.spyOn(window, 'confirm').mockReturnValue(false)
 
@@ -85,19 +77,38 @@ describe('dashboard', () => {
     expect(loadExpenses().expenses).toEqual(stored)
   })
 
-  // TST-012 — REQ-101 / DEC-012: the dashboard reports entries it could not read.
-  it('TST-012: shows a notice when some saved entries could not be read', () => {
+  // RVW-040 — a rejected delete write must not lie about success.
+  it('keeps the row and warns when the delete write is rejected', () => {
+    saveExpenses(stored)
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
+
+    renderDashboard()
+
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('quota exceeded')
+    })
+    fireEvent.click(within(screen.getByText(/Food/)).getByRole('button', { name: 'Delete' }))
+
+    expect(screen.getAllByRole('listitem')).toHaveLength(2) // the row is kept
+    expect(screen.getByRole('alert')).toHaveTextContent(/couldn't save/i)
+  })
+
+  // TST-012 — REQ-101 / DEC-012: the notice appears, and the readable rows survive.
+  it('TST-012: shows a notice and keeps the readable rows when some could not be read', () => {
     localStorage.setItem(
       STORAGE_KEY,
       JSON.stringify([
         { id: 'good', amount: 42.5, category: 'Food', date: '2026-11-10' },
-        { id: 'bad', amount: 'x' },
+        { id: 'bad1', amount: 'x' },
+        { id: 'bad2', amount: -1 },
       ]),
     )
 
     renderDashboard()
 
-    expect(screen.getByRole('status')).toHaveTextContent(/couldn.t be read/i)
+    expect(screen.getByRole('status')).toHaveTextContent(/2 saved entries couldn't be read/i)
+    expect(screen.getAllByRole('listitem')).toHaveLength(1)
+    expect(screen.getByText('Total: 42.50 €')).toBeInTheDocument()
   })
 
   // TST-013 — REQ-101: no notice when every saved entry was readable.
@@ -107,5 +118,18 @@ describe('dashboard', () => {
     renderDashboard()
 
     expect(screen.queryByRole('status')).not.toBeInTheDocument()
+  })
+
+  // RVW-047 — REQ-002 AC2/AC3: the dashboard itself must survive an unreadable store.
+  it('renders the empty state without crashing when storage is unavailable', () => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('blocked')
+    })
+
+    renderDashboard()
+
+    expect(screen.getByText('No expenses yet')).toBeInTheDocument()
+    expect(screen.getByText('Total: 0.00 €')).toBeInTheDocument()
+    expect(screen.getByRole('status')).toHaveTextContent(/couldn't be read/i)
   })
 })

@@ -60,11 +60,11 @@ gse:
 
 ### TST-007 — loadExpenses never throws on a read error
 - **Implements:** REQ-002 (scenario 2, 3) · **Level:** unit
-- Given `getItem` throws, when loading, then it returns `{ expenses: [], skipped: 0 }` with no exception.
+- Given `getItem` throws, when loading, then it returns `{ expenses: [], skipped: 0, unreadable: [], failed: true }` with no exception — a *failed read*, never mistaken for an empty store (DEC-017).
 
 ### TST-008 — loadExpenses reports skipped malformed rows
 - **Implements:** REQ-101, REQ-104 (scenario 1), DEC-012 · **Level:** unit
-- Given stored JSON of the wrong shape (`{}`, `"hello"`, `42`, `{"expenses":[]}`), when loading, then `expenses` is `[]` and `skipped` counts them; a mixed list keeps the valid rows.
+- Given a stored array mixing valid rows with rows the guard rejects, when loading, then `expenses` holds the valid rows and `unreadable`/`skipped` hold the rest (preserved on the next write — DEC-017). A **non-array** document (`{}`, `"hello"`, `42`, `null`) is a *failed* read (`failed: true`), not an empty store.
 
 ### TST-009 — newExpenseId prefers randomUUID and falls back when absent
 - **Implements:** REQ-003, REQ-102, DES-003 · **Level:** unit
@@ -91,15 +91,15 @@ gse:
 
 ### TST-010 — a failed save keeps the form and shows an alert
 - **Implements:** REQ-002 (scenario 1), REQ-103 (scenario 2) · **Level:** integration
-- Given storage rejects a write, when the form is submitted, then the typed values remain, no navigation occurs, and a `role="alert"` message appears; focus is on the message.
+- Given storage rejects a write, when the form is submitted, then every typed value (amount, category, date) remains, no navigation occurs, a plain-language `role="alert"` appears, and focus moves to it.
 
 ### TST-011 — an invalid date is refused with a linked, focused alert
 - **Implements:** REQ-001 (scenario 2), REQ-103 (scenario 1) · **Level:** integration
 - Given date `"bad"`, when submitted, then `onAdd` is not called, a `role="alert"` names the date, the field is `aria-invalid` and `aria-describedby` points at the message, and focus moves to the field.
 
-### TST-012 — the dashboard shows the skipped-entries notice when rows were skipped
-- **Implements:** REQ-101, REQ-103, DEC-012 · **Level:** integration
-- Given stored data with 2 unreadable rows, when the dashboard renders, then the notice (`role="status"`) appears and states nothing was deleted; the valid rows still show.
+### TST-012 — the dashboard shows the skipped-entries notice when rows were set aside
+- **Implements:** REQ-101, DEC-012, DEC-017 · **Level:** integration
+- Given stored data with 2 unreadable rows, when the dashboard renders, then the notice (`role="status"`, injected after mount so it announces) appears and states the rows are kept / nothing was deleted; the valid row still shows and is counted in the total.
 
 ### TST-013 — the notice is absent when nothing was skipped
 - **Implements:** REQ-101 · **Level:** integration
@@ -175,9 +175,9 @@ gse:
 | REQ-002 | TST-005, TST-006, TST-007 | TST-010, TST-021, TST-023 | — | high |
 | REQ-003 | TST-009 | TST-016, TST-020 | — | medium |
 | REQ-004 | — | TST-014, TST-015, TST-019 | — | low |
-| REQ-101 | TST-003, TST-006, TST-008 | TST-012, TST-021 | — | high |
+| REQ-101 | TST-003, TST-006, TST-007, TST-008 | TST-012, TST-021 | — | high |
 | REQ-102 | TST-009 | TST-016 | TST-024 (http build) | medium |
-| REQ-103 | — | TST-010, TST-011, TST-012, TST-018 | — | high |
+| REQ-103 | — | TST-010, TST-011, TST-018 | — | high |
 | REQ-104 | TST-008 (AC1) | TST-014 (AC2), strengthened suite | — | medium |
 | REQ-105 | — | TST-017, TST-018 | TST-024 | medium |
 
@@ -190,3 +190,4 @@ gse:
   TST-018 names all three surfaces, the false "E2E" level removed, TST-024 marked manual.
 - TST ids must appear literally in the implemented tests so the deterministic TST-coverage check passes.
 - TASK-008 added the field-edge unit checks TST-040..043 (amount boundaries, category exact match under DEC-015, date edges, field precedence). The **on-screen malformed-date** path stays untestable in jsdom (`input[type=date]` blanks an unparseable value) — format rejection is proven at unit level (TST-002, TST-042); TST-011 covers the on-screen *blank-date* alert only.
+- TASK-002 added the read-failure/`unreadable` contract (DEC-017): TST-005 now asserts the round-trip, TST-007 asserts a *failed* read, TST-012 asserts the readable row survives, and two cases were added for a rejected delete write and an unreadable store at mount. **TST-021** (end-to-end retry after a failed save) is declared but deferred — the retry half is not yet automated.

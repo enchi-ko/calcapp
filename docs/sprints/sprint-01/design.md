@@ -39,7 +39,7 @@ is never silent**. Every design decision below serves that.
 - **Context:** `saveExpenses`/`loadExpenses` currently throw on storage errors, which aborts
   the add flow before navigation and loses the expense (the open review finding RVW-5).
 - **Options Considered:**
-  1. **Result value** — `saveExpenses` returns `{ ok: true } | { ok: false; message: string }`; `loadExpenses` never throws and returns `[]`. Consistent with the existing `ValidationResult` used by `validateExpense`. — *Pro:* one failure style across the codebase; failure is in the type system. *Con:* callers must check the result.
+  1. **Result value** — `saveExpenses` returns `{ ok: true } | { ok: false; message: string }`; `loadExpenses` never throws and returns a `LoadReport` (`{ expenses, skipped, unreadable, failed }`). Consistent with the existing `ValidationResult` used by `validateExpense`. — *Pro:* one failure style across the codebase; failure is in the type system. *Con:* callers must check the result.
   2. **Typed exception** — throw a `StorageError` and catch it in the component. — *Pro:* less signature change. *Con:* a second failure style; easy to forget the catch (that is the bug we are fixing).
   3. **Keep throwing** — rejected: this is the defect.
 - **Decision:** Option 1 (Result value).
@@ -63,7 +63,7 @@ is never silent**. Every design decision below serves that.
   normalised value flows out so no caller can store the raw one. Widening it to the read path keeps
   the write and read contracts identical, so a legacy or hand-edited bad date can no longer slip in
   and silently disappear from the totals — the same "silent loss" the sprint exists to remove.
-- **Trade-offs:** `ValidationResult`'s success variant grows an `expense` field, `loadExpenses`
+- **Trade-offs:** `ValidationResult`'s success variant grows a `value` field, `loadExpenses`
   returns `{ expenses, skipped }`, and the dashboard gains a small notice line (a malformed stored
   row is skipped but never silently — see DEC-012 and RVW-017).
 - **Implements:** REQ-001, REQ-101, REQ-103
@@ -134,7 +134,7 @@ is never silent**. Every design decision below serves that.
 - **Consumer:** `ExpenseForm.tsx`
 - **Contract:**
   - Input: an `ExpenseDraft` (amount, category, date)
-  - Output: `{ ok: true; expense: Expense }` (date trimmed, category known) | `{ ok: false; field; message }`
+  - Output: `{ ok: true; value: ExpenseDraft }` (date trimmed, category known) | `{ ok: false; field; message }`
   - Errors: returned as the failure variant — never thrown
   - Invariants: a success carries an ISO date equal to the trimmed input, and a category in `CATEGORIES`
 
@@ -143,11 +143,9 @@ is never silent**. Every design decision below serves that.
 - **Provider:** `storage.ts`
 - **Consumer:** `Home.tsx`, `AddExpense.tsx`
 - **Contract:**
-  - `loadExpenses(): { expenses: Expense[]; skipped: number }` — never throws; `expenses` is `[]`
-    when the key is missing or the data is malformed, and `skipped` counts rows that could not be
-    read (surfaced as a one-line notice on the dashboard — never a silent drop; DEC-012)
-  - `saveExpenses(draft or list): { ok: true } | { ok: false; message: string }` — never throws
-  - Invariants: a successful save round-trips; malformed rows are skipped but counted in `skipped`, valid rows are kept
+  - `loadExpenses(): LoadReport`, `LoadReport = { expenses: Expense[]; skipped: number; unreadable: unknown[]; failed: boolean }` — never throws; `expenses` is `[]` when the key is missing, `skipped`/`unreadable` capture rows the guard rejected (surfaced as a one-line notice — never a silent drop; DEC-012 / DEC-017), and `failed: true` distinguishes a read error or a corrupt/non-array document from an empty store (callers MUST NOT write then; DEC-017)
+  - `saveExpenses(expenses: readonly Expense[], keep: readonly unknown[] = []): { ok: true } | { ok: false; message: string }` — never throws; `keep` carries forward rows a previous read could not understand (DEC-017). Accepts stored rows (with an id) and bare drafts alike
+  - Invariants: a successful save round-trips; rows the guard rejects are set aside and carried forward on the next write (never destroyed); a failed read is never mistaken for an empty store
 
 ### Interface: `newExpenseId`
 
