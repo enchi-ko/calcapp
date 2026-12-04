@@ -173,6 +173,87 @@ items:
     github_issue: null
     created: "2026-12-04T15:35:00Z"
     updated: "2026-12-04T15:35:00Z"
+  - id: TASK-020
+    title: "Restore table semantics in the phone expense view"
+    description: "At <=600px the table is displayed as blocks, which drops the implicit table/row/cell ARIA roles and hides the header row, so a screen reader loses the row/column context. Restore it (explicit roles or a list view that keeps labels) and cover it in the manual 375px check."
+    artefact_type: code
+    sprint: null
+    priority: should
+    complexity: 2
+    traces:
+      implements: [REQ-110]
+      derives_from: [RVW-186]
+    acceptance_criteria: "On a phone, a screen reader announces each expense's amount, category and date with their labels; the desktop table is unchanged."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: advisor
+    origin_ref: "compound sprint 3 technical debt (DES-014 / RVW-186)"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-04T16:50:00Z"
+    updated: "2026-12-04T16:50:00Z"
+  - id: TASK-021
+    title: "Guard the mirror-to-CSS direction of the token drift check"
+    description: "TST-063d compares the values the mirror declares against App.css, but a colour token declared in App.css and missing from src/theme.ts is not detected. Extend the check so both directions fail."
+    artefact_type: test
+    sprint: null
+    priority: could
+    complexity: 1
+    traces:
+      implements: [REQ-112]
+      derives_from: [RVW-193]
+    acceptance_criteria: "Adding a --color-* token to App.css without mirroring it in theme.ts fails the suite, with a negative control."
+    status: open
+    requires_review: false
+    delivered_at: null
+    completed_at: null
+    origin: advisor
+    origin_ref: "compound sprint 3 technical debt (RVW-193)"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-04T16:50:00Z"
+    updated: "2026-12-04T16:50:00Z"
+  - id: TASK-022
+    title: "Add a Content-Security-Policy meta tag for the static build"
+    description: "GitHub Pages cannot send response headers, so the deployed app has no CSP. A meta http-equiv Content-Security-Policy is weaker but free defence-in-depth for a static app with no third-party origins. Traces the Sprint 1 security note RVW-018."
+    artefact_type: config
+    sprint: null
+    priority: could
+    complexity: 1
+    traces:
+      implements: []
+      derives_from: [RVW-018]
+    acceptance_criteria: "The built index.html carries a restrictive CSP meta tag; the app still loads, routes and saves expenses with no console violations."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: advisor
+    origin_ref: "sprint 3 review security note (RVW-018 carry-over)"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-04T16:50:00Z"
+    updated: "2026-12-04T16:50:00Z"
   # list of:
   # - id: TASK-NNN                       # Unique, never recycled
   #   title: ""                          # Short one-line title

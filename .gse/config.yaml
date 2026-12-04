@@ -163,3 +163,5 @@ review:
     - "A user-facing claim must be derivable from the implementation, not from the intent (RVW-039)."
     - "A test must fail when the behaviour it names is absent — no green-but-hollow assertions (RVW-027)."
     - "A guard/policy test ships with a negative control that proves it fails on a violation (RVW-166)."
+    - "Assert the artefact, not a copy of it — any duplicated truth (a token mirror, a fixture, a config copy) needs a comparison test against the original (RVW-181/193)."
+    - "UI sprints: diff the shipped result against the approved preview, not only against reqs.md (RVW-195)."

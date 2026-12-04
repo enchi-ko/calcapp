@@ -113,7 +113,30 @@ gse:
 
 ## Integration Outcomes
 
-*Populated by `/gse:integrate`.*
+*Routed by `/gse:integrate` on 2026-12-04.*
+
+### Axe 1 — Project
+
+| Item | Action |
+|------|--------|
+| Lesson: assert the artefact, not a copy of it | Added to `config.yaml → review.custom_checks` |
+| Lesson: UI sprints must diff against the approved preview | Added to `config.yaml → review.custom_checks` |
+| Debt: phone table loses ARIA roles | Pool `TASK-020` created |
+| Debt: mirror→CSS direction unguarded | Pool `TASK-021` created |
+| Debt: no CSP on GitHub Pages | Pool `TASK-022` created |
+
+### Axe 2 — Methodology
+
+| Source | Target | Issue URL |
+|--------|--------|-----------|
+| 5 themes (test honesty, review self-governance, artefact authority, decision traceability, branch ordering) | Local export | — (route: local export) |
+
+### Axe 3 — Competencies
+
+| Item | Action |
+|------|--------|
+| LRN-005 — test what you ship, not a copy of it | Written (`docs/learning/LRN-005-test-what-you-ship.md`) |
+| Competency map | Updated (UI/a11y, design tokens, testing-what-you-ship) |
 
 ## Summary
 

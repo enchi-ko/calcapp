@@ -285,8 +285,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 2
     summarized: true
 
-last_activity: "/gse:compound"         # e.g., /gse:produce
-last_activity_timestamp: "2026-12-04T16:45:00Z"            # ISO 8601 timestamp
+last_activity: "/gse:integrate"         # e.g., /gse:produce
+last_activity_timestamp: "2026-12-04T16:52:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -342,6 +342,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-04T16:45:00Z"
     sprint: 3
     notes: "Capitalization — 3 axes. Axe 2: 8 observations → 5 themes (test honesty, review self-governance, artefact authority, decision traceability, branch ordering) → local export. Axe 3: competency map + LRN-005 proposed."
+  - activity: /gse:integrate
+    completed_at: "2026-12-04T16:52:00Z"
+    sprint: 3
+    notes: "Routed sprint-3 capitalisation — Axe 1: 2 review checks + TASK-020/021/022 (ARIA roles, mirror direction, CSP); Axe 2: local export; Axe 3: LRN-005 written. Sprint cycle complete."
 sessions_without_progress: 0           # reset at sprint-2 promotion
 task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume
   TASK-001: done
