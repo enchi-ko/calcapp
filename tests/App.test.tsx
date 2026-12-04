@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { routes } from '../src/App'
 import ErrorPage from '../src/pages/ErrorPage'
@@ -41,20 +41,32 @@ describe('error page (REQ-004 / DES-004)', () => {
     expect(screen.getByRole('link', { name: /dashboard/i })).toHaveAttribute('href', '/')
   })
 
-  // TST-015 — DES-004 (UX) / REQ-004 (scenario 2): focus + title, and no raw error text.
-  it('TST-015: focuses the heading, names the title, and never shows error details', () => {
+  // TST-015 — DES-004 (UX) / REQ-004 (scenario 2): the heading takes focus and the title names it.
+  it('TST-015: focuses the heading and names the title', () => {
     renderAt('/nope')
 
     const heading = screen.getByRole('heading', { name: /something went wrong/i })
     expect(heading).toHaveFocus()
     expect(document.title).toMatch(/something went wrong/i)
-    expect(screen.queryByText(/stack|typeerror|at Object/i)).not.toBeInTheDocument()
   })
 
-  // TST-019 — REQ-004 (scenario 2): a render error shows the same error page.
-  it('TST-019: a render error shows the same error page', () => {
+  // RVW-062 / RVW-131 — the alarming title must not outlive the error.
+  it('restores the document title after navigating home from the error page', () => {
+    renderAt('/nope')
+    expect(document.title).toMatch(/something went wrong/i)
+
+    fireEvent.click(screen.getByRole('link', { name: /dashboard/i }))
+
+    expect(document.title).toBe('CalcApp')
+  })
+
+  // TST-019 / RVW-066 — the app routes are wired for render errors, and the thrown
+  // message and any stack never reach the page (RW-15).
+  it('TST-019: the app routes are wired for render errors and never leak the error text', () => {
+    expect((routes[0] as { errorElement?: unknown }).errorElement).toBeDefined()
+
     function Boom(): never {
-      throw new Error('boom')
+      throw new Error('boom-secret')
     }
     const router = createMemoryRouter(
       [{ path: '/', element: <Boom />, errorElement: <ErrorPage /> }],
@@ -63,5 +75,7 @@ describe('error page (REQ-004 / DES-004)', () => {
     render(<RouterProvider router={router} />)
 
     expect(screen.getByRole('heading', { name: /something went wrong/i })).toBeInTheDocument()
+    expect(screen.queryByText(/boom-secret/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/stack/i)).not.toBeInTheDocument()
   })
 })

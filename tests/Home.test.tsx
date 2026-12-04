@@ -3,6 +3,7 @@ import { createMemoryRouter, RouterProvider } from 'react-router'
 import { routes } from '../src/App'
 import { loadExpenses, saveExpenses, STORAGE_KEY } from '../src/storage'
 import type { Expense } from '../src/storage'
+import { bodyRows, deleteButtonFor } from './table-helpers'
 
 function renderDashboard() {
   const router = createMemoryRouter(routes, { initialEntries: ['/'] })
@@ -13,17 +14,6 @@ const stored: Expense[] = [
   { id: 'transport', amount: 7.5, category: 'Transport', date: '2026-10-05' },
   { id: 'food', amount: 42.5, category: 'Food', date: '2026-11-10' },
 ]
-
-// The expense rows of the table, without the header row.
-function bodyRows() {
-  return within(screen.getByRole('table')).getAllByRole('row').slice(1)
-}
-
-function deleteButtonFor(category: string) {
-  return within(screen.getByText(category).closest('tr') as HTMLElement).getByRole('button', {
-    name: 'Delete',
-  })
-}
 
 describe('dashboard', () => {
   beforeEach(() => {
@@ -167,7 +157,17 @@ describe('dashboard', () => {
     renderDashboard()
 
     const notice = screen.getByRole('status')
-    expect(notice.querySelector('[aria-hidden="true"]')).not.toBeNull()
-    expect(notice.querySelector('strong')).not.toBeNull()
+    expect(notice.querySelector('[aria-hidden="true"]')?.textContent).toBeTruthy()
+    expect(notice.querySelector('strong')?.textContent).toMatch(/couldn't be read/i)
+  })
+
+  // RVW-063 — each Delete button names its own row, so AT/voice users can tell them apart.
+  it('gives each Delete button a unique, row-specific name', () => {
+    saveExpenses(stored)
+
+    renderDashboard()
+
+    expect(screen.getByRole('button', { name: /^Delete Food / })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /^Delete Transport / })).toBeInTheDocument()
   })
 })

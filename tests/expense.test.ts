@@ -178,12 +178,19 @@ describe('newExpenseId', () => {
   // TST-009 — REQ-003 (scenarios 1, 2) / REQ-102: fall back without a secure context.
   it('TST-009: falls back to a non-empty, unique id when randomUUID is absent', () => {
     vi.stubGlobal('crypto', {})
+    // Freeze the clock so uniqueness cannot come from the timestamp alone.
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-11-10T12:00:00Z'))
 
-    const first = newExpenseId()
-    const second = newExpenseId()
+    try {
+      const first = newExpenseId()
+      const second = newExpenseId()
 
-    expect(first).not.toBe('')
-    expect(second).not.toBe('')
-    expect(first).not.toBe(second)
+      expect(first).toMatch(/^id-/)
+      expect(second).toMatch(/^id-/)
+      expect(first).not.toBe(second)
+    } finally {
+      vi.useRealTimers()
+    }
   })
 })

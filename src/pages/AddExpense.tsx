@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import ExpenseForm from '../ExpenseForm'
+import Message from '../Message'
 import { loadExpenses, saveExpenses } from '../storage'
 import { newExpenseId } from '../expense'
 import type { ExpenseDraft } from '../expense'
@@ -55,10 +56,9 @@ export default function AddExpense() {
     <main className="app">
       <h1>Add Expense</h1>
       {saveError !== null && (
-        <p className="alert alert--error" role="alert" tabIndex={-1} ref={alertRef} key={attempt}>
-          <span aria-hidden="true">⚠️</span>
-          <strong>{saveError}</strong>
-        </p>
+        <Message tone="error" role="alert" tabIndex={-1} ref={alertRef} key={attempt}>
+          {saveError}
+        </Message>
       )}
       <ExpenseForm onAdd={handleAdd} />
     </main>

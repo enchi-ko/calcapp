@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { formatAmount, monthTotal } from '../money'
+import Message from '../Message'
 import { loadExpenses, saveExpenses } from '../storage'
 import type { Expense, LoadReport } from '../storage'
 
@@ -68,24 +69,22 @@ export default function Home() {
       <h1>CalcApp</h1>
       <p>Total: {formatAmount(total)}</p>
 
-      {/* Icon + bold text + colour — status is never colour alone (REQ-105). */}
       {deleteError !== null && (
-        <p className="alert alert--error" role="alert">
-          <span aria-hidden="true">⚠️</span>
-          <strong>{deleteError}</strong>
-        </p>
+        <Message tone="error" role="alert">
+          {deleteError}
+        </Message>
       )}
       {notice !== '' && (
-        <p className="notice" role="status">
-          <span aria-hidden="true">ℹ️</span>
-          <strong>{notice}</strong>
-        </p>
+        <Message tone="info" role="status">
+          {notice}
+        </Message>
       )}
 
       {expenses.length === 0 ? (
         <p>{report.skipped > 0 ? 'No readable expenses to show' : 'No expenses yet'}</p>
       ) : (
         <table className="expenses">
+          <caption className="visually-hidden">Expenses, newest first</caption>
           <thead>
             <tr>
               <th scope="col">Amount</th>
@@ -97,11 +96,15 @@ export default function Home() {
           <tbody>
             {newestFirst.map((expense) => (
               <tr key={expense.id}>
-                <td>{formatAmount(expense.amount)}</td>
-                <td>{expense.category}</td>
-                <td>{expense.date}</td>
-                <td>
-                  <button type="button" onClick={() => handleDelete(expense.id)}>
+                <td data-label="Amount">{formatAmount(expense.amount)}</td>
+                <td data-label="Category">{expense.category}</td>
+                <td data-label="Date">{expense.date}</td>
+                <td data-label="Action">
+                  <button
+                    type="button"
+                    aria-label={`Delete ${expense.category} ${formatAmount(expense.amount)} on ${expense.date}`}
+                    onClick={() => handleDelete(expense.id)}
+                  >
                     Delete
                   </button>
                 </td>

@@ -9,6 +9,11 @@ export default function ErrorPage() {
   useEffect(() => {
     document.title = 'Something went wrong — CalcApp'
     headingRef.current?.focus()
+    // Restore the title when the page unmounts, so the tab stops saying
+    // "something went wrong" once the user has recovered (WCAG 2.4.2).
+    return () => {
+      document.title = 'CalcApp'
+    }
   }, [])
 
   return (

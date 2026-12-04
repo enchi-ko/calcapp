@@ -33,8 +33,8 @@ describe('ExpenseForm', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Add' }))
 
     const alert = screen.getByRole('alert')
-    expect(alert.querySelector('[aria-hidden="true"]')).not.toBeNull()
-    expect(alert.querySelector('strong')).not.toBeNull()
+    expect(alert.querySelector('[aria-hidden="true"]')?.textContent).toBeTruthy()
+    expect(alert.querySelector('strong')?.textContent).toMatch(/amount/i)
   })
 
   it('reports the first offending field instead of submitting', () => {

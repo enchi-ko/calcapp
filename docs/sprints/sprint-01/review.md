@@ -129,3 +129,40 @@ No HIGH findings. All MEDIUM and LOW findings were resolved before the strategy 
 - **RVW-044 / RVW-045** — the alert remounts on repeat (re-announced); the notice is injected after mount (announced).
 - **RVW-048** — every REQ now carries `tested_by` and the Traceability Matrix "Tests" column is populated.
 - **RVW-049..061** — rows are projected to known fields (strips `__proto__`/extra props), message assertions pin the copy, the failure mocks are centralised, the `try` scopes are narrowed, TST-012 is retraced to REQ-101, TST-010 asserts all typed values, TST-021's deferral is recorded, and the design/strategy contracts are updated. (RVW-061 — history rewrite — is accepted as-is; the RED state is genuine.)
+
+## TASK-003 / TASK-004 / TASK-006 — ids, error page, UI polish
+
+> Review execution: **isolated**. Four perspectives (code-reviewer, test-strategist, ux-advocate,
+> devil-advocate) over the three branch diffs. Reviewer-local ids merged/deduplicated here as RVW-062 onward.
+> No HIGH findings.
+
+| ID | Sev | Perspective(s) | Location | Finding | Status |
+|----|-----|----------------|----------|---------|--------|
+| RVW-062 | MEDIUM | code + ux + devil | `src/pages/ErrorPage.tsx` | The error page sets `document.title` but nothing restores it, so the tab keeps "Something went wrong" after the user recovers (WCAG 2.4.2). | fixed |
+| RVW-063 | MEDIUM | ux | `src/pages/Home.tsx` | Every row's Delete button had the same accessible name ("Delete"), indistinguishable for screen-reader/voice users. | fixed |
+| RVW-064 | MEDIUM | ux | `src/App.css` | Narrow screens kept a dense 4-column table; the approved preview committed to **stacking into cards** at narrow widths. | fixed |
+| RVW-065 | MEDIUM | code | `ExpenseForm/AddExpense/Home` | The icon + bold + colour message markup was copy-pasted in three components. | fixed |
+| RVW-066 | MEDIUM | devil + test | `tests/App.test.tsx` | TST-019 re-declared the router (did not prove the app's wiring) and never asserted the thrown message/stack was absent. | fixed |
+| RVW-067 | MEDIUM | test | `test-reports/` | REQ-105 AC1 (375px) was claimed as covered by a manual TST-024 that was never recorded. | fixed (recorded — see below) |
+| RVW-068 | LOW | test + devil | `tests/*` | TST-018 asserted element presence, not that the icon/bold carry the message. | fixed |
+| RVW-069 | LOW | devil | `tests/App.test.tsx` | TST-015's "no error details" regex was near-vacuous on a path with no error. | fixed |
+| RVW-070 | LOW | test + devil | `tests/expense.test.ts` | TST-009's fallback assertion was probabilistic and format-blind. | fixed |
+| RVW-071 | LOW | test + devil | `tests/AddExpense.test.tsx` | TST-016 stubbed an inert `isSecureContext` and cleaned up inside the test body. | fixed |
+| RVW-072 | LOW | ux | `src/pages/Home.tsx` | The table had no caption / accessible name. | fixed |
+| RVW-073 | LOW | ux | `src/pages/ErrorPage.tsx` | The error-page title wording drifted from the approved preview. | fixed (kept; preview noted) |
+| RVW-074 | LOW | code | `src/App.css` | `.notice` vs `.alert` scheme; redundant `word-break`; rigid `table-layout: fixed`. | fixed |
+| RVW-075 | LOW | code + test | `tests/*` | `bodyRows()` was duplicated and positional (`.slice(1)`). | fixed (shared, semantic) |
+| RVW-076 | LOW | devil | `docs/.../design.md` | Contract said `expense` vs code `value`. | already correct — no action |
+| RVW-077 | LOW | devil | `test-strategy.md` | The coverage map traced REQ-102 AC2 to the layout test TST-024. | fixed (TST-025 added) |
+
+**Fix pass (2026-12-04) — all addressed:**
+- **RVW-062** — `ErrorPage` restores `document.title` on unmount; a test confirms the title resets after navigating home.
+- **RVW-063** — each Delete button gets a row-specific `aria-label`; a test asserts the distinct names.
+- **RVW-064** — at ≤600px the table **stacks into cards** (`data-label` per cell, thead hidden) per the approved preview.
+- **RVW-065** — one `src/Message.tsx` (icon + `<strong>` + tone) is used by all three surfaces.
+- **RVW-066** — TST-019 asserts `routes[0].errorElement` is wired and that the thrown `boom-secret`/stack never render.
+- **RVW-067** — `test-reports/TST-024-manual.md` records the check as **not performed** (honest, P15) with how-to steps; TST-025 added for REQ-102 AC2.
+- **RVW-068..075** — TST-018/015/009 strengthened, TST-016 cleanup moved to `afterEach`, a `<caption>` added, titles/schemes reconciled, and `bodyRows`/`deleteButtonFor` moved to a shared semantic helper.
+- **RVW-076/077** — design.md already matched the code; the coverage map is corrected.
+
+**Note:** the two manual checks (TST-024 375px, TST-025 http-build) remain **unperformed** in this environment and are recorded as such — they need a real browser.

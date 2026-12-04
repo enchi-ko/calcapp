@@ -147,7 +147,11 @@ gse:
 
 ### TST-024 — narrow viewport has no horizontal overflow
 - **Implements:** REQ-105 (scenario 1) · **Level:** manual (jsdom has no layout engine; no browser runner this sprint)
-- At 375px the dashboard and form wrap with no clipped text — checked by hand and recorded in the sprint test report. Automating it is a candidate task once a browser runner is added.
+- At 375px the dashboard and form wrap with no clipped text — checked by hand and recorded in `test-reports/TST-024-manual.md`. Automating it is a candidate task once a browser runner is added.
+
+### TST-025 — the production build served over http has no error (REQ-102 AC2)
+- **Implements:** REQ-102 (scenario 2) · **Level:** manual
+- Serve the build over plain http, add an expense, and confirm no error is thrown end-to-end (the id fallback covers the secure-context gap). Recorded in `test-reports/TST-025-manual.md`.
 
 ## Policy Tests
 
@@ -176,7 +180,7 @@ gse:
 | REQ-003 | TST-009 | TST-016, TST-020 | — | medium |
 | REQ-004 | — | TST-014, TST-015, TST-019 | — | low |
 | REQ-101 | TST-003, TST-006, TST-007, TST-008 | TST-012, TST-021 | — | high |
-| REQ-102 | TST-009 | TST-016 | TST-024 (http build) | medium |
+| REQ-102 | TST-009 | TST-016 | TST-025 (http build) | medium |
 | REQ-103 | — | TST-010, TST-011, TST-018 | — | high |
 | REQ-104 | TST-008 (AC1) | TST-014 (AC2), strengthened suite | — | medium |
 | REQ-105 | — | TST-017, TST-018 | TST-024 | medium |

@@ -1,5 +1,5 @@
 import { StrictMode } from 'react'
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { routes } from '../src/App'
 import { loadExpenses, STORAGE_KEY } from '../src/storage'
@@ -22,10 +22,7 @@ function fillForm(date = '2026-11-10') {
   fireEvent.click(screen.getByRole('button', { name: 'Add' }))
 }
 
-// The expense rows of the dashboard table, without the header row.
-function bodyRows() {
-  return within(screen.getByRole('table')).getAllByRole('row').slice(1)
-}
+import { bodyRows } from './table-helpers'
 
 describe('add expense flow', () => {
   beforeEach(() => {
@@ -36,6 +33,7 @@ describe('add expense flow', () => {
 
   afterEach(() => {
     vi.useRealTimers()
+    vi.unstubAllGlobals()
   })
 
   it('stores the submitted expense once, returns to the dashboard and shows it in the list', () => {
@@ -79,9 +77,9 @@ describe('add expense flow', () => {
     const alert = screen.getByRole('alert')
     expect(alert).toHaveTextContent(/still here/i)
     expect(alert).toHaveFocus()
-    // TST-018 — REQ-105 (scenario 2): icon + bold text, never colour alone.
-    expect(alert.querySelector('[aria-hidden="true"]')).not.toBeNull()
-    expect(alert.querySelector('strong')).not.toBeNull()
+    // TST-018 — REQ-105 (scenario 2): a non-empty icon + the meaning inside <strong>.
+    expect(alert.querySelector('[aria-hidden="true"]')?.textContent).toBeTruthy()
+    expect(alert.querySelector('strong')?.textContent).toMatch(/still here/i)
   })
 
   // RVW-039 — a failed read must never be overwritten: the add is refused.
@@ -100,6 +98,8 @@ describe('add expense flow', () => {
   // TST-016 — REQ-003 (scenarios 1, 2) / REQ-102: the add flow completes without a
   // secure context (crypto.randomUUID absent, window.isSecureContext false).
   it('TST-016: adds an expense when crypto.randomUUID is unavailable', () => {
+    // `window.isSecureContext` is documented here, not read by the code: the branch
+    // is driven purely by `crypto.randomUUID` being absent.
     vi.stubGlobal('crypto', {})
     Object.defineProperty(window, 'isSecureContext', { value: false, configurable: true })
 
@@ -110,7 +110,5 @@ describe('add expense flow', () => {
     const { expenses } = loadExpenses()
     expect(expenses).toHaveLength(1)
     expect(expenses[0]?.id).toBeTruthy()
-
-    vi.unstubAllGlobals()
   })
 })
