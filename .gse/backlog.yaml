@@ -260,7 +260,7 @@ items:
     origin_ref: "user request 2026-12-04 (scale edge case)"
     git:
       branch: "gse/sprint-01/test/scale"
-      branch_status: active
+      branch_status: merged
       worktree: ".worktrees/sprint-01-test-scale"
       worktree_status: active
       last_commit: "2026-12-04T11:32:00Z"
