@@ -38,6 +38,11 @@ describe('ExpenseForm', () => {
     expect(screen.getByLabelText('Date')).not.toHaveAttribute('aria-invalid')
   })
 
+  // TST-011 — REQ-001 scenario 2 / REQ-103: a bad date leaves the form, names the date
+  // in an alert and marks the field. The on-screen *malformed*-date path cannot be driven
+  // here (`input[type=date]` blanks an unparseable value in jsdom); format rejection is
+  // proven at unit level (TST-002, TST-042). The declared `aria-describedby` link and the
+  // focus move are not yet implemented in the form — tracked as a REQ-103 gap.
   it('marks the offending field, then clears the message and submits once it is fixed', () => {
     const onAdd = vi.fn()
     render(<ExpenseForm onAdd={onAdd} />)
