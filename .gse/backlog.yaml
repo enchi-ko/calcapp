@@ -348,7 +348,7 @@ items:
       implements: [REQ-102]
       derives_from: []
     acceptance_criteria: "The production build served over http lets a user add an expense with no thrown error end-to-end; the check is recorded as performed in test-reports/TST-025-manual.md."
-    status: fixing
+    status: deferred
     requires_review: false
     delivered_at: null
     completed_at: "2026-12-04T14:24:00Z"

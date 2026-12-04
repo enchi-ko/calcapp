@@ -143,3 +143,33 @@ gse:
 
 **What genuinely holds (checked, not assumed):** `DEC-018`/`DEC-019` carry explicit excluded alternatives (P8 satisfied); `filterByCategory` is pure, non-mutating, correctly generic; `handleDelete` writes from the full list with `report.unreadable` carried forward (REQ-101/RVW-133 honoured in code); the `worktree-coverage` fix is real.
 
+### RVW-174 [MEDIUM] — TST IDs collide between sprint 1 and sprint 2
+- **finding:** sprint 2 declares TST-026..041, but sprint 1 already used TST-030, TST-031 and TST-040..TST-043 (`tests/expense.test.ts`). Six IDs are ambiguous across sprints, breaking project-wide TST traceability.
+- **fix:** renumber sprint 2's block to a free range (e.g. TST-044..059) across `test-strategy.md`, the test files, the campaign report and this review. · **task:** TASK-012 · **status:** open
+
+## Fix pass — 2026-12-04
+
+Commit `7adf508` on `gse/sprint-02/feat/category-filter` (code + tests); record/artefact fixes alongside.
+
+**Fixed**
+- **RVW-142 (HIGH)** — one `role="status"` region now mounted permanently; its text updates via state. Regression check TST-040 asserts the region exists *before* any interaction (it failed before the fix).
+- **RVW-143** — the filter change now updates the live text even while a load notice exists (single region, latest-event text).
+- **RVW-144** — TST-040 pins permanence; TST-040c asserts the post-delete announcement.
+- **RVW-145** — TST-060 covers REQ-106 AC3 (selection/result conveyed by text).
+- **RVW-149** — the filter value is guarded by `isCategory` (no unchecked cast).
+- **RVW-150 / RVW-166 (HIGH)** — the policy test scans static/side-effect/dynamic imports across **both** domain modules and carries a **negative control**; the strategy's bogus `ts-arch` claim is corrected.
+- **RVW-152 (partial)** / **RVW-153** — `hasFiltered` removed; the empty message is authored once via `filterAnnouncement`.
+- **RVW-157** — the table caption now names the active filter.
+- **RVW-162 (HIGH)** — TASK-011 re-opened (see state).
+- **RVW-163 (HIGH) / RVW-168** — the stale `design.md` bullet corrected; **OQ-003 marked resolved** in `reqs.md`.
+- **RVW-164 (HIGH) / RVW-165** — this section populated; totals corrected (the devil's advocate caught the miscount).
+- **RVW-167** — deleting the last row resets the filter so the message and the announcement agree.
+- **RVW-172** — TST-032b adds the positive assertion.
+
+**Still open (tracked, non-blocking)**
+- **RVW-146 (MEDIUM)** — REQ-005 ACs not yet renumbered.
+- **RVW-147 (MEDIUM)** — REQ-102 AC2 manual evidence (deferred to the user's browser run).
+- **RVW-148 (MEDIUM)** — REQ-107 coverage to be re-measured after TASK-007 merges into integration.
+- **RVW-174 (MEDIUM)** — TST ID collision (renumber needed).
+- LOW: RVW-151, 154, 155, 156, 158, 159, 160, 169, 171, 173.
+

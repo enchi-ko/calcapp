@@ -145,5 +145,5 @@ No new trust boundary: the filter runs on already-loaded, already-validated in-m
 > (Populated by Step 7.)
 
 - `filterByCategory` is generic (`<T extends ExpenseDraft>`) rather than typed to `ExpenseDraft[]`, so the dashboard keeps the optional `id` on each row without importing `storage.ts`.
-- The filtered-total line reads "Total: {amount}" unchanged (no "filtered" label this sprint).
+- The filtered-total line is labelled by scope — **"Total this month"** (REQ-005 AC8 / RVW-136), overriding the earlier note that it would read "Total:" unchanged.
 - No `useMemo` on the derived list — the dataset is small and the memo would be noise.

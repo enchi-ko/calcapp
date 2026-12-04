@@ -252,9 +252,25 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-04T14:24:00Z"
     sprint: 2
     summarized: false
+  - axis: "quality_trends+workflow_health+engagement_pattern"
+    moment: "activity_close:/gse:review"
+    observation: "advise — first review of sprint 2 surfaced 5 HIGH + 11 MEDIUM, notably a must-REQ a11y outcome not truly met (RVW-142), a state-integrity violation (TASK-011 done on skipped evidence, RVW-162), and a false-assurance policy test (RVW-166). The standard review and the devil's advocate disagreed on severity for two items — evidence that adversarial review adds signal. Action: FIX before DELIVER."
+    evidence: "review.md — 32 findings; review_findings_open 16; TASK-011 done→fixing"
+    severity: medium
+    timestamp: "2026-12-04T14:40:00Z"
+    sprint: 2
+    summarized: false
+  - axis: "quality_trends+engagement_pattern"
+    moment: "activity_close:/gse:fix"
+    observation: "advise — the review caught two must-requirement gaps the produce phase missed (a11y region, policy-test false assurance) and the devil's advocate caught the review's own miscount — the layered review is earning its keep. Remaining items are traceability/evidence, not correctness."
+    evidence: "5 HIGH fixed (7adf508); review_findings_open 16→5; 121/121 tests"
+    severity: low
+    timestamp: "2026-12-04T14:55:00Z"
+    sprint: 2
+    summarized: false
 
-last_activity: "/gse:review"           # e.g., /gse:produce
-last_activity_timestamp: "2026-12-04T14:40:00Z"            # ISO 8601 timestamp
+last_activity: "/gse:fix"              # e.g., /gse:produce
+last_activity_timestamp: "2026-12-04T14:55:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -304,14 +320,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-04T14:40:00Z"
     sprint: 2
     notes: "6 perspectives + devil's advocate (isolated) — 32 findings (5 HIGH, 11 MEDIUM, 16 LOW). TASK-012/007/011 → fixing. Next: FIX."
-  - axis: "quality_trends+workflow_health+engagement_pattern"
-    moment: "activity_close:/gse:review"
-    observation: "advise — first review of sprint 2 surfaced 5 HIGH + 11 MEDIUM, notably a must-REQ a11y outcome not truly met (RVW-142), a state-integrity violation (TASK-011 done on skipped evidence, RVW-162), and a false-assurance policy test (RVW-166). The standard review and the devil's advocate disagreed on severity for two items — evidence that adversarial review adds signal. Action: FIX before DELIVER."
-    evidence: "review.md — 32 findings; review_findings_open 16; TASK-011 done→fixing"
-    severity: medium
-    timestamp: "2026-12-04T14:40:00Z"
+  - activity: /gse:fix
+    completed_at: "2026-12-04T14:55:00Z"
     sprint: 2
-    summarized: false
+    notes: "FIX pass 1 (commit 7adf508) — all 5 HIGH fixed (permanent live region; TASK-011 re-opened; policy test; DA section; design/OQ-003) + 9 MEDIUM/LOW; META: 5 MEDIUM remain (RVW-146 AC numbering, 147 REQ-102 evidence, 148 coverage re-measure, 170 TASK-007 link, 174 TST collision). TASK-012/007 stay fixing; TASK-011 deferred."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # reset at sprint-2 promotion
@@ -331,7 +343,7 @@ task_status_snapshot:                  # map TASK-id → status at the end of th
   TASK-013: delivered
 
 # Review findings counter (used by hooks)
-review_findings_open: 16
+review_findings_open: 5
 
 # /gse:audit history — appended by /gse:audit Step 6 after each audit execution.
 # Used for trend analysis (spec §14 Methodology Audit) and /gse:audit --auto cooldown checks.

@@ -61,7 +61,7 @@ Coverage target: **80 % on changed code** (per config `testing.coverage.minimum:
 
 | TST | Traces | Enforces |
 |-----|--------|----------|
-| TST-041 | DES-006, RVW-132 | `src/expense.ts` (the domain module) imports neither React nor `src/storage.ts` — the framework-free boundary. Tool: `ts-arch` / `dependency-cruiser`. **Accepted 2026-12-04.** |
+| TST-041 | DES-006, RVW-132 | `src/expense.ts` + `src/money.ts` (the domain modules) import neither React nor `src/storage.ts` — the framework-free boundary. Tool: a **static source scan with a negative control** (no new dependency; the earlier claim of `ts-arch`/`dependency-cruiser` was wrong — RVW-166). **Accepted 2026-12-04.** |
 
 ## Test data management
 

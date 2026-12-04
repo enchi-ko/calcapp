@@ -175,5 +175,11 @@ REQ-106 and REQ-107 reviewed as sound; alignment with PLN-002 confirmed; no new 
 - **OQ-003** — Should the chosen category survive navigating away and back (e.g. to Add Expense and return), or reset to "All" on each visit?
   - resolves_in: DESIGN
   - impact: behavioral
-  - status: pending
+  - status: resolved
   - raised_at: REQ-005
+  - resolved_at: "2026-12-04"
+  - resolved_in: DESIGN
+  - answer: "Reset to 'All' on each visit — the selection is component state, not persisted (no URL param, no context). Predictable and free of hidden state."
+  - answered_by: user
+  - confidence: Verified
+  - traces: [DES-007]
