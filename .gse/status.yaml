@@ -276,9 +276,17 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-04T15:05:00Z"
     sprint: 2
     summarized: false
+  - axis: "workflow_health+quality_trends+process_deviation+sprint_velocity+sustainability+engagement_pattern+profile_calibration"
+    moment: "sprint_close (/gse:compound Axe 2)"
+    observation: "summarized — sprint 2 signal: 90 % of planned points delivered (1 deferred manual check); 32 review findings, all HIGH fixed in 2 passes; two must-requirement gaps escaped to REVIEW (a11y region, hollow policy test); one state-integrity violation. Trend: review is catching real defects the produce phase misses; quality signal improving but traceability/state hygiene lag."
+    evidence: "review.md (32 findings) · plan-summary.md outcome metrics · RVW-142/162/166"
+    severity: medium
+    timestamp: "2026-12-04T15:35:00Z"
+    sprint: 2
+    summarized: true
 
-last_activity: "/gse:deliver"          # e.g., /gse:produce
-last_activity_timestamp: "2026-12-04T15:20:00Z"            # ISO 8601 timestamp
+last_activity: "/gse:compound"         # e.g., /gse:produce
+last_activity_timestamp: "2026-12-04T15:35:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -340,6 +348,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-04T15:20:00Z"
     sprint: 2
     notes: "Sprint 2 delivered to main — 3 tasks (TASK-007/010/012), v0.3 tagged; branches/worktrees cleaned; plan completed; TASK-011 deferred (REQ-102 AC2 known limit)."
+  - activity: /gse:compound
+    completed_at: "2026-12-04T15:35:00Z"
+    sprint: 2
+    notes: "Capitalization — 3 axes. Axe 2: 8 observations → 5 themes (requirement verifiability, state integrity, test honesty, guardrail fit, review self-quality) → local export (methodology-feedback.md). Axe 3: competency map + LRN-004 proposed."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # reset at sprint-2 promotion
