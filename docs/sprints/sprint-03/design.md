@@ -63,14 +63,16 @@ Interface: src/App.css — the token layer (REQ-108)
   :root {
     --color-bg, --color-surface, --color-text, --color-text-muted,
     --color-accent, --color-accent-contrast, --color-border,
-    --color-alert-error-bg, --color-alert-error-text,
-    --color-alert-info-bg,  --color-alert-info-text,
-    --space-1 … --space-6, --radius, --font-*, --shadow-card
+    --color-link, --color-border, --color-border-strong,
+    --color-err-bg, --color-err-text, --color-info-bg, --color-info-text,
+    --space-1 … --space-6,
+    --font-body, --font-step-1 … --font-step-4,
+    --radius, --radius-sm, --shadow-card, --target
   }
   @media (prefers-color-scheme: dark) { :root { …same names, dark values… } }
 
   - Invariant: components reference ONLY tokens, never raw hex (REQ-108 AC1).
-  - Invariant: every token name exists in BOTH blocks (light + dark).
+  - Invariant: every `--color-*` token exists in BOTH blocks (light + dark); spacing/type/radius tokens are theme-independent and live in the light block only (RVW-191).
 
 Interface: src/theme.ts (REQ-112)
 ────────────────────────────────
@@ -106,7 +108,7 @@ Interface: src/theme.ts (REQ-112)
 ### DES-012 — Contrast is verified by a token mirror + a computed test (not by eye)
 
 - jsdom cannot compute CSS. So the tokens are mirrored in `src/theme.ts` and `tests/contrast.test.ts` computes **WCAG 2.1 contrast ratios** from those hex values and asserts REQ-112's thresholds for **both** themes.
-- The mirror is the price of an automated check. Mitigation against drift: the test also asserts the token **names** match between the mirror and `App.css` (a static scan), so adding a token in one place without the other fails.
+- The mirror is the price of an automated check. Drift is guarded by **TST-063d**, which parses both token blocks in `App.css` and asserts every colour **value** equals the mirror (negative control TST-063e) — RVW-181.
 - **Why:** "it looks fine" is not a test. This makes contrast a red/green check.
 - **Trace:** REQ-112 · honest limit: the CSS values are read from a mirror, not parsed from the stylesheet — the name-sync assertion is what keeps them honest.
 
@@ -118,7 +120,8 @@ Interface: src/theme.ts (REQ-112)
 
 ### DES-014 — The mobile card is the table row, displayed as a block
 
-- The existing `data-label` stacked treatment is kept; the row is styled as a card. **No markup rewrite** — `<table>`, `<thead>` and cell semantics survive (REQ-105 AC3 / TST-017).
+- The existing `data-label` stacked treatment is kept; the row is styled as a card. **No markup rewrite** — the same `<table>`, `<tr>` and `<td>` elements are used.
+- **Honest limit (RVW-186):** `display: block` on table elements drops the implicit table/row/cell **ARIA roles**, and the hidden `thead` removes the header cells. The *elements* survive; the *semantics* do not. Inherited from Sprint 1; TST-068b now asserts only that the table elements are still targeted, and the real check is the manual 375px pass with a screen reader (TST-074).
 - Tapping the row body does nothing; only the explicit ≥44px Delete button acts (RQ-17 — a whole-row delete would be dangerous).
 - **Trace:** REQ-110 AC2
 

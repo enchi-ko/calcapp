@@ -78,4 +78,34 @@ The integration branch was cut at `64ab1b9`, **before** the approved docs commit
 
 ## AI Integrity Findings (Devil's Advocate, P16)
 
-> Populated by Step 3.
+**DA execution: isolated** (fresh context).
+
+### RVW-192 [MEDIUM] — The review cited an AI-integrity section that was empty
+- **finding:** this section was a placeholder while the header pointed at it — the same false-confidence shape as Sprint 2's RVW-164.
+- **fix:** **resolved by this population**; the pass ran and its result is recorded below. · **status:** fixed
+
+**What the adversarial pass found and what genuinely holds**
+
+- **The two HIGH findings were real and are now fixed:** the error-page link (1.94:1 → 9.51:1 dark) and the mirror-vs-CSS drift (TST-063d now compares every colour value, with negative control TST-063e).
+- **The reviewers disagreed usefully:** UX and code review independently found the dark card-edge collapse (1.44:1) and the surface-on-surface phone rows (1.00:1) — two different measurements of the same defect class. Fixed: dark surface `#202824`, border `#46534b`, white rim.
+- **A claim was corrected rather than defended:** DES-014 asserted the table semantics survived the phone card. They do not (`display: block` drops the roles). The design now records the honest limit and the check moved to the manual pass (RVW-186).
+- **The docs/code split was caught by three reviewers** and fixed by merging `main` into the integration branch before delivery, so the artefacts and the code ship together.
+- **Verified, not assumed:** all 24 mirrored colour values match `App.css`; 172/172 tests pass; lint and build green; no dependency was added.
+
+## Fix pass — 2026-12-04
+
+| Finding | Resolution |
+|---------|-----------|
+| RVW-180 (HIGH) | `--color-link` token + global `a` rule; error-page link now 5.8:1 light / 9.5:1 dark |
+| RVW-181 (HIGH) | TST-063d compares every colour **value** mirror↔CSS (negative control TST-063e) |
+| RVW-182 | dark surface `#202824`, border `#46534b`, white rim; phone rows on `--color-bg`; TST-063f guards the edge |
+| RVW-183 | `--font-step-*` scale, `h1` rule, page title → "Dashboard", total `clamp(2rem, 9vw, 2.75rem)` |
+| RVW-184 | Delete is a quiet outlined control (error colour, not the primary fill) |
+| RVW-185 | `tests/deps.test.ts` (TST-073) pins the dependency set, with a negative control |
+| RVW-186 | DES-014 + REQ-110 AC2 amended to the honest limit; TST-068b renamed; manual TST-074 covers it |
+| RVW-187 | delete test named `TST-069`; `test-reports/TST-074-075-manual.md` records both as `pending` |
+| RVW-188 | `aria-current` pill tinted with the info tokens |
+| RVW-189 | scanner widened (hex/rgb/hsl/named) with a negative control per form; TST-062 checks the tokens it names; TST-068b guards its extractor; TST-070b calls the real helpers |
+| RVW-190 | duplicate `.card--total`, duplicate `th` border, second media block and unused `.nav` class removed |
+| RVW-191 | design token contract aligned to the shipped names; invariant restated for `--color-*` |
+| RVW-192 | this section populated |

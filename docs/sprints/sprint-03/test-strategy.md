@@ -48,12 +48,12 @@ Unit 50 % · Integration 35 % · E2E 10 % · Policy 5 %. Coverage target 80 % on
 | TST-065 | REQ-109 AC3 | the dashboard renders a total card and an expenses card; the add page renders a card |
 | TST-066 | REQ-109 AC4 | nav links keep their names and targets (`/`, `/add`) |
 | TST-067 | REQ-110 AC1 | nav/control rules declare a ≥44px minimum |
-| TST-068 | REQ-110 AC2 | the stacked-card rule for phones is present (`data-label` cells) |
+| TST-068 | REQ-110 AC2 | the stacked-card rule is present; the table **elements** are still targeted (roles not preserved — see TST-074) |
 | TST-069 | REQ-110 AC3 | delete still confirms and removes exactly one expense (existing suite) |
 | TST-070 | REQ-111 AC1/AC2 | the dark block overrides every light token |
 | TST-071 | REQ-111 AC4 | alerts keep icon + bold in both themes |
 | TST-072 | REQ-112 (dark) | contrast ratios ≥ thresholds (dark) |
-| TST-073 | REQ-113 AC1 | no dependency was added |
+| TST-073 | REQ-113 AC1 | the dependency set equals the pinned list (with a negative control) |
 | TST-076 | REQ-112 AC5 | input/select border vs adjacent surface ≥ 3:1 in both themes |
 | TST-077 | REQ-111 AC5 | `color-scheme` is declared for both themes |
 
