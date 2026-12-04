@@ -233,6 +233,13 @@ items:
       last_commit: "2026-12-04T14:06:00Z"
       uncommitted_changes: 0
     github_issue: null
+    test_evidence:
+      status: pass
+      campaign_ref: null
+      timestamp: "2026-12-04T14:06:00Z"
+      pass_rate: 100
+      code_coverage: 98.01
+      summary: "100/100 tests pass; coverage inside a task workspace now reads 98.01% (was 0%); lint clean in the worktree."
     created: "2026-12-04T09:12:00Z"
     updated: "2026-12-04T13:23:00Z"
   - id: TASK-008
@@ -361,7 +368,7 @@ items:
       implements: [REQ-005, REQ-106, REQ-107]
       derives_from: [PLN-002]
     acceptance_criteria: "The dashboard offers a category filter (default: all categories); selecting one category shows only the matching expenses; the empty state adapts when nothing matches; the filter is keyboard-accessible and announced."
-    status: planned
+    status: review
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -369,14 +376,21 @@ items:
     origin_ref: "user request 2026-12-04 (category filter)"
     git:
       branch: "gse/sprint-02/feat/category-filter"
-      branch_status: planned
-      worktree: null
-      worktree_status: null
-      last_commit: null
+      branch_status: active
+      worktree: ".worktrees/sprint-02-feat-category-filter"
+      worktree_status: active
+      last_commit: "2026-12-04T14:14:00Z"
       uncommitted_changes: 0
     github_issue: null
+    test_evidence:
+      status: pass
+      campaign_ref: "docs/sprints/sprint-02/test-reports/campaign-TASK-012.md"
+      timestamp: "2026-12-04T14:15:00Z"
+      pass_rate: 100
+      code_coverage: null
+      summary: "117/117 tests pass (11 files); lint clean; build green. New TST-026..041. Coverage unmeasured in the task workspace (TASK-007 not yet merged)."
     created: "2026-12-04T13:05:00Z"
-    updated: "2026-12-04T13:23:00Z"
+    updated: "2026-12-04T14:15:00Z"
   - id: TASK-013
     title: "Serve the router under the build base so GitHub Pages opens on the dashboard"
     description: "The GitHub Pages build is served at /calcapp/ (DEPLOY_BASE=/calcapp/), but createBrowserRouter was created with no basename, so the root URL /calcapp/ matched no route and the errorElement rendered 'Something went wrong'. Taking the basename from Vite's import.meta.env.BASE_URL fixes it."

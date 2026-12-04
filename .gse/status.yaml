@@ -228,9 +228,17 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-04T14:12:00Z"
     sprint: 2
     summarized: false
+  - axis: "workflow_health+process_deviation"
+    moment: "activity_close:/gse:produce (TASK-012)"
+    observation: "skip — clean ATDD production: acceptance tests written and seen failing first (12 red), code made them green; scope aligned (final commit range traced REQ-005/106/107); one acceptance-test mechanics revision confined to its own test commit; coverage still unmeasurable in the workspace until TASK-007 merges."
+    evidence: "117/117 tests; git diff 98fa5f8..HEAD traced to REQ-005/106/107; eslint clean; tsc+build green."
+    severity: info
+    timestamp: "2026-12-04T14:15:00Z"
+    sprint: 2
+    summarized: false
 
 last_activity: "/gse:produce"          # e.g., /gse:produce
-last_activity_timestamp: "2026-12-04T14:12:00Z"            # ISO 8601 timestamp
+last_activity_timestamp: "2026-12-04T14:15:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -264,6 +272,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-04T14:12:00Z"
     sprint: 2
     notes: "TASK-007 produced (worktree coverage/lint fix) — 100/100 tests, coverage 98.01% inside the workspace; scope reconciled (aligned); status review."
+  - activity: /gse:produce
+    completed_at: "2026-12-04T14:15:00Z"
+    sprint: 2
+    notes: "TASK-012 produced (category filter, ATDD) — 117/117 tests, lint+build green; scope reconciled (aligned); status review. Coverage unmeasured in the workspace (TASK-007 unmerged)."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # reset at sprint-2 promotion
