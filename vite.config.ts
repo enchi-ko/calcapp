@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import { configDefaults } from 'vitest/config'
 import react from '@vitejs/plugin-react'
+import { sep } from 'node:path'
 
 // Node 25+ ships its own Web Storage: its empty `localStorage` hides jsdom's, so every test that
 // touches localStorage fails. Turn Node's off for the tests (Node 20 does not know the option).
@@ -8,8 +9,16 @@ const nodeWebStorageOff = process.allowedNodeEnvironmentFlags.has('--no-experime
   ? ['--no-experimental-webstorage']
   : []
 
-// GSE-One works in `.worktrees/` (one folder per task): their tests are copies, not yours.
-const notYourCode = [...configDefaults.exclude, '.worktrees/**', '.gse-sandbox/**']
+// GSE-One keeps each task in its own git worktree under `.worktrees/`. From the
+// main checkout those are copies, not your code — but when the project root is
+// itself inside a worktree they ARE your code, and excluding them makes coverage
+// report 0 % for that task (TASK-007 / REQ-107).
+const insideWorktree = process.cwd().split(sep).includes('.worktrees')
+const notYourCode = [
+  ...configDefaults.exclude,
+  ...(insideWorktree ? [] : ['.worktrees/**']),
+  '.gse-sandbox/**',
+]
 
 export default defineConfig({
   plugins: [react()],

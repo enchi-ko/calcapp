@@ -40,7 +40,7 @@ describe('scale — a large list still works correctly', () => {
     const router = createMemoryRouter(routes, { initialEntries: ['/'] })
     render(<RouterProvider router={router} />)
 
-    expect(screen.getByText('Total: 500.00 €')).toBeInTheDocument()
+    expect(screen.getByText('Total this month: 500.00 €')).toBeInTheDocument()
 
     vi.useRealTimers()
   })

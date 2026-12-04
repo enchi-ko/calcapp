@@ -39,14 +39,14 @@ describe('dashboard', () => {
     expect(items[1]).toHaveTextContent('7.50 €')
     expect(items[1]).toHaveTextContent('Transport')
 
-    expect(screen.getByText('Total: 42.50 €')).toBeInTheDocument()
+    expect(screen.getByText('Total this month: 42.50 €')).toBeInTheDocument()
   })
 
   it('says there is nothing to show and totals 0.00 € when there are no expenses', () => {
     renderDashboard()
 
     expect(screen.getByText('No expenses yet')).toBeInTheDocument()
-    expect(screen.getByText('Total: 0.00 €')).toBeInTheDocument()
+    expect(screen.getByText('Total this month: 0.00 €')).toBeInTheDocument()
   })
 
   it('deletes only the confirmed expense from the list, the total and storage', () => {
@@ -60,8 +60,9 @@ describe('dashboard', () => {
     const items = bodyRows()
     expect(items).toHaveLength(1)
     expect(items[0]).toHaveTextContent('Transport')
-    expect(screen.queryByText(/Food/)).not.toBeInTheDocument()
-    expect(screen.getByText('Total: 0.00 €')).toBeInTheDocument()
+    // the deleted row is gone from the list (the filter's <option>Food</option> is not a row)
+    expect(within(screen.getByRole('table')).queryByText('Food')).not.toBeInTheDocument()
+    expect(screen.getByText('Total this month: 0.00 €')).toBeInTheDocument()
     expect(loadExpenses().expenses).toEqual([stored[0]])
   })
 
@@ -74,7 +75,7 @@ describe('dashboard', () => {
     fireEvent.click(deleteButtonFor('Food'))
 
     expect(bodyRows()).toHaveLength(2)
-    expect(screen.getByText('Total: 42.50 €')).toBeInTheDocument()
+    expect(screen.getByText('Total this month: 42.50 €')).toBeInTheDocument()
     expect(loadExpenses().expenses).toEqual(stored)
   })
 
@@ -109,16 +110,18 @@ describe('dashboard', () => {
 
     expect(screen.getByRole('status')).toHaveTextContent(/2 saved entries couldn't be read/i)
     expect(bodyRows()).toHaveLength(1)
-    expect(screen.getByText('Total: 42.50 €')).toBeInTheDocument()
+    expect(screen.getByText('Total this month: 42.50 €')).toBeInTheDocument()
   })
 
-  // TST-013 — REQ-101: no notice when every saved entry was readable.
+  // TST-013 — REQ-101: no notice when every saved entry was readable. (The status
+  // region is now permanently mounted — RVW-142 — so assert on its text, not its absence.)
   it('TST-013: shows no notice when every saved entry was readable', () => {
     saveExpenses([{ id: 'good', amount: 42.5, category: 'Food', date: '2026-11-10' }])
 
     renderDashboard()
 
-    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+    expect(screen.getByRole('status')).toBeInTheDocument() // permanently mounted
+    expect(screen.getByRole('status')).not.toHaveTextContent(/couldn't be read/i)
   })
 
   // RVW-047 — REQ-002 AC2/AC3: the dashboard itself must survive an unreadable store.
@@ -130,7 +133,7 @@ describe('dashboard', () => {
     renderDashboard()
 
     expect(screen.getByText('No expenses yet')).toBeInTheDocument()
-    expect(screen.getByText('Total: 0.00 €')).toBeInTheDocument()
+    expect(screen.getByText('Total this month: 0.00 €')).toBeInTheDocument()
     expect(screen.getByRole('status')).toHaveTextContent(/couldn't be read/i)
   })
 
