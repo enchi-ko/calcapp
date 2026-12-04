@@ -13,7 +13,7 @@ function Layout() {
         <span className="brand">
           CalcApp<span className="brand-dot">.</span>
         </span>
-        <nav className="nav">
+        <nav>
           <NavLink to="/" end>
             Dashboard
           </NavLink>
