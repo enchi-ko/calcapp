@@ -49,7 +49,7 @@ items:
       implements: []
       derives_from: [RVW-5]
     acceptance_criteria: "With storage throwing, loading an expense list never throws, and adding an expense surfaces a message instead of losing it silently."
-    status: review
+    status: fixing
     requires_review: true
     delivered_at: null
     completed_at: null
