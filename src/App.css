@@ -1,8 +1,9 @@
 /* ============================================================================
    Design tokens — the single source of truth for colour, spacing and type.
-   Every colour below is declared here; component rules reference tokens only
-   (REQ-108 AC1, checked by TST-061). Values mirror src/theme.ts, which exists
-   so the contrast rules are testable (REQ-112).
+   Every colour is declared here; component rules reference tokens only
+   (REQ-108 AC1, checked by TST-061). Values mirror src/theme.ts, which exists so
+   the contrast rules are testable (REQ-112) — and TST-063d asserts the mirror
+   and this file agree on every colour value.
    ========================================================================== */
 :root {
   --color-bg: #f7f8f6;
@@ -11,6 +12,7 @@
   --color-text-muted: #5b6b62;
   --color-accent: #3f6b4d;
   --color-accent-contrast: #ffffff;
+  --color-link: #3f6b4d;
   --color-border: #dde3de;
   --color-border-strong: #7b8a80;
   --color-err-bg: #fdecea;
@@ -25,35 +27,42 @@
   --space-5: 1.5rem;
   --space-6: 2rem;
 
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-step-1: 0.78rem;
+  --font-step-2: 0.95rem;
+  --font-step-3: 1.25rem;
+  --font-step-4: clamp(2rem, 9vw, 2.75rem);
+
   --radius: 12px;
   --radius-sm: 8px;
   --shadow-card: 0 1px 2px rgba(31, 42, 36, 0.06), 0 4px 12px rgba(31, 42, 36, 0.05);
-  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --target: 44px;
   color-scheme: light;
 }
 
-
 /* ============================================================================
    Dark theme — follows the operating system (REQ-111, DES-009).
-   The same token NAMES with dark values, so no component needs a variant.
-   `color-scheme` makes the native date input and <select> follow too (DES-013).
+   The same --color-* names with dark values, so no component needs a variant.
+   The surface is lifted above the background and the shadow becomes a light rim,
+   so cards keep a visible edge on a dark page (RVW-182). `color-scheme` makes the
+   native date input and <select> follow too (DES-013).
    ========================================================================== */
 @media (prefers-color-scheme: dark) {
   :root {
     --color-bg: #121614;
-    --color-surface: #1a201d;
+    --color-surface: #202824;
     --color-text: #e8ede9;
     --color-text-muted: #a7b3ab;
     --color-accent: #93c7a4;
     --color-accent-contrast: #121614;
-    --color-border: #2c3531;
+    --color-link: #93c7a4;
+    --color-border: #46534b;
     --color-border-strong: #6b7a72;
     --color-err-bg: #3a1f1c;
     --color-err-text: #ffb9ae;
     --color-info-bg: #1b2a22;
     --color-info-text: #a9d8b8;
-    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.3);
+    --shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 4px 12px rgba(0, 0, 0, 0.4);
     color-scheme: dark;
   }
 }
@@ -71,13 +80,42 @@ body {
   line-height: 1.5;
 }
 
+/* One link look everywhere — including the error page, which renders outside the
+   layout and would otherwise fall back to the UA blue (RVW-180). */
+a {
+  color: var(--color-link);
+}
+
 .app {
   max-width: 760px;
   margin: 0 auto;
   padding: var(--space-5) var(--space-4) var(--space-6);
 }
 
-/* Navigation: keep the two links apart (the universal reset zeroes margins). */
+/* ============================================================================
+   Header bar (REQ-109, DES-010)
+   ========================================================================== */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  /* keep the bar's content in line with the 760px page column on wide screens */
+  padding-inline: max(var(--space-4), calc((100% - 760px) / 2 + var(--space-4)));
+}
+
+.brand {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.brand-dot {
+  color: var(--color-accent);
+}
+
 nav {
   display: flex;
   gap: var(--space-2);
@@ -91,16 +129,19 @@ nav a {
   border-radius: var(--radius-sm);
   color: var(--color-text-muted);
   text-decoration: none;
+  font-size: var(--font-step-2);
 }
 
 nav a:hover {
   color: var(--color-text);
 }
 
+/* The current page: tinted pill + weight, so the cue is visible in both themes
+   and is never colour alone (RVW-188). */
 nav a[aria-current='page'] {
-  color: var(--color-text);
+  color: var(--color-info-text);
+  background: var(--color-info-bg);
   font-weight: 600;
-  background: var(--color-bg);
 }
 
 /* Keyboard focus must stay visible (REQ-105 / REQ-112 AC4). */
@@ -109,7 +150,53 @@ nav a[aria-current='page'] {
   outline-offset: 2px;
 }
 
-/* Messages: icon + bold text + colour — never colour alone (REQ-105 / TST-018). */
+/* ============================================================================
+   Type scale (REQ-108 AC3/AC4) — one look per heading, sized from tokens.
+   The page title sits below the wordmark and clearly below the total (RVW-183).
+   ========================================================================== */
+h1 {
+  font-size: var(--font-step-3);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-4);
+}
+
+/* ============================================================================
+   Cards (REQ-109, DES-010)
+   ========================================================================== */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.card-total {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.card-total__label {
+  font-size: var(--font-step-1);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+
+.card-total__value {
+  font-size: var(--font-step-4);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+/* ============================================================================
+   Messages: icon + bold text + colour — never colour alone (REQ-105 / TST-018).
+   ========================================================================== */
 .alert {
   display: flex;
   gap: var(--space-2);
@@ -149,7 +236,9 @@ nav a[aria-current='page'] {
   border: 0;
 }
 
-/* Form controls: one look, ≥44px targets (REQ-110 AC1). */
+/* ============================================================================
+   Form controls and buttons: one look, >=44px targets (REQ-110 AC1).
+   ========================================================================== */
 select,
 input {
   min-height: var(--target);
@@ -173,7 +262,9 @@ button {
   cursor: pointer;
 }
 
-/* Expense list: a table on wide screens. */
+/* ============================================================================
+   Expense list: a table on wide screens.
+   ========================================================================== */
 .expenses {
   width: 100%;
   border-collapse: collapse;
@@ -189,15 +280,26 @@ button {
 }
 
 .expenses th {
-  font-size: 0.78rem;
+  font-size: var(--font-step-1);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--color-text-muted);
-  border-bottom: 1px solid var(--color-border);
 }
 
-/* Narrow screens: the table row becomes a card — no sideways scroll, no clipped
-   text (REQ-105 AC1, REQ-110 AC2). The table semantics are preserved. */
+/* Delete is a quiet, outlined control — never the primary button look, because it
+   is destructive and one mis-tap from a confirmation (RVW-184). */
+.expenses td[data-label='Action'] button {
+  background: transparent;
+  color: var(--color-err-text);
+  border: 1px solid var(--color-border-strong);
+  font-weight: 600;
+}
+
+/* ============================================================================
+   Narrow screens: the table row becomes a card (REQ-105 AC1, REQ-110 AC2).
+   The row is a container, not a tap target (DES-014). Its fill is the page
+   background so it contrasts with the card that wraps the list (RVW-182).
+   ========================================================================== */
 @media (max-width: 600px) {
   .app {
     padding: var(--space-4) var(--space-3);
@@ -220,7 +322,7 @@ button {
     border-radius: var(--radius);
     padding: var(--space-3);
     margin-bottom: var(--space-3);
-    background: var(--color-surface);
+    background: var(--color-bg);
   }
 
   .expenses td {
@@ -237,67 +339,8 @@ button {
   .expenses td[data-label='Action']::before {
     content: '';
   }
-}
 
-/* ============================================================================
-   Header bar + cards (REQ-109)
-   ========================================================================== */
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  padding: var(--space-3) var(--space-4);
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.brand {
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
-.brand-dot {
-  color: var(--color-accent);
-}
-
-.card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-card);
-  padding: var(--space-4);
-  margin-bottom: var(--space-4);
-}
-
-.card--total {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-}
-
-.card-total {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-}
-
-.card-total__label {
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--color-text-muted);
-}
-
-.card-total__value {
-  font-size: 2rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-/* Delete inside a phone card: a full-width, thumb-sized target (REQ-110 AC2).
-   The row body itself does nothing — only this button acts (DES-014). */
-@media (max-width: 600px) {
+  /* full-width thumb target inside the card */
   .expenses td[data-label='Action'] button {
     width: 100%;
     min-height: var(--target);

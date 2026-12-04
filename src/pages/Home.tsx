@@ -105,9 +105,9 @@ export default function Home() {
 
   return (
     <main className="app">
-      <h1>CalcApp</h1>
+      <h1>Dashboard</h1>
 
-      <section className="card card--total" aria-label="Total">
+      <section className="card" aria-label="Total">
         <p className="card-total">
           <span className="card-total__label">Total this month:</span>{' '}
           <span className="card-total__value">{formatAmount(total)}</span>

@@ -47,10 +47,13 @@ describe('phone ergonomics (REQ-110)', () => {
     expect(media).toMatch(/content:\s*attr\(data-label\)/)
   })
 
-  // TST-068b — REQ-110 AC2 / REQ-105 AC3: the table semantics are preserved
-  // (the phone view is a presentation of the same table, not a rewrite).
-  it('TST-068b: the phone view keeps the table elements (no div rewrite)', () => {
+  // TST-068b — the phone view is a presentation of the same table elements (not a
+  // rewrite into divs). It does NOT claim the ARIA roles survive — `display: block`
+  // drops them; that limit is recorded in DES-014 and checked manually (RVW-186).
+  it('TST-068b: the phone view still targets the table elements, not divs', () => {
     const media = /@media \(max-width:\s*600px\)\s*\{([\s\S]*?)\n\}/.exec(css())?.[1] ?? ''
-    expect(media).not.toMatch(/\.expenses (?:tbody|tr|td)[^{]*\{[^}]*display:\s*grid/)
+    expect(media.length).toBeGreaterThan(0) // guard: the extractor must match
+    expect(media).toMatch(/\.expenses tr\s*\{/)
+    expect(media).not.toMatch(/\.expense-card|div\.expense/)
   })
 })

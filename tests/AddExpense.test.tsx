@@ -40,7 +40,7 @@ describe('add expense flow', () => {
     renderAddPage()
     fillForm()
 
-    expect(screen.getByRole('heading', { name: 'CalcApp' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Dashboard' })).toBeInTheDocument()
 
     const { expenses } = loadExpenses()
     expect(expenses).toHaveLength(1)
@@ -106,7 +106,7 @@ describe('add expense flow', () => {
     renderAddPage()
     fillForm()
 
-    expect(screen.getByRole('heading', { name: 'CalcApp' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Dashboard' })).toBeInTheDocument()
     const { expenses } = loadExpenses()
     expect(expenses).toHaveLength(1)
     expect(expenses[0]?.id).toBeTruthy()
@@ -144,7 +144,7 @@ describe('add expense flow', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Add' }))
 
     // Recovered: back on the dashboard with exactly one expense saved.
-    expect(screen.getByRole('heading', { name: 'CalcApp' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Dashboard' })).toBeInTheDocument()
     const { expenses } = loadExpenses()
     expect(expenses).toHaveLength(1)
     expect(expenses[0]).toMatchObject({ amount: 42.5, category: 'Food', date: '2026-11-10' })

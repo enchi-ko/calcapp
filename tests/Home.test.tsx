@@ -49,7 +49,8 @@ describe('dashboard', () => {
     expect(totalText()).toBe('Total this month: 0.00 €')
   })
 
-  it('deletes only the confirmed expense from the list, the total and storage', () => {
+  // TST-069 — REQ-110 AC3: delete still confirms and removes exactly one expense.
+  it('TST-069: deletes only the confirmed expense from the list, the total and storage', () => {
     saveExpenses(stored)
     vi.spyOn(window, 'confirm').mockReturnValue(true)
 
