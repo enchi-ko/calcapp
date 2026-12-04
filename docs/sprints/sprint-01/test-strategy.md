@@ -6,7 +6,7 @@ gse:
   traces:
     derives_from: [PLN-001]
     implements: [REQ-001, REQ-002, REQ-003, REQ-004, REQ-101, REQ-102, REQ-103, REQ-104, REQ-105, DES-001, DES-002, DES-003, DES-004, DES-005]
-    decided_by: [DEC-006, DEC-009, DEC-012, DEC-014]
+    decided_by: [DEC-006, DEC-009, DEC-012, DEC-014, DEC-015]
   status: approved
   created: "2026-12-03"
   updated: "2026-12-04"
@@ -15,9 +15,10 @@ gse:
 # Test Definitions — Sprint 1
 
 > Test ID convention: TST-001..009 unit, TST-010..019 integration, TST-020..029 E2E,
-> TST-030..039 policy. The `**Level:**` bullet is authoritative (id ranges are visual
-> convenience only). After the specs review (RVW-020..026) the E2E group is relabelled
-> `integration` — no browser runner is installed this sprint.
+> TST-030..039 policy, TST-040..043 unit (field-edge checks added by TASK-008). The
+> `**Level:**` bullet is authoritative (id ranges are visual convenience only). After the
+> specs review (RVW-020..026) the E2E group is relabelled `integration` — no browser runner
+> is installed this sprint.
 
 ## Test Strategy
 
@@ -63,29 +64,46 @@ gse:
 
 ### TST-007 — loadExpenses never throws on a read error
 - **Implements:** REQ-002 (scenario 2, 3) · **Level:** unit
-- Given `getItem` throws, when loading, then it returns `{ expenses: [], skipped: 0 }` with no exception.
+- Given `getItem` throws, when loading, then it returns `{ expenses: [], skipped: 0, unreadable: [], failed: true }` with no exception — a *failed read*, never mistaken for an empty store (DEC-017).
 
 ### TST-008 — loadExpenses reports skipped malformed rows
 - **Implements:** REQ-101, REQ-104 (scenario 1), DEC-012 · **Level:** unit
-- Given stored JSON of the wrong shape (`{}`, `"hello"`, `42`, `{"expenses":[]}`), when loading, then `expenses` is `[]` and `skipped` counts them; a mixed list keeps the valid rows.
+- Given a stored array mixing valid rows with rows the guard rejects, when loading, then `expenses` holds the valid rows and `unreadable`/`skipped` hold the rest (preserved on the next write — DEC-017). A **non-array** document (`{}`, `"hello"`, `42`, `null`) is a *failed* read (`failed: true`), not an empty store.
 
 ### TST-009 — newExpenseId prefers randomUUID and falls back when absent
 - **Implements:** REQ-003, REQ-102, DES-003 · **Level:** unit
 - Given `crypto.randomUUID` present → its value is used; given it is undefined → a non-empty id is returned; two fallback ids differ.
 
+### TST-040 — validateExpense amount boundaries
+- **Implements:** REQ-001 · **Level:** unit
+- Given a draft, when validated, then a small positive amount (`0.01`) is accepted; a non-finite amount (`Infinity`/`-Infinity`/`NaN`) or an empty amount is refused with `field: amount`.
+- Note: the rule is `amount > 0` — sub-cent values are accepted this sprint (no cent-precision rule).
+
+### TST-041 — validateExpense category set (exact match)
+- **Implements:** REQ-001 · **Enforces:** DEC-015 · **Level:** unit
+- Given a draft, when validated, then each of the five `CATEGORIES` values is accepted; a value differing by case (`"food"`) or surrounding spaces (`" Food"`) is refused with `field: category`.
+
+### TST-042 — validateExpense date edges
+- **Implements:** REQ-001 · **Level:** unit
+- Given a draft, when validated, then a whitespace-only date is refused as **required** (not malformed); a real calendar date is accepted (incl. leap day `2024-02-29`, year ends `2026-01-01`/`2026-12-31`); an impossible leap day (`2025-02-29`) and extra formats (`2026-11-10T00:00:00`, `20261110`) are refused with `field: date`.
+
+### TST-043 — validateExpense field precedence
+- **Implements:** REQ-001 · **Level:** unit
+- Given several invalid fields at once, when validated, then the amount is reported before the category, and the category before the date.
+
 ## Integration Tests
 
 ### TST-010 — a failed save keeps the form and shows an alert
 - **Implements:** REQ-002 (scenario 1), REQ-103 (scenario 2) · **Level:** integration
-- Given storage rejects a write, when the form is submitted, then the typed values remain, no navigation occurs, and a `role="alert"` message appears; focus is on the message.
+- Given storage rejects a write, when the form is submitted, then every typed value (amount, category, date) remains, no navigation occurs, a plain-language `role="alert"` appears, and focus moves to it.
 
 ### TST-011 — an invalid date is refused with a linked, focused alert
 - **Implements:** REQ-001 (scenario 2), REQ-103 (scenario 1) · **Level:** integration
 - Given date `"bad"`, when submitted, then `onAdd` is not called, a `role="alert"` names the date, the field is `aria-invalid` and `aria-describedby` points at the message, and focus moves to the field.
 
-### TST-012 — the dashboard shows the skipped-entries notice when rows were skipped
-- **Implements:** REQ-101, REQ-103, DEC-012 · **Level:** integration
-- Given stored data with 2 unreadable rows, when the dashboard renders, then the notice (`role="status"`) appears and states nothing was deleted; the valid rows still show.
+### TST-012 — the dashboard shows the skipped-entries notice when rows were set aside
+- **Implements:** REQ-101, DEC-012, DEC-017 · **Level:** integration
+- Given stored data with 2 unreadable rows, when the dashboard renders, then the notice (`role="status"`, injected after mount so it announces) appears and states the rows are kept / nothing was deleted; the valid row still shows and is counted in the total.
 
 ### TST-013 — the notice is absent when nothing was skipped
 - **Implements:** REQ-101 · **Level:** integration
@@ -133,7 +151,11 @@ gse:
 
 ### TST-024 — narrow viewport has no horizontal overflow
 - **Implements:** REQ-105 (scenario 1) · **Level:** manual (jsdom has no layout engine; no browser runner this sprint)
-- At 375px the dashboard and form wrap with no clipped text — checked by hand and recorded in the sprint test report. Automating it is a candidate task once a browser runner is added.
+- At 375px the dashboard and form wrap with no clipped text — checked by hand and recorded in `test-reports/TST-024-manual.md`. Automating it is a candidate task once a browser runner is added.
+
+### TST-025 — the production build served over http has no error (REQ-102 AC2)
+- **Implements:** REQ-102 (scenario 2) · **Level:** manual
+- Serve the build over plain http, add an expense, and confirm no error is thrown end-to-end (the id fallback covers the secure-context gap). Recorded in `test-reports/TST-025-manual.md`.
 
 ## Policy Tests
 
@@ -157,13 +179,13 @@ gse:
 
 | Requirement | Unit | Integration | Manual | Risk |
 |-------------|------|-------------|--------|------|
-| REQ-001 | TST-001, TST-002, TST-004 | TST-011, TST-022 | — | high |
+| REQ-001 | TST-001, TST-002, TST-004, TST-040, TST-041, TST-042, TST-043 | TST-011, TST-022 | — | high |
 | REQ-002 | TST-005, TST-006, TST-007 | TST-010, TST-021, TST-023 | — | high |
 | REQ-003 | TST-009 | TST-016, TST-020 | — | medium |
 | REQ-004 | — | TST-014, TST-015, TST-019 | — | low |
-| REQ-101 | TST-003, TST-006, TST-008 | TST-012, TST-021 | — | high |
-| REQ-102 | TST-009 | TST-016 | TST-024 (http build) | medium |
-| REQ-103 | — | TST-010, TST-011, TST-012, TST-018 | — | high |
+| REQ-101 | TST-003, TST-006, TST-007, TST-008 | TST-012, TST-021 | — | high |
+| REQ-102 | TST-009 | TST-016 | TST-025 (http build) | medium |
+| REQ-103 | — | TST-010, TST-011, TST-018 | — | high |
 | REQ-104 | TST-008 (AC1) | TST-014 (AC2), strengthened suite | — | medium |
 | REQ-105 | — | TST-017, TST-018 | TST-024 | medium |
 
@@ -184,3 +206,5 @@ gse:
   expected. Two belong to the finished TASK-001 — TST-004 (month total) and TST-011 (invalid-date
   alert): the tests exist but do not carry their `TST-00N` tag; add the tags when those files are
   next touched.
+- TASK-008 added the field-edge unit checks TST-040..043 (amount boundaries, category exact match under DEC-015, date edges, field precedence). The **on-screen malformed-date** path stays untestable in jsdom (`input[type=date]` blanks an unparseable value) — format rejection is proven at unit level (TST-002, TST-042); TST-011 covers the on-screen *blank-date* alert only.
+- TASK-002 added the read-failure/`unreadable` contract (DEC-017): TST-005 now asserts the round-trip, TST-007 asserts a *failed* read, TST-012 asserts the readable row survives, and two cases were added for a rejected delete write and an unreadable store at mount. **TST-021** (end-to-end retry after a failed save) is declared but deferred — the retry half is not yet automated.

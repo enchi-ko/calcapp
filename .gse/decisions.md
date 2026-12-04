@@ -186,3 +186,42 @@
 - **Rationale:** no new dependency (pinned stack, P10); the styling surface is small (a table plus two message blocks).
 - **Consequences:** Now: hand-written CSS. 3 months: fine at this size; a future design system would need a migration. Reversible: medium cost.
 - **Traces:** derives_from: [REQ-105, DES-005]
+
+### DEC-015 — Category matching is exact (case- and space-sensitive)
+
+- **Sprint:** 1
+- **Type:** data-model
+- **Tier:** Gate
+- **Date:** 2026-12-04
+- **Decision:** A category must match one of the five `CATEGORIES` values **exactly**. Variants differing by case (`"food"`) or surrounding spaces (`" Food"`) are refused — no trimming, no case-folding.
+- **Context:** TASK-008's category edge-checks surfaced that the rule existed in code but had never been decided (RVW-029). `isCategory` is shared by the write path (`validateExpense`) and the storage read guard, so the rule also decides whether a hand-edited `"food"` row is skipped (and counted in the DEC-012 notice) or silently accepted.
+- **Options considered:** (1) exact match — refuse variants [chosen]; (2) trim surrounding spaces; (3) case-fold + trim.
+- **Rationale:** the category is chosen from a fixed `<select>`, so a user cannot produce a variant; the only source is hand-edited or legacy storage, where a value that is not exactly known is better treated as malformed (and surfaced via the notice) than silently coerced.
+- **Consequences:** Now: a stored `"food"` row is skipped and counted — visible via the notice, never silently coerced. 3 months: consistent with the strict read guard; no legacy normalisation needed at this size. 1 year: revisit if the category input ever becomes free-text. Reversible: low cost (a trim/case-fold is a small change).
+- **Traces:** derives_from: [REQ-001], decided_by: [TASK-008, RVW-029]
+
+### DEC-016 — A large list must still work correctly (no speed target)
+
+- **Sprint:** 1
+- **Type:** non-functional
+- **Tier:** Inform
+- **Date:** 2026-12-04
+- **Decision:** Cover **correctness at ~1,000 expenses** (load, total, render) with one cheap check. **No performance/speed target** is set this sprint.
+- **Context:** the quality checklist accepted *"no performance target this round"* but never stated that a large list still **loads, totals and renders**; TASK-009 surfaced that gap.
+- **Options considered:** (1) accept & note — no code; (2) **prove correctness at 1,000** [chosen]; (3) set an explicit maximum and warn/refuse beyond it.
+- **Rationale:** a correctness guarantee at a realistic ceiling is cheap and catches "it crashes / loses rows / totals wrong" without committing to a speed budget the app does not need yet.
+- **Consequences:** Now: ~0.7 s added to the suite (one 1,000-row render). 3 months: confidence the list holds at realistic use. 1 year: a baseline to grow a real speed budget on. Reversible: low cost.
+- **Traces:** derives_from: [REQ-101, REQ-105], decided_by: [TASK-009]
+
+### DEC-017 — Never lose rows: preserve unreadable data and refuse writes after a failed read
+
+- **Sprint:** 1
+- **Type:** data-model
+- **Tier:** Gate
+- **Date:** 2026-12-04
+- **Decision:** `loadExpenses` distinguishes a **failed read** (`failed: true` — a rejected `getItem`, corrupt JSON, or a non-array document) from an empty store, and returns the **raw unreadable rows** in `unreadable`. Callers MUST NOT write when `failed` is true, and every write carries `unreadable` forward so rows the guard rejected are never destroyed. The dashboard notice states the truth ("they're kept, nothing was deleted").
+- **Context:** the TASK-002 review (RVW-039, HIGH) found that a fail-soft read plus a read-modify-write silently destroyed every stored row on the next add/delete, while the UI claimed nothing was deleted.
+- **Options considered:** (1) accept the fail-soft read and only reword the notice — rejected: still loses data; (2) **preserve unreadable rows and refuse writes after a failed read** [chosen]; (3) quarantine unreadable rows under a backup key — rejected: more moving parts for a local app.
+- **Rationale:** the sprint's top priority is "never lose an expense"; a malformed row a human could later fix must not be destroyed by an unrelated add. Refusing to overwrite data we could not read is the only safe default.
+- **Consequences:** Now: one extra `unreadable` field and a `failed` flag; a corrupt store makes the app read-only (adds/deletes refused) until it is cleared. 3 months: no silent loss; a corrupt store is visible rather than overwritten. 1 year: the pattern generalises to any future store. Reversible: low cost.
+- **Traces:** derives_from: [REQ-101, REQ-002], decided_by: [TASK-002, RVW-039]

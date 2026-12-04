@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
+import Message from './Message'
 import { CATEGORIES, validateExpense } from './expense'
 import type { Category, ExpenseDraft, ExpenseField, ValidationResult } from './expense'
 
@@ -36,7 +37,11 @@ export default function ExpenseForm({ onAdd }: Props) {
 
   return (
     <form onSubmit={handleSubmit}>
-      {error !== null && <p role="alert">{error.message}</p>}
+      {error !== null && (
+        <Message tone="error" role="alert">
+          {error.message}
+        </Message>
+      )}
 
       <label>
         Amount

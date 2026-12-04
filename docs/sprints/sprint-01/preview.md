@@ -209,3 +209,4 @@ Interactions:
 - The error page shows **no** technical detail (satisfies security RVW-015).
 - The failed-save copy was simplified to plain language after the UX pass (no "storage" jargon).
 - Mock data uses the sprint's example values (`42.5`, Food, `2026-12-03`) so the preview matches the existing tests.
+- **Post-implementation note (2026-12-04, RVW-073):** the error page's browser title ships as **"Something went wrong — CalcApp"** rather than "Page not found — CalcApp", because the page also covers render errors, not only unknown paths. The title is restored to "CalcApp" when the page unmounts.
