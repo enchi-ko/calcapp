@@ -91,11 +91,11 @@ My test strategy on paper (5 lines): levels, edge cases.
 
 | Measure | Command | My result |
 |---|---|---|
-| Lint problems | `npm run lint` | |
-| Coverage (statements) | `npm run test:coverage` | |
-| Source files missing from the coverage table | `npm run test:coverage` | |
-| Colour of the last CI run | GitHub, tab Actions | green / red |
-| `/gse-health` compared with my numbers | `/gse-health` | |
+| Lint problems | `npm run lint` | 0 problems ✅ *(after a run inside a task workspace had left a generated coverage report to be linted)* |
+| Coverage (statements) | `npm run test:coverage` | **97.59%** on the sprint code (tasks 1+5 merged); the main line alone: 98.63% |
+| Source files missing from the coverage table | `npm run test:coverage` | The table lists only files with **uncovered lines** — the fully-covered modules aren't shown, and the entry point `src/main.tsx` is not exercised by any test |
+| Colour of the last CI run | GitHub, tab Actions | 🟢 success — last run 2026-12-03; our newer commits are local-only (not pushed), so CI hasn't seen them yet |
+| `/gse-health` compared with my numbers | `/gse-health` | not run yet |
 
 ## Day 4 afternoon
 
