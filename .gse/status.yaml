@@ -306,6 +306,26 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-04T16:06:00Z"
     sprint: 3
     notes: "Sprint 3 opened (PLN-003) — 4 UI tasks, 6/10 points; foundation → layout → mobile → dark mode."
+  - activity: /gse:reqs
+    completed_at: "2026-12-04T15:45:00Z"
+    sprint: 3
+    notes: "REQ-108..113 approved; quality pass applied (RQ-06..21)."
+  - activity: /gse:design
+    completed_at: "2026-12-04T15:50:00Z"
+    sprint: 3
+    notes: "DES-009..015 approved."
+  - activity: /gse:preview
+    completed_at: "2026-12-04T15:52:00Z"
+    sprint: 3
+    notes: "Static mockup approved (light + dark, contrast AA)."
+  - activity: /gse:tests
+    completed_at: "2026-12-04T15:54:00Z"
+    sprint: 3
+    notes: "TST-061..077 approved; honest split."
+  - activity: /gse:produce
+    completed_at: "2026-12-04T16:02:00Z"
+    sprint: 3
+    notes: "4 tasks produced; 157/157 tests; budget 6/6."
 sessions_without_progress: 0           # reset at sprint-2 promotion
 task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume
   TASK-001: done

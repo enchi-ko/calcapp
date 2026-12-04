@@ -49,7 +49,7 @@ items:
       implements: [REQ-105]
       derives_from: [DEC-019]
     acceptance_criteria: "A written style guide (palette, spacing, type, component styles) plus colour tokens used by the app; a dark theme driven by prefers-color-scheme; both themes meet the contrast the current UI meets."
-    status: planned
+    status: review
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -57,9 +57,9 @@ items:
     origin_ref: "UI planning session 2026-12-04 (DEC-019)"
     git:
       branch: "gse/sprint-03/docs/ui-foundation"
-      branch_status: planned
-      worktree: null
-      worktree_status: null
+      branch_status: active
+      worktree: ".worktrees/sprint-03-docs-ui-foundation"
+      worktree_status: active
       last_commit: null
       uncommitted_changes: 0
     github_issue: null
@@ -76,7 +76,7 @@ items:
       implements: [REQ-105]
       derives_from: [DEC-019, TASK-015]
     acceptance_criteria: "Both pages show the header bar + card layout; nav still moves between Dashboard and Add; no layout regression at 375px (no horizontal scroll, no clipped text)."
-    status: planned
+    status: review
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -84,9 +84,9 @@ items:
     origin_ref: "UI planning session 2026-12-04 (DEC-019)"
     git:
       branch: "gse/sprint-03/feat/header-cards"
-      branch_status: planned
-      worktree: null
-      worktree_status: null
+      branch_status: active
+      worktree: ".worktrees/sprint-03-feat-header-cards"
+      worktree_status: active
       last_commit: null
       uncommitted_changes: 0
     github_issue: null
@@ -103,7 +103,7 @@ items:
       implements: [REQ-105, REQ-106]
       derives_from: [DEC-019, TASK-016]
     acceptance_criteria: "On a phone, each expense row is a single tappable card and Delete is easy to hit; nav links are at least 44px tall; keyboard focus stays visible."
-    status: planned
+    status: review
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -111,9 +111,9 @@ items:
     origin_ref: "UI planning session 2026-12-04 (DEC-019)"
     git:
       branch: "gse/sprint-03/feat/mobile-touches"
-      branch_status: planned
-      worktree: null
-      worktree_status: null
+      branch_status: active
+      worktree: ".worktrees/sprint-03-feat-mobile-touches"
+      worktree_status: active
       last_commit: null
       uncommitted_changes: 0
     github_issue: null
@@ -130,7 +130,7 @@ items:
       implements: [REQ-105]
       derives_from: [DEC-019, TASK-015]
     acceptance_criteria: "With the OS in dark mode the app renders a readable dark theme; with light mode it renders the light theme; status messages keep icon + bold + colour (never colour alone)."
-    status: planned
+    status: review
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -138,9 +138,9 @@ items:
     origin_ref: "UI planning session 2026-12-04 (DEC-019)"
     git:
       branch: "gse/sprint-03/feat/dark-mode"
-      branch_status: planned
-      worktree: null
-      worktree_status: null
+      branch_status: active
+      worktree: ".worktrees/sprint-03-feat-dark-mode"
+      worktree_status: active
       last_commit: null
       uncommitted_changes: 0
     github_issue: null
