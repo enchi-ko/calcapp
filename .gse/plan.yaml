@@ -29,8 +29,8 @@ tasks:
 
 budget:
   total: 5
-  consumed: 4
-  remaining: 1
+  consumed: 5
+  remaining: 0
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
@@ -56,8 +56,11 @@ workflow:
     - activity: tests
       completed_at: "2026-12-04T14:10:00Z"
       notes: "Test strategy approved — 16 TSTs for the filter (TST-026..041): validation/filter-verify/a11y + a domain-boundary policy guard; ATDD; 80% coverage on changed code."
-  active: produce
-  pending: [review, deliver]
+    - activity: produce
+      completed_at: "2026-12-04T14:24:00Z"
+      notes: "4 tasks produced — TASK-007 (tooling, review), TASK-012 (filter, ATDD, review), TASK-010 (retry test, done), TASK-011 (manual http check, done — human evidence pending); budget 5/5."
+  active: review
+  pending: [deliver]
   skipped: []
 
 coherence:

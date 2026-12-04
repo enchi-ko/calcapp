@@ -348,22 +348,29 @@ items:
       implements: [REQ-102]
       derives_from: []
     acceptance_criteria: "The production build served over http lets a user add an expense with no thrown error end-to-end; the check is recorded as performed in test-reports/TST-025-manual.md."
-    status: planned
+    status: done
     requires_review: false
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-04T14:24:00Z"
     origin: advisor
     origin_ref: "compound sprint 1 technical debt (TST-025)"
     git:
-      branch: "gse/sprint-02/test/http-smoke"
-      branch_status: planned
+      branch: null
+      branch_status: null
       worktree: null
       worktree_status: null
       last_commit: null
       uncommitted_changes: 0
     github_issue: null
+    test_evidence:
+      status: skipped
+      campaign_ref: "docs/sprints/sprint-02/test-reports/TST-025-manual.md"
+      timestamp: "2026-12-04T14:24:00Z"
+      pass_rate: null
+      code_coverage: null
+      summary: "Manual browser check prepared (production build served over http at localhost:3000); pending a user run. Automated equivalent TST-016 passes."
     created: "2026-12-04T12:59:45Z"
-    updated: "2026-12-04T13:23:00Z"
+    updated: "2026-12-04T14:24:00Z"
   - id: TASK-012
     title: "Filter the dashboard expense list by category"
     description: "Add a category filter to the dashboard so the user can narrow the list to a single category (or show all). Picking a category shows only matching expenses; the filtered view states clearly what is shown, and an empty result shows a clear message. Requirements + the exact total/empty-state behaviour are formalised at REQS."

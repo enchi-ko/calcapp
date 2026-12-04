@@ -244,9 +244,17 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-04T14:19:00Z"
     sprint: 2
     summarized: false
+  - axis: "process_deviation+quality_trends"
+    moment: "activity_close:/gse:produce (TASK-011)"
+    observation: "advise — TASK-011 is a manual browser check the agent cannot run; recorded evidence status: skipped with the procedure + the automated equivalent (TST-016). Watch at REVIEW/DELIVER: one sprint task carries unperformed human evidence."
+    evidence: "test-reports/TST-025-manual.md result: pending; TST-016 passes"
+    severity: low
+    timestamp: "2026-12-04T14:24:00Z"
+    sprint: 2
+    summarized: false
 
 last_activity: "/gse:produce"          # e.g., /gse:produce
-last_activity_timestamp: "2026-12-04T14:19:00Z"            # ISO 8601 timestamp
+last_activity_timestamp: "2026-12-04T14:24:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -288,6 +296,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-04T14:19:00Z"
     sprint: 2
     notes: "TASK-010 produced (TST-021 e2e retry after failed save) — 101/101 tests, lint clean; scope reconciled (aligned); complexity 1 → done."
+  - activity: /gse:produce
+    completed_at: "2026-12-04T14:24:00Z"
+    sprint: 2
+    notes: "TASK-011 prepared (TST-025 http-build manual check) — production build served over http at localhost:3000; steps + record provided; evidence skipped/manual (needs a browser; automated equivalent TST-016 passes). All 4 sprint tasks produced."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # reset at sprint-2 promotion
