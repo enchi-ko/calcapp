@@ -296,6 +296,87 @@ items:
     github_issue: null
     created: "2026-12-04T11:32:00Z"
     updated: "2026-12-04T11:32:00Z"
+  - id: TASK-010
+    title: "Automate the end-to-end retry after a failed save (TST-021)"
+    description: "TST-021 is declared in test-strategy.md but unimplemented: the recovery half of REQ-002 AC1 (a failed save keeps the typed values, and saving again succeeds) is unproven end-to-end. This implements the deferred automated check."
+    artefact_type: test
+    sprint: null
+    priority: should
+    complexity: 1
+    traces:
+      implements: [REQ-002]
+      derives_from: []
+    acceptance_criteria: "An end-to-end test drives a failed save (storage write rejects) then a successful retry, proving the typed expense is preserved and nothing is lost (REQ-002 AC1)."
+    status: open
+    requires_review: false
+    delivered_at: null
+    completed_at: null
+    origin: advisor
+    origin_ref: "compound sprint 1 technical debt (TST-021)"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-04T12:59:45Z"
+    updated: "2026-12-04T12:59:45Z"
+  - id: TASK-011
+    title: "Run the http-build manual smoke check (TST-025, REQ-102 AC2)"
+    description: "TST-025 is recorded but unperformed: serve the production build over plain http, add an expense, and confirm no error is thrown end-to-end (the id fallback covers the secure-context gap). Needs a real browser — human evidence for REQ-102 AC2."
+    artefact_type: test
+    sprint: null
+    priority: could
+    complexity: 1
+    traces:
+      implements: [REQ-102]
+      derives_from: []
+    acceptance_criteria: "The production build served over http lets a user add an expense with no thrown error end-to-end; the check is recorded as performed in test-reports/TST-025-manual.md."
+    status: open
+    requires_review: false
+    delivered_at: null
+    completed_at: null
+    origin: advisor
+    origin_ref: "compound sprint 1 technical debt (TST-025)"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-04T12:59:45Z"
+    updated: "2026-12-04T12:59:45Z"
+  - id: TASK-012
+    title: "Filter the dashboard expense list by category"
+    description: "Add a category filter to the dashboard so the user can narrow the list to a single category (or show all). Picking a category shows only matching expenses; the filtered view states clearly what is shown, and an empty result shows a clear message. Requirements + the exact total/empty-state behaviour are formalised at REQS."
+    artefact_type: code
+    sprint: null
+    priority: should
+    complexity: 2
+    traces:
+      implements: []
+      derives_from: []
+    acceptance_criteria: "The dashboard offers a category filter (default: all categories); selecting one category shows only the matching expenses; the empty state adapts when nothing matches; the filter is keyboard-accessible and announced."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: user
+    origin_ref: "user request 2026-12-04 (category filter)"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-04T13:05:00Z"
+    updated: "2026-12-04T13:05:00Z"
   # list of:
   # - id: TASK-NNN                       # Unique, never recycled
   #   title: ""                          # Short one-line title

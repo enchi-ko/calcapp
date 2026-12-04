@@ -37,8 +37,8 @@ tasks:
 
 budget:
   total: 7
-  consumed: 2
-  remaining: 5
+  consumed: 7
+  remaining: 0
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
@@ -67,12 +67,18 @@ workflow:
     - activity: produce
       completed_at: "2026-12-04T12:01:00Z"
       notes: "All 6 sprint tasks produced (TASK-002 reviewed+fixed+merged; TASK-001/005 merged to integration; TASK-003/004/006 produced on branches at review); + TASK-008/009 done; budget 7/7"
-  active: review
-  pending: [review, deliver]
+    - activity: review
+      completed_at: "2026-12-04T12:15:00Z"
+      notes: "All 6 sprint tasks reviewed — 2 HIGH + 15 MEDIUM + 21 LOW findings, all fixed (TASK-001/005 clean first-pass; TASK-002/003/004/006 fixed)."
+    - activity: deliver
+      completed_at: "2026-12-04T12:20:00Z"
+      notes: "Sprint 1 merged to main (--no-ff from integration); v0.2 tagged and pushed."
+  active: null
+  pending: []
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-03T13:58:00Z"
+  last_evaluated: "2026-12-04T12:59:45Z"
   scope_changes:
     - timestamp: "2026-12-03T13:58:00Z"
       trigger: tactical-replan
@@ -90,4 +96,4 @@ risks:
     mitigation: "Execute the tasks in the planned order on the integration branch; integrate sequentially."
 
 created: "2026-12-03T13:55:29Z"
-updated: "2026-12-03T14:55:00Z"
+updated: "2026-12-04T12:59:45Z"

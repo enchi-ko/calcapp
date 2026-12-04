@@ -153,3 +153,12 @@ coach:
     engagement_pattern: true           # 6. P16 acceptance-streak / pushback_dismissed observation
     process_deviation: true            # 7. Sanctioned activities bypassed (e.g., produce without preview)
     sustainability: true               # 8. Session length / cadence drift from profile
+
+# --- Section 16: Review custom checks ---
+# Project-specific review checklist items, routed by /gse:integrate Axe 1
+# from sprint-1 capitalization (DEC-017, RVW-027, RVW-039).
+review:
+  custom_checks:
+    - "Never derive a write from a read that may have failed — signal the failure, refuse the write, and carry unreadable rows forward (DEC-017)."
+    - "A user-facing claim must be derivable from the implementation, not from the intent (RVW-039)."
+    - "A test must fail when the behaviour it names is absent — no green-but-hollow assertions (RVW-027)."

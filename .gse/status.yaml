@@ -164,9 +164,65 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-04T12:15:00Z"
     sprint: 1
     summarized: false
+  - axis: workflow_health
+    moment: "/gse:go after recovery check"
+    observation: "Cursor drift recurred after DELIVER+COMPOUND: status.yaml.last_activity was /gse:go@12:15 while activity_history held deliver@12:20 and compound@12:35, and plan.yaml.workflow.active stayed 'review' with budget.consumed=2 against a completed 7/7 sprint."
+    evidence: "status.yaml vs activity_history; plan.yaml.workflow.active=review, pending=[review,deliver], budget.consumed=2; v0.2 tagged. Resynced this /gse:go (workflow→completed, budget 7/7)."
+    severity: medium
+    timestamp: "2026-12-04T12:59:45Z"
+    sprint: 1
+    summarized: false
+  - axis: workflow_health
+    moment: "/gse:go after recovery check"
+    observation: "Git-hygiene leftovers changed state at delivery: docs/sprint-01-measurements (one unmerged commit, not an ancestor of main) was neither merged nor swept, and cleanup_on_deliver did not remove the two merged chore/* branches (worktrees were cleaned, branches were not)."
+    evidence: "docs/sprint-01-measurements @7b1a611 (docs/tracking.md +5/-5) not in main; chore/gse-one, chore/gse-update merged yet still present; git worktree list shows only the main tree."
+    severity: low
+    timestamp: "2026-12-04T12:59:45Z"
+    sprint: 1
+    summarized: false
+  - axis: "profile_calibration+sprint_velocity+quality_trends+engagement_pattern+process_deviation+sustainability"
+    moment: "/gse:go after recovery check"
+    observation: "skip (decision: clean) — no profile drift, 1 sprint of history (need >=3 for trends), 100% test pass-rate with all findings resolved, no acceptance drift, every LC02 activity ran, sprint 1 = 7 pts over 2 days within spec §8."
+    evidence: "coach skip block; profile_drift_signals{} empty; counters consecutive_acceptances=0, pushback_dismissed=0"
+    severity: info
+    timestamp: "2026-12-04T12:59:45Z"
+    sprint: 1
+    summarized: false
+  - axis: workflow_health
+    moment: "sprint promotion (/gse:plan --strategic)"
+    observation: "Sprint 1 recorded 38 review findings (2 HIGH) but FIX never ran as its own activity — no `fix` entry between review and deliver, the fixes live in review.md 'Fix pass' blocks, and every TASK jumped straight to done with no `fixing` intermediate."
+    evidence: "plan.yaml.workflow.completed had no `fix`; review.md carries two 'Fix pass' blocks (RVW-027..038, RVW-039..065); backlog TASKs at done with no reviewed/fixing state."
+    severity: medium
+    timestamp: "2026-12-04T13:05:00Z"
+    sprint: 2
+    summarized: false
+  - axis: sprint_velocity
+    moment: "sprint promotion (/gse:plan --strategic)"
+    observation: "No velocity trend computable (1 sprint). Sprint 1's plan grew 5→7 pts mid-sprint (+2 preview feedback) with ~4 pts of ad-hoc work outside the plan; sprint 2's pool was 3 pts of infra/verification debt with no feature goal — addressed once sprint-2 intent is set."
+    evidence: "sprint 1 plan 5→7 (scope_changes: preview-feedback +2), consumed 7/7; ad-hoc TASK-007/008/009 ≈4 pts; pool 3 pts, all debt; ASSESS 'feature goal undefined'."
+    severity: low
+    timestamp: "2026-12-04T13:05:00Z"
+    sprint: 2
+    summarized: false
+  - axis: quality_trends
+    moment: "sprint promotion (/gse:plan --strategic)"
+    observation: "skip — insufficient history (1 sprint; need >=3). Baseline recorded: 100% pass rate every task, 38 findings (2 HIGH + 15 MEDIUM + 21 LOW) all resolved, both HIGH caught pre-delivery. Revisit at sprint-3 close."
+    evidence: "coach skip block"
+    severity: info
+    timestamp: "2026-12-04T13:05:00Z"
+    sprint: 2
+    summarized: false
+  - axis: sustainability
+    moment: "sprint promotion (/gse:plan --strategic)"
+    observation: "skip — no new signal. Sprint 1 = 7 pts over ~1.5 days within spec §8; the single-sitting advice from the last /gse:pause stands (reused as history); sprint 2's small pool is not a sustainability risk."
+    evidence: "coach skip block"
+    severity: info
+    timestamp: "2026-12-04T13:05:00Z"
+    sprint: 2
+    summarized: false
 
-last_activity: "/gse:go"               # e.g., /gse:produce
-last_activity_timestamp: "2026-12-04T12:15:00Z"            # ISO 8601 timestamp
+last_activity: "/gse:assess"           # e.g., /gse:produce
+last_activity_timestamp: "2026-12-04T13:03:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -200,16 +256,28 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-04T12:35:00Z"
     sprint: 1
     notes: "Capitalization — 3 axes; review caught 2 HIGH defects; methodology feedback exported (dashboard, guardrail); 1 learning note proposed"
+  - activity: /gse:integrate
+    completed_at: "2026-12-04T12:59:45Z"
+    sprint: 1
+    notes: "Routed sprint-1 capitalisation — Axe 1: TASK-010/011 (TST-021/TST-025 debt → pool) + 3 review.custom_checks; Axe 2: local export (handoff absent, no upstream issues); Axe 3: LRN-003 + competency map confirmed. Sprint cycle complete."
+  - activity: /gse:collect
+    completed_at: "2026-12-04T13:01:35Z"
+    sprint: 2
+    notes: "Sprint-2 opening inventory — 46 files, 15 tracked artefacts, 0 external sources, 3 direct deps (0 vulnerabilities), 1 unmerged branch. Pool: TASK-007/010/011."
+  - activity: /gse:assess
+    completed_at: "2026-12-04T13:03:00Z"
+    sprint: 2
+    notes: "Gap analysis — core v0.1 features covered; verifiability at risk (TASK-007); 2 tests deferred (TASK-010/011); next-cycle feature goal undefined. No new tasks created (gaps already tracked)."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
-sessions_without_progress: 0           # reset — many TASK statuses changed since the last /gse:go
+sessions_without_progress: 0           # reset — sprint 1 delivered+compounded since the last snapshot (001/003/004/005/006 advanced)
 task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume
-  TASK-001: review
+  TASK-001: done
   TASK-002: done
-  TASK-003: review
-  TASK-004: review
-  TASK-005: review
-  TASK-006: review
+  TASK-003: done
+  TASK-004: done
+  TASK-005: done
+  TASK-006: done
   TASK-007: open
   TASK-008: done
   TASK-009: done

@@ -5,7 +5,7 @@ gse:
   branch: gse/sprint-01/integration
   traces:
     derives_from: [PLN-001, RVW-027, RVW-039]
-  status: draft
+  status: done
   created: "2026-12-04"
   updated: "2026-12-04"
 ---
@@ -110,13 +110,22 @@ _What was learned during this sprint that improves future production._
 
 ## Integration Outcomes
 
-*Populated by `/gse:integrate` (Axe 2 routing) — runs after COMPOUND. Empty until integration runs.*
+*Routed by `/gse:integrate` on 2026-12-04 (Axe 2 route: local export — no upstream issues submitted).*
 
-### Submitted Issues
+### Axe 1 — Project
+
+| Item | Action |
+|------|--------|
+| Technical debt: TST-021 (e2e retry after a failed save) | Pool `TASK-010` created |
+| Technical debt: TST-025 (http-build smoke) | Pool `TASK-011` created |
+| Technical debt: worktree coverage/lint gap | Already queued (`TASK-007`) |
+| Prevention strategies (DEC-017, RVW-027, RVW-039) | Added to `config.yaml → review.custom_checks` (3 items) |
+
+### Axe 2 — Methodology (Submitted Issues)
 
 | Source observation | Target | Issue URL |
 |---------------------|--------|-----------|
-| — | — | — (route: local export) |
+| — | — | — (route: local export — handoff file absent) |
 
 ### Deferred
 
@@ -124,6 +133,13 @@ _What was learned during this sprint that improves future production._
 |---------------------|--------|-----------------|
 | Dashboard clarity theme | User chose local export | If it recurs, or on request |
 | Guardrail detection theme | User chose local export | If it recurs, or on request |
+
+### Axe 3 — Competencies
+
+| Item | Action |
+|------|--------|
+| LRN-003 | Already written (`docs/learning/LRN-003-test-what-you-claim.md`) |
+| Competency map | Already updated (git-branching-and-merge, review-driven-development, accessibility-patterns) |
 
 ## Summary
 
