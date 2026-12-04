@@ -4,7 +4,7 @@
 
 gse_version: "0.93.5"                   # filled by /gse:hug from VERSION registry at project init
 current_sprint: 3                      # incremented by /gse:plan --strategic at sprint promotion
-current_phase: LC01                    # LC00 | LC01 | LC02 | LC03 — LC01: sprint 3 opened (UI refresh)
+current_phase: LC03                    # LC00 | LC01 | LC02 | LC03 — LC03: sprint 3 delivered (v0.4) + compounded
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
 session_paused: false                  # true between /gse:pause and /gse:resume
@@ -23,7 +23,7 @@ health:
     traceability: 9                    # ACs numbered, TSTs renumbered, link corrected
     git_hygiene: 9                     # sprint branches delivered+cleaned; one stale sprint-1 docs branch
     ai_integrity: 7                    # DA caught real issues earlier; remaining LOWs tracked
-  last_computed: "2026-12-04T15:20:00Z"  # ISO 8601 timestamp
+  last_computed: "2026-12-04T16:45:00Z"  # ISO 8601 timestamp
 
 # (Sprint complexity budget lives in plan.yaml.budget, per gse-orchestrator.md Sprint Plan
 # Maintenance. Micro mode — no plan.yaml — has no budget by design.
@@ -285,8 +285,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 2
     summarized: true
 
-last_activity: "/gse:plan"             # e.g., /gse:produce
-last_activity_timestamp: "2026-12-04T16:06:00Z"            # ISO 8601 timestamp
+last_activity: "/gse:compound"         # e.g., /gse:produce
+last_activity_timestamp: "2026-12-04T16:45:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -326,6 +326,22 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-04T16:02:00Z"
     sprint: 3
     notes: "4 tasks produced; 157/157 tests; budget 6/6."
+  - activity: /gse:review
+    completed_at: "2026-12-04T16:12:00Z"
+    sprint: 3
+    notes: "6 perspectives + devil's advocate — 13 findings (2 HIGH, 6 MEDIUM, 5 LOW) + 15 AI-integrity; security clean."
+  - activity: /gse:fix
+    completed_at: "2026-12-04T16:20:00Z"
+    sprint: 3
+    notes: "All HIGH + MEDIUM fixed + DA findings (RVW-180..206); 173/173 tests."
+  - activity: /gse:deliver
+    completed_at: "2026-12-04T16:35:00Z"
+    sprint: 3
+    notes: "Sprint 3 delivered to main — 4 UI tasks, v0.4 tagged and pushed; branches/worktrees cleaned; plan completed; manual checks TST-074/075 passed."
+  - activity: /gse:compound
+    completed_at: "2026-12-04T16:45:00Z"
+    sprint: 3
+    notes: "Capitalization — 3 axes. Axe 2: 8 observations → 5 themes (test honesty, review self-governance, artefact authority, decision traceability, branch ordering) → local export. Axe 3: competency map + LRN-005 proposed."
 sessions_without_progress: 0           # reset at sprint-2 promotion
 task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume
   TASK-001: done

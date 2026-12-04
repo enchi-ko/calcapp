@@ -59,12 +59,22 @@ competency_map:
       level: practised
       last_session: 2026-12-04
       mode: quick
-      note: "sprint 2: permanent role=status live region (mount-once, update-through-state), RVW-137/142"
+      note: "sprint 3: WCAG 1.4.11 non-text contrast, dark surfaces, color-scheme; sprint 2: permanent role=status live region (mount-once, update-through-state), RVW-137/142"
     test-honesty-negative-controls:
       level: explained
       last_session: 2026-12-04
       mode: quick
       note: "sprint 2: a guard/policy test needs a negative control or it proves nothing (RVW-166)"
+    design-tokens-and-theming:
+      level: explained
+      last_session: 2026-12-04
+      mode: quick
+      note: "sprint 3: one token vocabulary, two themes via prefers-color-scheme, color-scheme for native widgets"
+    testing-what-you-ship:
+      level: explained
+      last_session: 2026-12-04
+      mode: quick
+      note: "sprint 3: a mirror of the truth is not a test — compare it to the artefact (RVW-181/193)"
     layered-review:
       level: explained
       last_session: 2026-12-04
