@@ -49,6 +49,7 @@ describe('saveExpenses and loadExpenses', () => {
         { id: 'no-amount', category: 'Food', date: '2026-11-10' },
         { id: 'string-amount', amount: '42.5', category: 'Food', date: '2026-11-10' },
         { id: 'zero-amount', amount: 0, category: 'Food', date: '2026-11-10' },
+        { id: 'negative-amount', amount: -5, category: 'Food', date: '2026-11-10' },
         { id: 'unknown-category', amount: 1, category: 'Rent', date: '2026-11-01' },
         { id: 'blank-date', amount: 1, category: 'Food', date: ' ' },
         null,
