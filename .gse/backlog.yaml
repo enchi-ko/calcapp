@@ -445,6 +445,114 @@ items:
       summary: "CSS-only change (no behavioural test); full suite 100/100 still green, lint clean. Spacing is verified by the `nav { gap: 1rem }` rule (16px, >= the 4px asked)."
     created: "2026-12-04T13:25:00Z"
     updated: "2026-12-04T13:25:00Z"
+  - id: TASK-015
+    title: "UI refresh — design foundation (calm/sage style guide + dark-mode tokens)"
+    description: "Define the reusable style foundation for the calm & focused direction: a sage-green accent on soft neutrals; a spacing scale and a type scale; one deliberate look for buttons, inputs, cards and headings; and dark-mode colour tokens that follow the OS preference. Source: UI planning session 2026-12-04 (DEC-019)."
+    artefact_type: design
+    sprint: null
+    priority: should
+    complexity: 2
+    traces:
+      implements: [REQ-105]
+      derives_from: [DEC-019]
+    acceptance_criteria: "A written style guide (palette, spacing, type, component styles) plus colour tokens used by the app; a dark theme driven by prefers-color-scheme; both themes meet the contrast the current UI meets."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: user
+    origin_ref: "UI planning session 2026-12-04 (DEC-019)"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-04T13:56:00Z"
+    updated: "2026-12-04T13:56:00Z"
+  - id: TASK-016
+    title: "UI refresh — header bar + card layout"
+    description: "Apply the layout direction (DEC-019): a slim top bar carrying the app name and the Dashboard/Add nav, and content grouped into soft rounded cards (a total card and an expenses card) on both pages. Keeps the existing routes and behaviour."
+    artefact_type: code
+    sprint: null
+    priority: should
+    complexity: 2
+    traces:
+      implements: [REQ-105]
+      derives_from: [DEC-019, TASK-015]
+    acceptance_criteria: "Both pages show the header bar + card layout; nav still moves between Dashboard and Add; no layout regression at 375px (no horizontal scroll, no clipped text)."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: user
+    origin_ref: "UI planning session 2026-12-04 (DEC-019)"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-04T13:56:00Z"
+    updated: "2026-12-04T13:56:00Z"
+  - id: TASK-017
+    title: "UI refresh — mobile touches (tappable cards, ≥44px targets)"
+    description: "Mobile ergonomics from DEC-019: make each expense row a full tappable card (including an easy-to-hit Delete), and enlarge the nav links to ≥44px tap targets. Applies on phones; desktop stays calm."
+    artefact_type: code
+    sprint: null
+    priority: should
+    complexity: 1
+    traces:
+      implements: [REQ-105, REQ-106]
+      derives_from: [DEC-019, TASK-016]
+    acceptance_criteria: "On a phone, each expense row is a single tappable card and Delete is easy to hit; nav links are at least 44px tall; keyboard focus stays visible."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: user
+    origin_ref: "UI planning session 2026-12-04 (DEC-019)"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-04T13:56:00Z"
+    updated: "2026-12-04T13:56:00Z"
+  - id: TASK-018
+    title: "UI refresh — dark mode following the OS setting"
+    description: "Add a dark theme built on the TASK-015 colour tokens, activated by prefers-color-scheme: dark, so the app follows the phone/OS setting. No manual toggle this round."
+    artefact_type: code
+    sprint: null
+    priority: could
+    complexity: 1
+    traces:
+      implements: [REQ-105]
+      derives_from: [DEC-019, TASK-015]
+    acceptance_criteria: "With the OS in dark mode the app renders a readable dark theme; with light mode it renders the light theme; status messages keep icon + bold + colour (never colour alone)."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: user
+    origin_ref: "UI planning session 2026-12-04 (DEC-019)"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-04T13:56:00Z"
+    updated: "2026-12-04T13:56:00Z"
   # list of:
   # - id: TASK-NNN                       # Unique, never recycled
   #   title: ""                          # Short one-line title

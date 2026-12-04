@@ -239,3 +239,19 @@
 - **Rationale:** a native `<select>` is compact, keyboard- and screen-reader-friendly out of the box, and scales if the fixed category list ever grows.
 - **Consequences:** Now: one control, minimal CSS. 3 months: unchanged while categories are fixed. 1 year: revisit only if the category list grows or the design moves to chips. Reversible: low cost.
 - **Traces:** derives_from: [OQ-002, REQ-005, REQ-106]
+
+### DEC-019 — UI direction: "calm & focused" — sage accent, header + cards, dark mode
+
+- **Sprint:** 2 (recorded; scheduled for a future cycle)
+- **Type:** scope-shaping
+- **Tier:** Gate
+- **Date:** 2026-12-04
+- **Activity:** UI planning session (backlog capture)
+- **Decision:** Adopt a "calm & focused" visual direction — a sage-green accent on soft neutrals; a slim header bar with the app name and nav; content in soft rounded cards; ≥44px tap targets with tappable expense-card rows on mobile; a small style guide fixing one look for buttons/inputs/headings and a spacing/type scale; plus a dark mode that follows the OS preference.
+- **Context:** The user asked whether the current minimal UI was the final look. A guided 5-step UI-planning session (feeling / accent / layout / mobile / consistency) produced this direction. It is **not** built this sprint — captured as pool tasks for a future cycle.
+- **Options considered:** feeling (calm · friendly · sharp · playful); accent (sage · blue · warm-paper · greyscale); layout (header+cards · airy-flat · two-column); mobile (bigger top bar · bottom nav · tappable cards); consistency (style guide light · + dark mode · none).
+- **Excluded alternative:** a bottom phone nav bar — excluded: the app has only two destinations, and a permanent bottom bar costs the "calm" feel this direction is built on.
+- **Rationale:** "calm & focused" plus sage green suits a personal budget tracker; a header bar + cards gives structure without noise; the existing accessibility target (REQ-105) favours ≥44px targets; a small style guide keeps every screen consistent; dark mode is low-cost once colour tokens exist.
+- **Consequences:** Now: nothing changes in the running app; 4 pool tasks captured (TASK-015..018). 3 months: a coherent, branded UI. 1 year: a reusable style foundation — revisit with a Gate if a CSS framework or design system is ever introduced (a stack change).
+- **Reversibility:** Medium cost (a visual overhaul is hard to half-do).
+- **Traces:** derives_from: [REQ-105], decided_by: [TASK-015, TASK-016, TASK-017, TASK-018]
