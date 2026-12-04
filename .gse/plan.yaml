@@ -53,8 +53,11 @@ workflow:
     - activity: preview
       completed_at: "2026-12-04T14:05:00Z"
       notes: "Static preview approved — 4 wireframe states + interactions; UX pass RVW-136..141 (no HIGH); 136/137/138 adopted into REQ/DES, 140/141 folded into PRODUCE."
-  active: tests
-  pending: [produce, review, deliver]
+    - activity: tests
+      completed_at: "2026-12-04T14:10:00Z"
+      notes: "Test strategy approved — 16 TSTs for the filter (TST-026..041): validation/filter-verify/a11y + a domain-boundary policy guard; ATDD; 80% coverage on changed code."
+  active: produce
+  pending: [review, deliver]
   skipped: []
 
 coherence:

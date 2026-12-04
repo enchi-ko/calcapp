@@ -221,8 +221,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 2
     summarized: false
 
-last_activity: "/gse:preview"          # e.g., /gse:produce
-last_activity_timestamp: "2026-12-04T14:05:00Z"            # ISO 8601 timestamp
+last_activity: "/gse:tests"            # e.g., /gse:produce
+last_activity_timestamp: "2026-12-04T14:10:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -248,6 +248,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-04T14:05:00Z"
     sprint: 2
     notes: "Static preview approved (category filter, 4 states); UX pass RVW-136..141; 136/137/138 adopted, 140/141 → PRODUCE."
+  - activity: /gse:tests
+    completed_at: "2026-12-04T14:10:00Z"
+    sprint: 2
+    notes: "Test strategy approved — 16 TSTs (TST-026..041); ATDD; guard test TST-041 accepted."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # reset at sprint-2 promotion
