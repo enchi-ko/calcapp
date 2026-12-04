@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CalcApp — Sprint 3 UI preview (calm &amp; focused)</title>
+<style>
+  /* ============ TOKENS (light) — REQ-108 ============ */
+  :root {
+    --color-bg: #f7f8f6;
+    --color-surface: #ffffff;
+    --color-text: #1f2a24;
+    --color-text-muted: #5b6b62;
+    --color-accent: #3f6b4d;
+    --color-accent-contrast: #ffffff;
+    --color-border: #dde3de;
+    --color-err-bg: #fdecea; --color-err-text: #8a1c14;
+    --color-info-bg: #eaf2ec; --color-info-text: #2b5540;
+    --space-1: .25rem; --space-2: .5rem; --space-3: .75rem;
+    --space-4: 1rem;   --space-5: 1.5rem; --space-6: 2rem;
+    --radius: 12px;
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --shadow-card: 0 1px 2px rgba(31,42,36,.06), 0 4px 12px rgba(31,42,36,.05);
+  }
+  /* ============ TOKENS (dark) — REQ-111 ============ */
+  .theme-dark {
+    --color-bg: #121614;
+    --color-surface: #1a201d;
+    --color-text: #e8ede9;
+    --color-text-muted: #a7b3ab;
+    --color-accent: #93c7a4;
+    --color-accent-contrast: #121614;
+    --color-border: #2c3531;
+    --color-err-bg: #3a1f1c; --color-err-text: #ffb9ae;
+    --color-info-bg: #1b2a22; --color-info-text: #a9d8b8;
+    --shadow-card: 0 1px 2px rgba(0,0,0,.4), 0 4px 12px rgba(0,0,0,.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: var(--font-body); background: var(--color-bg); color: var(--color-text); }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+  /* ============ HEADER BAR — REQ-109 ============ */
+  .header {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .header .brand { font-weight: 700; letter-spacing: -.01em; }
+  .header .brand .dot { color: var(--color-accent); }
+  .nav { display: flex; gap: var(--space-2); }
+  .nav a {
+    display: inline-flex; align-items: center;   /* >= 44px target, REQ-110 */
+    min-height: 44px; padding: 0 var(--space-3);
+    color: var(--color-text-muted); text-decoration: none;
+    font-size: .95rem; border-radius: 8px;
+  }
+  .nav a[aria-current="page"] { color: var(--color-text); font-weight: 600; background: var(--color-bg); }
+
+  /* ============ LAYOUT + CARDS — REQ-109 ============ */
+  .app { max-width: 760px; margin: 0 auto; padding: var(--space-5) var(--space-4) var(--space-6); }
+  .card {
+    background: var(--color-surface); border: 1px solid var(--color-border);
+    border-radius: var(--radius); box-shadow: var(--shadow-card);
+    padding: var(--space-4); margin-bottom: var(--space-4);
+  }
+  .card--total { display: flex; flex-direction: column; gap: var(--space-1); }
+  .card--total .label { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--color-text-muted); }
+  .card--total .value { font-size: 2rem; font-weight: 700; letter-spacing: -.02em; }
+  .card--total .value .currency { font-size: 1.1rem; color: var(--color-text-muted); font-weight: 600; }
+
+  h1 { font-size: 1.05rem; font-weight: 600; margin-bottom: var(--space-3); color: var(--color-text-muted); }
+
+  /* ============ FORM CONTROLS — REQ-110 ============ */
+  .field { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+  label { font-size: .9rem; color: var(--color-text-muted); }
+  select, input {
+    min-height: 44px; padding: 0 var(--space-3);
+    font: inherit; color: var(--color-text);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border); border-radius: 8px;
+  }
+  .btn {
+    min-height: 44px; padding: 0 var(--space-4);
+    font: inherit; font-weight: 600;
+    background: var(--color-accent); color: var(--color-accent-contrast);
+    border: 0; border-radius: 8px; cursor: pointer;
+  }
+
+  /* ============ EXPENSE LIST — table on wide, cards on phone ============ */
+  .expenses { width: 100%; border-collapse: collapse; }
+  .expenses th { text-align: left; font-size: .78rem; text-transform: uppercase; letter-spacing: .05em;
+                 color: var(--color-text-muted); padding: var(--space-2); border-bottom: 1px solid var(--color-border); }
+  .expenses td { padding: var(--space-3) var(--space-2); border-bottom: 1px solid var(--color-border); }
+  .expenses tr:last-child td { border-bottom: 0; }
+  .expenses .amount { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .icon-btn {
+    min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+    background: transparent; border: 1px solid var(--color-border); border-radius: 8px;
+    color: var(--color-text-muted); cursor: pointer; font: inherit;
+  }
+  @media (max-width: 600px) {
+    .expenses thead { display: none; }
+    .expenses, .expenses tbody, .expenses tr, .expenses td { display: block; width: 100%; }
+    .expenses tr {
+      border: 1px solid var(--color-border); border-radius: var(--radius);
+      padding: var(--space-3); margin-bottom: var(--space-3); background: var(--color-surface);
+    }
+    .expenses td { border: 0; padding: var(--space-1) 0; }
+    .expenses td::before { content: attr(data-label) ": "; color: var(--color-text-muted); font-size: .85rem; }
+    .expenses td[data-label="Action"]::before { content: ""; }
+    .expenses td[data-label="Action"] { padding-top: var(--space-2); }
+    .icon-btn { width: 100%; }
+  }
+
+  /* ============ MESSAGES — icon + bold + colour, never colour alone ============ */
+  .alert { display: flex; gap: var(--space-2); align-items: flex-start; padding: var(--space-3) var(--space-4);
+           border-radius: 8px; margin-bottom: var(--space-4); border: 1px solid transparent; }
+  .alert--info { background: var(--color-info-bg); color: var(--color-info-text); border-color: color-mix(in srgb, var(--color-info-text) 25%, transparent); }
+  .alert--error { background: var(--color-err-bg); color: var(--color-err-text); border-color: color-mix(in srgb, var(--color-err-text) 25%, transparent); }
+  .alert strong { font-weight: 700; }
+
+  /* ============ PREVIEW CHROME (not part of the app) ============ */
+  .preview-note { max-width: 760px; margin: 0 auto; padding: var(--space-5) var(--space-4) 0; }
+  .preview-note h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--color-text-muted); margin-bottom: var(--space-2); }
+  .preview-note p { font-size: .9rem; color: var(--color-text-muted); }
+  .frame { border: 1px solid var(--color-border); border-radius: var(--radius); overflow: hidden; margin-bottom: var(--space-5); }
+  .swatches { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .sw { flex: 1 1 90px; border-radius: 8px; padding: var(--space-2); font-size: .7rem; min-height: 56px;
+        display: flex; align-items: flex-end; border: 1px solid var(--color-border); }
+</style>
+</head>
+<body>
+
+<div class="preview-note">
+  <h2>Sprint 3 preview — light theme</h2>
+  <p>This is a static mockup, not the app. Colours: sage <code>#3f6b4d</code> on soft neutrals. Every text pair here passes WCAG AA (4.5:1+).</p>
+</div>
+
+<!-- ===================== LIGHT ===================== -->
+<div class="frame">
+  <header class="header">
+    <span class="brand">CalcApp<span class="dot">.</span></span>
+    <nav class="nav">
+      <a href="#" aria-current="page">Dashboard</a>
+      <a href="#">Add Expense</a>
+    </nav>
+  </header>
+
+  <main class="app">
+    <div class="card card--total">
+      <span class="label">Total this month</span>
+      <span class="value">42.50 <span class="currency">€</span></span>
+    </div>
+
+    <div class="alert alert--info" role="status">
+      <span aria-hidden="true">ℹ️</span>
+      <span><strong>2 saved entries couldn't be read</strong> — they're kept, nothing was deleted.</span>
+    </div>
+
+    <div class="card">
+      <div class="field" style="margin-bottom: var(--space-3)">
+        <label for="f1">Filter by category</label>
+        <select id="f1"><option>All</option><option selected>Food</option><option>Transport</option></select>
+      </div>
+
+      <table class="expenses">
+        <caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Expenses — Food, newest first</caption>
+        <thead>
+          <tr><th>Amount</th><th>Category</th><th>Date</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Amount" class="amount">12.00 €</td>
+            <td data-label="Category">Food</td>
+            <td data-label="Date">2026-12-03</td>
+            <td data-label="Action"><button class="icon-btn" aria-label="Delete Food 12.00 € on 2026-12-03">🗑</button></td>
+          </tr>
+          <tr>
+            <td data-label="Amount" class="amount">30.50 €</td>
+            <td data-label="Category">Food</td>
+            <td data-label="Date">2026-12-01</td>
+            <td data-label="Action"><button class="icon-btn" aria-label="Delete Food 30.50 € on 2026-12-01">🗑</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<div class="preview-note">
+  <h2>Same page — dark theme (follows your phone's setting)</h2>
+  <p>No manual switch: the app picks this automatically when the OS is in dark mode.</p>
+</div>
+
+<!-- ===================== DARK ===================== -->
+<div class="frame theme-dark" style="background: var(--color-bg)">
+  <header class="header">
+    <span class="brand">CalcApp<span class="dot">.</span></span>
+    <nav class="nav">
+      <a href="#" aria-current="page">Dashboard</a>
+      <a href="#">Add Expense</a>
+    </nav>
+  </header>
+
+  <main class="app">
+    <div class="card card--total">
+      <span class="label">Total this month</span>
+      <span class="value">42.50 <span class="currency">€</span></span>
+    </div>
+
+    <div class="alert alert--error" role="alert">
+      <span aria-hidden="true">⚠️</span>
+      <span><strong>Your browser couldn't save this right now.</strong> Your entry is still here — try again.</span>
+    </div>
+
+    <div class="card">
+      <div class="field" style="margin-bottom: var(--space-3)">
+        <label for="f2">Filter by category</label>
+        <select id="f2"><option>All</option><option selected>Food</option><option>Transport</option></select>
+      </div>
+
+      <table class="expenses">
+        <thead><tr><th>Amount</th><th>Category</th><th>Date</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr>
+            <td data-label="Amount" class="amount">12.00 €</td>
+            <td data-label="Category">Food</td>
+            <td data-label="Date">2026-12-03</td>
+            <td data-label="Action"><button class="icon-btn" aria-label="Delete Food 12.00 € on 2026-12-03">🗑</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<div class="preview-note">
+  <h2>The palette (proposed tokens)</h2>
+  <div class="swatches">
+    <div class="sw" style="background:#f7f8f6;color:#1f2a24">bg #f7f8f6</div>
+    <div class="sw" style="background:#ffffff;color:#1f2a24">surface #fff</div>
+    <div class="sw" style="background:#1f2a24;color:#fff">text #1f2a24</div>
+    <div class="sw" style="background:#3f6b4d;color:#fff">sage #3f6b4d</div>
+    <div class="sw" style="background:#121614;color:#e8ede9">dark bg #121614</div>
+    <div class="sw" style="background:#1a201d;color:#e8ede9">dark surface</div>
+    <div class="sw" style="background:#93c7a4;color:#121614">dark sage #93c7a4</div>
+  </div>
+  <p style="margin-top:var(--space-3)">Contrast: body 14.8:1 light / 14.0:1 dark · muted 5.6 / 7.6 · sage text 6.1 / 8.6 · alerts 8.1 / 9.2. Focus ring: 6.1 / 8.6.</p>
+</div>
+
+</body>
+</html>
