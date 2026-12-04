@@ -1,4 +1,4 @@
-import { CATEGORIES, validateExpense } from '../src/expense'
+import { CATEGORIES, newExpenseId, validateExpense } from '../src/expense'
 
 describe('CATEGORIES', () => {
   it('is the fixed list from the plan', () => {
@@ -158,5 +158,32 @@ describe('validateExpense', () => {
   // TST-043 — precedence: amount, then category, then date.
   it('TST-043: reports the category before the date', () => {
     expectRejected({ ...validDraft, category: '', date: '' }, 'category')
+  })
+})
+
+describe('newExpenseId', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  // TST-009 — REQ-003 (scenario 3) / REQ-102 / DES-003: prefer crypto.randomUUID.
+  it('TST-009: uses crypto.randomUUID when it is available', () => {
+    vi.stubGlobal('crypto', {
+      randomUUID: () => '11111111-1111-1111-1111-111111111111',
+    })
+
+    expect(newExpenseId()).toBe('11111111-1111-1111-1111-111111111111')
+  })
+
+  // TST-009 — REQ-003 (scenarios 1, 2) / REQ-102: fall back without a secure context.
+  it('TST-009: falls back to a non-empty, unique id when randomUUID is absent', () => {
+    vi.stubGlobal('crypto', {})
+
+    const first = newExpenseId()
+    const second = newExpenseId()
+
+    expect(first).not.toBe('')
+    expect(second).not.toBe('')
+    expect(first).not.toBe(second)
   })
 })
