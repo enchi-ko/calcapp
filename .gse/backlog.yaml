@@ -430,7 +430,7 @@ items:
     origin_ref: "quick"
     git:
       branch: "gse/quick/nav-spacing"
-      branch_status: active
+      branch_status: merged
       worktree: null
       worktree_status: null
       last_commit: "2026-12-04T13:25:00Z"

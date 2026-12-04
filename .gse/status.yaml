@@ -221,13 +221,17 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 2
     summarized: false
 
-last_activity: "/gse:plan"             # e.g., /gse:produce
-last_activity_timestamp: "2026-12-04T13:24:00Z"            # ISO 8601 timestamp
+last_activity: "/gse:task"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-04T13:26:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
 # Scoped to the current sprint — reset when `/gse:plan --strategic` creates a new sprint.
-activity_history: []                   # reset at sprint promotion — sprint 1 archived in docs/sprints/sprint-01/plan-summary.md
+activity_history:                      # list of { activity, completed_at, sprint, notes } — scoped to sprint 2
+  - activity: /gse:task (quick)
+    completed_at: "2026-12-04T13:26:00Z"
+    sprint: 2
+    notes: "Quick fix TASK-014 — nav link spacing (root cause: global CSS reset, no nav rule); CSS-only, 100/100 tests + lint green; merged to main."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # reset at sprint-2 promotion
