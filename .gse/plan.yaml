@@ -44,8 +44,11 @@ workflow:
     - activity: plan
       completed_at: "2026-12-04T13:23:00Z"
       notes: "Sprint 2 opened — 4 tasks, 5/10 points; goal: category filter. Promoted from pool; branches named."
-  active: reqs
-  pending: [design, preview, tests, produce, review, deliver]
+    - activity: reqs
+      completed_at: "2026-12-04T13:38:00Z"
+      notes: "REQ-005/106/107 approved; OQ-002 resolved (dropdown → DEC-018); OQ-003 parked for DESIGN; quality pass fixed 1 HIGH + 1 MEDIUM."
+  active: design
+  pending: [preview, tests, produce, review, deliver]
   skipped: []
 
 coherence:

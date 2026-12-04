@@ -225,3 +225,17 @@
 - **Rationale:** the sprint's top priority is "never lose an expense"; a malformed row a human could later fix must not be destroyed by an unrelated add. Refusing to overwrite data we could not read is the only safe default.
 - **Consequences:** Now: one extra `unreadable` field and a `failed` flag; a corrupt store makes the app read-only (adds/deletes refused) until it is cleared. 3 months: no silent loss; a corrupt store is visible rather than overwritten. 1 year: the pattern generalises to any future store. Reversible: low cost.
 - **Traces:** derives_from: [REQ-101, REQ-002], decided_by: [TASK-002, RVW-039]
+
+### DEC-018 — The category filter is a labelled `<select>` picker
+
+- **Sprint:** 2
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-04
+- **Decision:** Implement the dashboard category filter as a single labelled `<select>` (default "All"), not a row of category chips/buttons.
+- **Context:** OQ-002, raised at REQ-005 and resolved during the Sprint 2 REQS elicitation, in discussion with the user.
+- **Options considered:** (1) labelled `<select>` [chosen]; (2) a row of category chips/buttons; (3) Discuss.
+- **Excluded alternative:** chips/buttons — excluded because the app is tuned for a 375px viewport (REQ-105); six chips wrap to two or three lines, consume vertical space, and need extra accessibility wiring (a labelled group plus a pressed state).
+- **Rationale:** a native `<select>` is compact, keyboard- and screen-reader-friendly out of the box, and scales if the fixed category list ever grows.
+- **Consequences:** Now: one control, minimal CSS. 3 months: unchanged while categories are fixed. 1 year: revisit only if the category list grows or the design moves to chips. Reversible: low cost.
+- **Traces:** derives_from: [OQ-002, REQ-005, REQ-106]

@@ -358,8 +358,8 @@ items:
     priority: should
     complexity: 2
     traces:
-      implements: []
-      derives_from: []
+      implements: [REQ-005, REQ-106, REQ-107]
+      derives_from: [PLN-002]
     acceptance_criteria: "The dashboard offers a category filter (default: all categories); selecting one category shows only the matching expenses; the empty state adapts when nothing matches; the filter is keyboard-accessible and announced."
     status: planned
     requires_review: true
