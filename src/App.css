@@ -16,6 +16,13 @@ body {
   padding: 2rem 1rem;
 }
 
+/* Navigation: keep the two links apart. The universal reset above zeroes every
+   margin, so the nav spaces its own children (>= 4px; 1rem reads better). */
+nav {
+  display: flex;
+  gap: 1rem;
+}
+
 /* Keyboard focus must stay visible (REQ-105). */
 :focus-visible {
   outline: 2px solid #14417a;
