@@ -88,4 +88,21 @@ describe('add expense flow', () => {
     expect(screen.getByRole('alert')).toHaveTextContent(/couldn't be read/i)
     expect(setItem).not.toHaveBeenCalled()
   })
+
+  // TST-016 — REQ-003 (scenarios 1, 2) / REQ-102: the add flow completes without a
+  // secure context (crypto.randomUUID absent, window.isSecureContext false).
+  it('TST-016: adds an expense when crypto.randomUUID is unavailable', () => {
+    vi.stubGlobal('crypto', {})
+    Object.defineProperty(window, 'isSecureContext', { value: false, configurable: true })
+
+    renderAddPage()
+    fillForm()
+
+    expect(screen.getByRole('heading', { name: 'CalcApp' })).toBeInTheDocument()
+    const { expenses } = loadExpenses()
+    expect(expenses).toHaveLength(1)
+    expect(expenses[0]?.id).toBeTruthy()
+
+    vi.unstubAllGlobals()
+  })
 })

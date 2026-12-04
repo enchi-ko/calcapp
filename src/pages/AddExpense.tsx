@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import ExpenseForm from '../ExpenseForm'
 import { loadExpenses, saveExpenses } from '../storage'
+import { newExpenseId } from '../expense'
 import type { ExpenseDraft } from '../expense'
 
 const READ_FAILED_MESSAGE =
@@ -37,7 +38,7 @@ export default function AddExpense() {
       return
     }
 
-    const expense = { ...draft, id: crypto.randomUUID() }
+    const expense = { ...draft, id: newExpenseId() }
     // Carry forward rows the read guard could not understand — never drop them.
     const result = saveExpenses([...report.expenses, expense], report.unreadable)
 

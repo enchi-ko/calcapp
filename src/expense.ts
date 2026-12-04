@@ -71,3 +71,14 @@ export function validateExpense(input: ExpenseInput): ValidationResult {
   // The trimmed date flows out, so no caller can store the raw one (REQ-001).
   return { ok: true, value: { amount, category: input.category, date } }
 }
+
+// An id unique within the local list. `crypto.randomUUID` needs a secure context
+// (HTTPS); over plain http it is undefined, so fall back to a time + random id
+// (DES-003 / REQ-003 / REQ-102). This is a uniqueness aid, NOT a security token —
+// never use it as a credential or an authorization subject (RVW-016).
+export function newExpenseId(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID()
+  }
+  return `id-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`
+}
