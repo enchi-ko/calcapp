@@ -3,8 +3,8 @@
 # Schema aligned with current spec (see VERSION file at repository root)
 
 gse_version: "0.93.5"                   # filled by /gse:hug from VERSION registry at project init
-current_sprint: 1                      # 1 after the first /gse:plan --strategic promotion
-current_phase: LC03                    # LC00 | LC01 | LC02 | LC03 — LC03 after sprint 1 delivered (v0.2)
+current_sprint: 2                      # incremented by /gse:plan --strategic at sprint promotion
+current_phase: LC01                    # LC00 | LC01 | LC02 | LC03 — LC01: sprint 2 planning/requirements
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
 session_paused: false                  # true between /gse:pause and /gse:resume
@@ -221,60 +221,16 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 2
     summarized: false
 
-last_activity: "/gse:task"             # e.g., /gse:produce
-last_activity_timestamp: "2026-12-04T13:18:00Z"            # ISO 8601 timestamp
+last_activity: "/gse:plan"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-04T13:24:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
 # Scoped to the current sprint — reset when `/gse:plan --strategic` creates a new sprint.
-activity_history:                      # list of { activity, completed_at, sprint, notes } — scoped to sprint 1
-  - activity: /gse:reqs
-    completed_at: "2026-12-03T14:15:45Z"
-    sprint: 1
-    notes: "8 requirements approved (4 functional + 4 quality); OQ-001 resolved (DEC-006); REQ-104 promoted to Must (DEC-007)"
-  - activity: /gse:design
-    completed_at: "2026-12-03T14:37:23Z"
-    sprint: 1
-    notes: "Design approved — DEC-008..011 (storage result, date rule, id fallback, error page) + DEC-012 (skip notice); security RVW-014 resolved"
-  - activity: /gse:preview
-    completed_at: "2026-12-03T14:59:34Z"
-    sprint: 1
-    notes: "PREVIEW approved (static) — 3 surfaces + wording; UI scope added on user request (REQ-105/TASK-006/DES-005, DEC-013/014); UX pass folded in"
-  - activity: /gse:tests
-    completed_at: "2026-12-03T15:03:18Z"
-    sprint: 1
-    notes: "Test strategy approved — 29 TSTs (unit 50 / integration 35 / e2e 10 / policy 5), ATDD, 80% coverage on changed code"
-  - activity: /gse:produce
-    completed_at: "2026-12-03T15:16:50Z"
-    sprint: 1
-    notes: "TASK-001 produced (dates) — red→green, 48/48 tests, lint+build clean; status review; scope reconciled (aligned)"
-  - activity: /gse:deliver
-    completed_at: "2026-12-04T12:20:00Z"
-    sprint: 1
-    notes: "Sprint 1 delivered to main — 6 tasks, v0.2 tagged and pushed"
-  - activity: /gse:compound
-    completed_at: "2026-12-04T12:35:00Z"
-    sprint: 1
-    notes: "Capitalization — 3 axes; review caught 2 HIGH defects; methodology feedback exported (dashboard, guardrail); 1 learning note proposed"
-  - activity: /gse:integrate
-    completed_at: "2026-12-04T12:59:45Z"
-    sprint: 1
-    notes: "Routed sprint-1 capitalisation — Axe 1: TASK-010/011 (TST-021/TST-025 debt → pool) + 3 review.custom_checks; Axe 2: local export (handoff absent, no upstream issues); Axe 3: LRN-003 + competency map confirmed. Sprint cycle complete."
-  - activity: /gse:collect
-    completed_at: "2026-12-04T13:01:35Z"
-    sprint: 2
-    notes: "Sprint-2 opening inventory — 46 files, 15 tracked artefacts, 0 external sources, 3 direct deps (0 vulnerabilities), 1 unmerged branch. Pool: TASK-007/010/011."
-  - activity: /gse:assess
-    completed_at: "2026-12-04T13:03:00Z"
-    sprint: 2
-    notes: "Gap analysis — core v0.1 features covered; verifiability at risk (TASK-007); 2 tests deferred (TASK-010/011); next-cycle feature goal undefined. No new tasks created (gaps already tracked)."
-  - activity: /gse:task (quick)
-    completed_at: "2026-12-04T13:18:00Z"
-    sprint: 2
-    notes: "Quick fix TASK-013 — GitHub Pages basename (root-cause protocol: read → symptom → hypothesis+evidence → patch); 100/100 tests, lint clean, DEPLOY_BASE build green; merged to main."
+activity_history: []                   # reset at sprint promotion — sprint 1 archived in docs/sprints/sprint-01/plan-summary.md
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
-sessions_without_progress: 0           # reset — sprint 1 delivered+compounded since the last snapshot (001/003/004/005/006 advanced)
+sessions_without_progress: 0           # reset at sprint-2 promotion
 task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume
   TASK-001: done
   TASK-002: done
@@ -282,9 +238,13 @@ task_status_snapshot:                  # map TASK-id → status at the end of th
   TASK-004: done
   TASK-005: done
   TASK-006: done
-  TASK-007: open
+  TASK-007: planned
   TASK-008: done
   TASK-009: done
+  TASK-010: planned
+  TASK-011: planned
+  TASK-012: planned
+  TASK-013: delivered
 
 # Review findings counter (used by hooks)
 review_findings_open: 0

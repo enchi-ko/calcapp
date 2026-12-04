@@ -3,97 +3,60 @@
 # Target: .gse/plan.yaml
 
 version: 1
-id: PLN-001
-sprint: 1
+id: PLN-002
+sprint: 2
 mode: full
-status: completed
-goal: "Harden CalcApp v0.1 — close the open review findings and firm up the tests."
+status: active
+goal: "Add a category filter to the dashboard — narrow the expense list to one category (default: all)."
 
 tasks:
-  - id: TASK-001
+  - id: TASK-007
     order: 1
     complexity: 1
-    branch: gse/sprint-01/feat/date-validation
-  - id: TASK-005
+    branch: gse/sprint-02/chore/worktree-coverage
+  - id: TASK-012
     order: 2
-    complexity: 1
-    branch: gse/sprint-01/test/stronger-tests
-  - id: TASK-002
+    complexity: 2
+    branch: gse/sprint-02/feat/category-filter
+  - id: TASK-010
     order: 3
     complexity: 1
-    branch: gse/sprint-01/feat/storage-guard
-  - id: TASK-003
+    branch: gse/sprint-02/test/retry-after-failed-save
+  - id: TASK-011
     order: 4
     complexity: 1
-    branch: gse/sprint-01/feat/safe-expense-id
-  - id: TASK-004
-    order: 5
-    complexity: 1
-    branch: gse/sprint-01/feat/error-page
-  - id: TASK-006
-    order: 6
-    complexity: 2
-    branch: gse/sprint-01/feat/ui-polish
+    branch: gse/sprint-02/test/http-smoke
 
 budget:
-  total: 7
-  consumed: 7
-  remaining: 0
+  total: 5
+  consumed: 0
+  remaining: 5
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
   completed:
     - activity: collect
-      completed_at: "2026-12-03T13:43:49Z"
-      notes: "Internal inventory — 45 files; 0 GSE-labelled artefacts"
+      completed_at: "2026-12-04T13:01:35Z"
+      notes: "Sprint-2 opening inventory — 46 files, 15 tracked artefacts, 0 external sources, 3 direct deps (0 vulnerabilities)."
     - activity: assess
-      completed_at: "2026-12-03T13:47:37Z"
-      notes: "Gap analysis — features covered, records missing; 5 hardening tasks seeded"
+      completed_at: "2026-12-04T13:03:00Z"
+      notes: "Gap analysis — core v0.1 features covered; verifiability at risk (TASK-007); next-cycle feature goal set (category filter)."
     - activity: plan
-      completed_at: "2026-12-03T13:55:29Z"
-      notes: "Sprint 1 opened — 5 tasks, 5/10 points; goal: harden v0.1"
-    - activity: reqs
-      completed_at: "2026-12-03T14:15:45Z"
-      notes: "8 requirements approved (4 functional + 4 quality); OQ-001 resolved; REQ-104 promoted to Must"
-    - activity: design
-      completed_at: "2026-12-03T14:37:23Z"
-      notes: "4 design decisions (DEC-008..011) + read-path widening (DEC-012); security pass: RVW-014 resolved, 5 LOW noted"
-    - activity: preview
-      completed_at: "2026-12-03T14:59:34Z"
-      notes: "3 static previews approved + UI scope added on user request (REQ-105, TASK-006, DES-005, DEC-013/014); UX pass folded in"
-    - activity: tests
-      completed_at: "2026-12-03T15:03:18Z"
-      notes: "Test strategy approved — 29 TSTs (unit/integration/e2e/policy), ATDD, 80% coverage target on changed code"
-    - activity: produce
-      completed_at: "2026-12-04T12:01:00Z"
-      notes: "All 6 sprint tasks produced (TASK-002 reviewed+fixed+merged; TASK-001/005 merged to integration; TASK-003/004/006 produced on branches at review); + TASK-008/009 done; budget 7/7"
-    - activity: review
-      completed_at: "2026-12-04T12:15:00Z"
-      notes: "All 6 sprint tasks reviewed — 2 HIGH + 15 MEDIUM + 21 LOW findings, all fixed (TASK-001/005 clean first-pass; TASK-002/003/004/006 fixed)."
-    - activity: deliver
-      completed_at: "2026-12-04T12:20:00Z"
-      notes: "Sprint 1 merged to main (--no-ff from integration); v0.2 tagged and pushed."
-  active: null
-  pending: []
+      completed_at: "2026-12-04T13:23:00Z"
+      notes: "Sprint 2 opened — 4 tasks, 5/10 points; goal: category filter. Promoted from pool; branches named."
+  active: reqs
+  pending: [design, preview, tests, produce, review, deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-04T12:59:45Z"
-  scope_changes:
-    - timestamp: "2026-12-03T13:58:00Z"
-      trigger: tactical-replan
-      description: "User reordered sprint 1 tasks to 1,5,2,3,4 (tests moved earlier as a checkpoint)."
-      budget_impact: "0"
-    - timestamp: "2026-12-03T14:55:00Z"
-      trigger: preview-feedback
-      description: "User asked for a responsive, styled UI (table + icon/bold/colour alerts). Added TASK-006 (2 pts) + REQ-105 + DES-005."
-      budget_impact: "+2 pts (5 → 7)"
+  last_evaluated: "2026-12-04T13:23:00Z"
+  scope_changes: []
   alerts: []
 
 risks:
-  - description: "The hardening tasks touch the same storage/date code paths; parallel edits could conflict."
+  - description: "TASK-012 (category filter) changes the dashboard read path that REQ-101's month total and REQ-105's UI polish already touch; the filter/total interaction must be decided at REQS."
     likelihood: low
-    mitigation: "Execute the tasks in the planned order on the integration branch; integrate sequentially."
+    mitigation: "Settle the filtered-total and empty-state behaviour as requirements before PRODUCE; keep the filter logic in a pure helper with its own tests."
 
-created: "2026-12-03T13:55:29Z"
-updated: "2026-12-04T12:59:45Z"
+created: "2026-12-04T13:23:00Z"
+updated: "2026-12-04T13:23:00Z"

@@ -212,29 +212,29 @@ items:
     title: "Let coverage and lint see the task workspace"
     description: "The vitest exclude pattern '.worktrees/**' matches a task workspace's own files by absolute path when test:coverage runs inside .worktrees/<task>/, so coverage reports 0% and every task's test_evidence.code_coverage is null; eslint does not ignore .worktrees at all, so the lint gate scans worktree copies that are not part of the change."
     artefact_type: config
-    sprint: null
+    sprint: 2
     priority: should
     complexity: 1
     traces:
       implements: []
       derives_from: []
     acceptance_criteria: "Running test:coverage inside a task worktree reports the real coverage of the changed modules (not 0%); eslint does not scan or fail on .worktrees copies; the strategy's 80% coverage target becomes verifiable per task."
-    status: open
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: advisor
     origin_ref: "coach /gse:go workflow_health 2026-12-04"
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-02/chore/worktree-coverage"
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
       uncommitted_changes: 0
     github_issue: null
     created: "2026-12-04T09:12:00Z"
-    updated: "2026-12-04T09:12:00Z"
+    updated: "2026-12-04T13:23:00Z"
   - id: TASK-008
     title: "Widen the field validation tests to cover every field's edges"
     description: "Add the 15 missing per-field checks suggested for the expense form/record. amount: 0.01 accepted, Infinity/NaN refused, empty refused, negative saved row dropped. category: all 5 valid values accepted, case variant (\"food\") and space variant (\" Food\") — behaviour decision first, non-text saved row dropped. date: whitespace-only -> 'Date is required', leap day (2024-02-29 ok / 2025-02-29 refused), year boundaries (2026-01-01 / 2026-12-31), extra formats ('2026-11-10T00:00:00', '20261110') refused. id: empty '' and non-text dropped. order: category complained before date. screen: a malformed date typed on the form shows the date alert and marks the field. Partial (2026-12-04): the validateExpense and ExpenseForm checks are done on branch gse/sprint-01/test/field-coverage (69/69 green); the storage read-guard row edges (negative amount, non-text category, empty/non-text id) are deferred to land with TASK-002's read-guard rewrite."
@@ -300,83 +300,83 @@ items:
     title: "Automate the end-to-end retry after a failed save (TST-021)"
     description: "TST-021 is declared in test-strategy.md but unimplemented: the recovery half of REQ-002 AC1 (a failed save keeps the typed values, and saving again succeeds) is unproven end-to-end. This implements the deferred automated check."
     artefact_type: test
-    sprint: null
+    sprint: 2
     priority: should
     complexity: 1
     traces:
       implements: [REQ-002]
       derives_from: []
     acceptance_criteria: "An end-to-end test drives a failed save (storage write rejects) then a successful retry, proving the typed expense is preserved and nothing is lost (REQ-002 AC1)."
-    status: open
+    status: planned
     requires_review: false
     delivered_at: null
     completed_at: null
     origin: advisor
     origin_ref: "compound sprint 1 technical debt (TST-021)"
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-02/test/retry-after-failed-save"
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
       uncommitted_changes: 0
     github_issue: null
     created: "2026-12-04T12:59:45Z"
-    updated: "2026-12-04T12:59:45Z"
+    updated: "2026-12-04T13:23:00Z"
   - id: TASK-011
     title: "Run the http-build manual smoke check (TST-025, REQ-102 AC2)"
     description: "TST-025 is recorded but unperformed: serve the production build over plain http, add an expense, and confirm no error is thrown end-to-end (the id fallback covers the secure-context gap). Needs a real browser — human evidence for REQ-102 AC2."
     artefact_type: test
-    sprint: null
+    sprint: 2
     priority: could
     complexity: 1
     traces:
       implements: [REQ-102]
       derives_from: []
     acceptance_criteria: "The production build served over http lets a user add an expense with no thrown error end-to-end; the check is recorded as performed in test-reports/TST-025-manual.md."
-    status: open
+    status: planned
     requires_review: false
     delivered_at: null
     completed_at: null
     origin: advisor
     origin_ref: "compound sprint 1 technical debt (TST-025)"
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-02/test/http-smoke"
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
       uncommitted_changes: 0
     github_issue: null
     created: "2026-12-04T12:59:45Z"
-    updated: "2026-12-04T12:59:45Z"
+    updated: "2026-12-04T13:23:00Z"
   - id: TASK-012
     title: "Filter the dashboard expense list by category"
     description: "Add a category filter to the dashboard so the user can narrow the list to a single category (or show all). Picking a category shows only matching expenses; the filtered view states clearly what is shown, and an empty result shows a clear message. Requirements + the exact total/empty-state behaviour are formalised at REQS."
     artefact_type: code
-    sprint: null
+    sprint: 2
     priority: should
     complexity: 2
     traces:
       implements: []
       derives_from: []
     acceptance_criteria: "The dashboard offers a category filter (default: all categories); selecting one category shows only the matching expenses; the empty state adapts when nothing matches; the filter is keyboard-accessible and announced."
-    status: open
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: user
     origin_ref: "user request 2026-12-04 (category filter)"
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-02/feat/category-filter"
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
       uncommitted_changes: 0
     github_issue: null
     created: "2026-12-04T13:05:00Z"
-    updated: "2026-12-04T13:05:00Z"
+    updated: "2026-12-04T13:23:00Z"
   - id: TASK-013
     title: "Serve the router under the build base so GitHub Pages opens on the dashboard"
     description: "The GitHub Pages build is served at /calcapp/ (DEPLOY_BASE=/calcapp/), but createBrowserRouter was created with no basename, so the root URL /calcapp/ matched no route and the errorElement rendered 'Something went wrong'. Taking the basename from Vite's import.meta.env.BASE_URL fixes it."
