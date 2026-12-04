@@ -44,18 +44,18 @@ No HIGH findings. All MEDIUM and LOW findings were resolved before the strategy 
 
 | ID | Sev | Perspective | Location | Finding | Status |
 |----|-----|-------------|----------|---------|--------|
-| RVW-027 | HIGH | devil-advocate +test-strategist +code-reviewer | `tests/ExpenseForm.test.tsx` | The screen check tagged `TST-011` never exercises the malformed-date path: jsdom sanitises `input[type=date]` (`'2026-13-01'` → `''`), so it re-tests the already-covered empty-date branch and mis-traces REQ-001 scenario 2. Its declared assertions (`aria-describedby` link, focus) are absent — and unachievable without source changes. | open |
-| RVW-028 | MEDIUM | test-strategist + devil-advocate | `tests/expense.test.ts` | The ~19 new field-edge checks are undeclared — no `TST-` id, absent from `test-strategy.md` and its coverage map — a traceability gap on a `Must` REQ. | open |
-| RVW-029 | MEDIUM | devil-advocate | `tests/expense.test.ts` | The `'food'` / `' Food'` rejection asserts an **undecided** rule (TASK-008 states it must be decided before coding). `isCategory` is shared with the storage read guard, so the rule has data-visibility effects; the UI `<select>` makes it unreachable. | open |
-| RVW-030 | MEDIUM | code-reviewer + test-strategist | `tests/expense.test.ts` | `%j` JSON-stringifies `Infinity`/`-Infinity`/`NaN` all to `null`, so the three parameterised cases render as one identical test name — a failure points to no specific input. | open |
-| RVW-031 | MEDIUM | code-reviewer | `tests/expense.test.ts` | The reject-assertion block (`ok` false + `field`) is duplicated five times; extract one local helper. | open |
-| RVW-032 | MEDIUM | devil-advocate | `.gse/backlog.yaml` | The `69/69 (+21 field-edge checks)` evidence is presented as validation but proves only that the checks agree with the code (one duplicate, one undecided-rule check); `code_coverage: null`. REQ-104 is not discharged by a pass count. | open |
-| RVW-033 | MEDIUM | devil-advocate | `.gse/backlog.yaml` (TASK-008) | TASK-008's `acceptance_criteria` still lists the deferred id / non-text-row edges while the evidence summary does not flag the shortfall — the artefact set contradicts itself. | open |
-| RVW-034 | LOW | test-strategist | `tests/expense.test.ts` | "accepts the smallest positive amount (0.01)" overclaims — `validateExpense` accepts any finite `amount > 0`; the true lower boundary is untested and undecided. | open |
-| RVW-035 | LOW | devil-advocate | `tests/expense.test.ts` | Tautology: the category-acceptance table feeds `CATEGORIES` back into `isCategory` (`CATEGORIES.includes`); the order check and the `/required/i` message check pin unspecified implementation detail. | open |
-| RVW-036 | LOW | code-reviewer | `tests/expense.test.ts` | Mixed assertion targets (`field` vs `message`) and styles (`toEqual` vs `.ok`) within the same file. | open |
-| RVW-037 | LOW | code-reviewer | `tests/expense.test.ts` | Repeated literal fixtures (`{ amount: 1, category: 'Food', date: '2026-11-10' }`) — hoist a shared base / `makeDraft` helper. | open |
-| RVW-038 | LOW | code-reviewer | `tests/expense.test.ts` | The `0.01` test's whole-object `toEqual` couples the amount boundary to the category/date echo. | open |
+| RVW-027 | HIGH | devil-advocate +test-strategist +code-reviewer | `tests/ExpenseForm.test.tsx` | The screen check tagged `TST-011` never exercises the malformed-date path: jsdom sanitises `input[type=date]` (`'2026-13-01'` → `''`), so it re-tests the already-covered empty-date branch and mis-traces REQ-001 scenario 2. Its declared assertions (`aria-describedby` link, focus) are absent — and unachievable without source changes. | fixed |
+| RVW-028 | MEDIUM | test-strategist + devil-advocate | `tests/expense.test.ts` | The ~19 new field-edge checks are undeclared — no `TST-` id, absent from `test-strategy.md` and its coverage map — a traceability gap on a `Must` REQ. | fixed |
+| RVW-029 | MEDIUM | devil-advocate | `tests/expense.test.ts` | The `'food'` / `' Food'` rejection asserts an **undecided** rule (TASK-008 states it must be decided before coding). `isCategory` is shared with the storage read guard, so the rule has data-visibility effects; the UI `<select>` makes it unreachable. | fixed |
+| RVW-030 | MEDIUM | code-reviewer + test-strategist | `tests/expense.test.ts` | `%j` JSON-stringifies `Infinity`/`-Infinity`/`NaN` all to `null`, so the three parameterised cases render as one identical test name — a failure points to no specific input. | fixed |
+| RVW-031 | MEDIUM | code-reviewer | `tests/expense.test.ts` | The reject-assertion block (`ok` false + `field`) is duplicated five times; extract one local helper. | fixed |
+| RVW-032 | MEDIUM | devil-advocate | `.gse/backlog.yaml` | The `69/69 (+21 field-edge checks)` evidence is presented as validation but proves only that the checks agree with the code (one duplicate, one undecided-rule check); `code_coverage: null`. REQ-104 is not discharged by a pass count. | fixed |
+| RVW-033 | MEDIUM | devil-advocate | `.gse/backlog.yaml` (TASK-008) | TASK-008's `acceptance_criteria` still lists the deferred id / non-text-row edges while the evidence summary does not flag the shortfall — the artefact set contradicts itself. | fixed |
+| RVW-034 | LOW | test-strategist | `tests/expense.test.ts` | "accepts the smallest positive amount (0.01)" overclaims — `validateExpense` accepts any finite `amount > 0`; the true lower boundary is untested and undecided. | fixed |
+| RVW-035 | LOW | devil-advocate | `tests/expense.test.ts` | Tautology: the category-acceptance table feeds `CATEGORIES` back into `isCategory` (`CATEGORIES.includes`); the order check and the `/required/i` message check pin unspecified implementation detail. | fixed |
+| RVW-036 | LOW | code-reviewer | `tests/expense.test.ts` | Mixed assertion targets (`field` vs `message`) and styles (`toEqual` vs `.ok`) within the same file. | fixed |
+| RVW-037 | LOW | code-reviewer | `tests/expense.test.ts` | Repeated literal fixtures (`{ amount: 1, category: 'Food', date: '2026-11-10' }`) — hoist a shared base / `makeDraft` helper. | fixed |
+| RVW-038 | LOW | code-reviewer | `tests/expense.test.ts` | The `0.01` test's whole-object `toEqual` couples the amount boundary to the category/date echo. | fixed |
 
 **Suggestions (HIGH + MEDIUM):**
 - **RVW-027** — rename the check to what it proves (empty-date → alert + marked field) and drop the `TST-011` label; or drive the malformed path where the raw string survives. If REQ-103's `aria-describedby`/focus contract is wanted at form level, raise it as its own finding against the source, not the test.
@@ -66,3 +66,12 @@ No HIGH findings. All MEDIUM and LOW findings were resolved before the strategy 
 - **RVW-032 / RVW-033** — restate the evidence honestly ("N checks pass; coverage unmeasured — TASK-007") and narrow TASK-008's acceptance criteria to the delivered scope, moving the deferred read-guard edges to an explicit follow-up.
 
 **Net:** REQ-001's format rejection is genuinely covered at unit level; the *on-screen* malformed-date claim is not delivered, and the change adds undeclared checks that the deterministic TST-coverage pass cannot see.
+
+**Fix pass (2026-12-04) — all 12 findings fixed:**
+- **RVW-027** — the duplicate screen test was removed; the existing blank-date test now carries an honest `TST-011` comment naming the jsdom limitation and the unimplemented `aria-describedby`/focus gap.
+- **RVW-028** — the checks are declared as TST-040..043 in `test-strategy.md` (with coverage-map rows) and each `it` carries its id literally.
+- **RVW-029** — decided in **DEC-015** (exact category match, case/space variants refused); the test references it.
+- **RVW-030** — `%j` → `%s` so `Infinity`/`NaN` are identifiable.
+- **RVW-031** — a local `expectRejected(input, field)` helper replaces the five copies.
+- **RVW-032 / RVW-033** — the evidence and acceptance criteria are restated to the delivered scope (coverage unmeasured — TASK-007).
+- **RVW-034..038** — test renamed honestly, category table uses a literal list (no longer a mirror), a shared `validDraft`, and comments marking the deliberate choices.

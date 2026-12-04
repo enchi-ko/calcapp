@@ -186,3 +186,16 @@
 - **Rationale:** no new dependency (pinned stack, P10); the styling surface is small (a table plus two message blocks).
 - **Consequences:** Now: hand-written CSS. 3 months: fine at this size; a future design system would need a migration. Reversible: medium cost.
 - **Traces:** derives_from: [REQ-105, DES-005]
+
+### DEC-015 — Category matching is exact (case- and space-sensitive)
+
+- **Sprint:** 1
+- **Type:** data-model
+- **Tier:** Gate
+- **Date:** 2026-12-04
+- **Decision:** A category must match one of the five `CATEGORIES` values **exactly**. Variants differing by case (`"food"`) or surrounding spaces (`" Food"`) are refused — no trimming, no case-folding.
+- **Context:** TASK-008's category edge-checks surfaced that the rule existed in code but had never been decided (RVW-029). `isCategory` is shared by the write path (`validateExpense`) and the storage read guard, so the rule also decides whether a hand-edited `"food"` row is skipped (and counted in the DEC-012 notice) or silently accepted.
+- **Options considered:** (1) exact match — refuse variants [chosen]; (2) trim surrounding spaces; (3) case-fold + trim.
+- **Rationale:** the category is chosen from a fixed `<select>`, so a user cannot produce a variant; the only source is hand-edited or legacy storage, where a value that is not exactly known is better treated as malformed (and surfaced via the notice) than silently coerced.
+- **Consequences:** Now: a stored `"food"` row is skipped and counted — visible via the notice, never silently coerced. 3 months: consistent with the strict read guard; no legacy normalisation needed at this size. 1 year: revisit if the category input ever becomes free-text. Reversible: low cost (a trim/case-fold is a small change).
+- **Traces:** derives_from: [REQ-001], decided_by: [TASK-008, RVW-029]

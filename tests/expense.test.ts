@@ -84,47 +84,58 @@ describe('validateExpense', () => {
     },
   )
 
-  // --- Field-edge coverage (TASK-008) — REQ-001 / REQ-002 --------------------
+  // --- Field-edge coverage (TASK-008) — REQ-001 (TST-040..043) ----------------
 
-  // amount — boundary + non-finite values.
-  it('accepts the smallest positive amount (0.01)', () => {
-    const result = validateExpense({ amount: 0.01, category: 'Food', date: '2026-11-10' })
+  const validDraft = { amount: 1, category: 'Food' as const, date: '2026-11-10' }
 
+  // Assert a rejection and the reported field in one place (RVW-031).
+  function expectRejected(input: Parameters<typeof validateExpense>[0], field: string) {
+    const result = validateExpense(input)
+
+    expect(result.ok).toBe(false)
+    if (!result.ok) expect(result.field).toBe(field)
+  }
+
+  // TST-040 — amount: a small positive value is accepted; non-finite/empty refused.
+  it('TST-040: accepts a small positive amount (0.01)', () => {
+    const result = validateExpense({ ...validDraft, amount: 0.01 })
+
+    // Deliberately pins the whole echoed value (RVW-038).
     expect(result).toEqual({
       ok: true,
       value: { amount: 0.01, category: 'Food', date: '2026-11-10' },
     })
   })
 
-  it.each([Infinity, -Infinity, NaN])('rejects the non-finite amount %j', (amount) => {
-    const result = validateExpense({ amount, category: 'Food', date: '2026-11-10' })
-
-    expect(result.ok).toBe(false)
-    if (!result.ok) expect(result.field).toBe('amount')
+  it.each([Infinity, -Infinity, NaN])('TST-040: rejects the non-finite amount %s', (amount) => {
+    expectRejected({ ...validDraft, amount }, 'amount')
   })
 
-  it('rejects an empty amount string', () => {
-    const result = validateExpense({ amount: '', category: 'Food', date: '2026-11-10' })
-
-    expect(result.ok).toBe(false)
-    if (!result.ok) expect(result.field).toBe('amount')
+  it('TST-040: rejects an empty amount string', () => {
+    expectRejected({ ...validDraft, amount: '' }, 'amount')
   })
 
-  // category — every valid value accepted; case/space variants refused (exact match).
-  it.each([...CATEGORIES])('accepts the category %s', (category) => {
-    expect(validateExpense({ amount: 1, category, date: '2026-11-10' }).ok).toBe(true)
-  })
+  // TST-041 — category: every value in the fixed set is accepted; case/space
+  // variants are refused (exact match — DEC-015). The literal list (not the
+  // exported CATEGORIES) keeps this a real check, not a mirror of the source (RVW-035).
+  it.each(['Food', 'Transport', 'Housing', 'Leisure', 'Other'])(
+    'TST-041: accepts the category %s',
+    (category) => {
+      expect(validateExpense({ ...validDraft, category }).ok).toBe(true)
+    },
+  )
 
-  it.each(['food', ' Food'])('rejects the category %j (exact match only)', (category) => {
-    const result = validateExpense({ amount: 1, category, date: '2026-11-10' })
+  it.each(['food', ' Food'])(
+    'TST-041: rejects the category %j (exact match — DEC-015)',
+    (category) => {
+      expectRejected({ ...validDraft, category }, 'category')
+    },
+  )
 
-    expect(result.ok).toBe(false)
-    if (!result.ok) expect(result.field).toBe('category')
-  })
-
-  // date — a whitespace-only date is "required", not "malformed".
-  it('reports a whitespace-only date as required, not malformed', () => {
-    const result = validateExpense({ amount: 1, category: 'Food', date: '   ' })
+  // TST-042 — date: a whitespace-only date is "required" (not "malformed");
+  // real calendar dates are accepted; impossible/extraneous formats are refused.
+  it('TST-042: reports a whitespace-only date as required, not malformed', () => {
+    const result = validateExpense({ ...validDraft, date: '   ' })
 
     expect(result.ok).toBe(false)
     if (!result.ok) {
@@ -133,24 +144,19 @@ describe('validateExpense', () => {
     }
   })
 
-  // date — real calendar dates (leap day + year boundaries) are accepted.
-  it.each(['2024-02-29', '2026-01-01', '2026-12-31'])('accepts the real date %s', (date) => {
-    expect(validateExpense({ amount: 1, category: 'Food', date }).ok).toBe(true)
+  it.each(['2024-02-29', '2026-01-01', '2026-12-31'])('TST-042: accepts the real date %s', (date) => {
+    expect(validateExpense({ ...validDraft, date }).ok).toBe(true)
   })
 
-  // date — an impossible leap day and extra formats are refused.
-  it.each(['2025-02-29', '2026-11-10T00:00:00', '20261110'])('rejects the date %j', (date) => {
-    const result = validateExpense({ amount: 1, category: 'Food', date })
+  it.each(['2025-02-29', '2026-11-10T00:00:00', '20261110'])(
+    'TST-042: rejects the date %j',
+    (date) => {
+      expectRejected({ ...validDraft, date }, 'date')
+    },
+  )
 
-    expect(result.ok).toBe(false)
-    if (!result.ok) expect(result.field).toBe('date')
-  })
-
-  // order — amount, then category, then date.
-  it('reports the category before the date', () => {
-    const result = validateExpense({ amount: 1, category: '', date: '' })
-
-    expect(result.ok).toBe(false)
-    if (!result.ok) expect(result.field).toBe('category')
+  // TST-043 — precedence: amount, then category, then date.
+  it('TST-043: reports the category before the date', () => {
+    expectRejected({ ...validDraft, category: '', date: '' }, 'category')
   })
 })
