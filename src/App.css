@@ -279,6 +279,11 @@ button {
   overflow-wrap: anywhere;
 }
 
+.expenses td[data-label='Amount'] {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
 .expenses th {
   font-size: var(--font-step-1);
   text-transform: uppercase;
@@ -318,11 +323,13 @@ button {
   }
 
   .expenses tr {
-    border: 1px solid var(--color-border);
+    /* a strong border, not a subtle fill: the row sits on a card of the same
+       surface, so only the edge can separate them (RVW-196) */
+    border: 1px solid var(--color-border-strong);
     border-radius: var(--radius);
     padding: var(--space-3);
     margin-bottom: var(--space-3);
-    background: var(--color-bg);
+    background: var(--color-surface);
   }
 
   .expenses td {

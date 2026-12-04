@@ -26,8 +26,8 @@ describe('header bar and cards (REQ-109)', () => {
   })
 
   // TST-064b — the banner is not a heading: each page keeps exactly one <h1>.
-  it('TST-064b: the page has exactly one h1 and the banner is not it', () => {
-    renderAt('/')
+  it.each(['/', '/add'])('TST-064b: %s has exactly one h1 and the banner is not it', (path) => {
+    renderAt(path)
 
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
     expect(within(screen.getByRole('banner')).queryByRole('heading')).not.toBeInTheDocument()
