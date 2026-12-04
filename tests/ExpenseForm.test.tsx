@@ -56,4 +56,20 @@ describe('ExpenseForm', () => {
     expect(onAdd).toHaveBeenCalledWith({ amount: 42.5, category: 'Food', date: '2026-11-10' })
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
+
+  // TST-011 — REQ-001 scenario 2 / REQ-103: a bad date is refused with a visible,
+  // field-linked alert. (`input[type=date]` may blank an unparseable string in jsdom,
+  // so this pins the outcome — refused + flagged — not a specific message.)
+  it('TST-011: refuses a bad date with an alert and marks the date field', () => {
+    const onAdd = vi.fn()
+    render(<ExpenseForm onAdd={onAdd} />)
+
+    fireEvent.change(screen.getByLabelText('Amount'), { target: { value: '42.5' } })
+    fireEvent.change(screen.getByLabelText('Date'), { target: { value: '2026-13-01' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Add' }))
+
+    expect(onAdd).not.toHaveBeenCalled()
+    expect(screen.getByRole('alert')).toBeInTheDocument()
+    expect(screen.getByLabelText('Date')).toHaveAttribute('aria-invalid', 'true')
+  })
 })
