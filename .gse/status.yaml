@@ -4,7 +4,7 @@
 
 gse_version: "0.93.5"                   # filled by /gse:hug from VERSION registry at project init
 current_sprint: 2                      # incremented by /gse:plan --strategic at sprint promotion
-current_phase: LC02                    # LC00 | LC01 | LC02 | LC03 — LC02: sprint 2 engineering (reqs..produce closed; review done)
+current_phase: LC03                    # LC00 | LC01 | LC02 | LC03 — LC03: sprint 2 delivered (v0.3)
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
 session_paused: false                  # true between /gse:pause and /gse:resume
@@ -13,17 +13,17 @@ pause_checkpoint: ""                   # filename of the active checkpoint (stal
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
 health:
-  score: 7.4                           # Composite score 0-10
+  score: 8.8                           # Composite score 0-10 (at delivery)
   dimensions:
-    requirements_coverage: 8           # 0-10: % of REQ with linked passing tests (REQ-102 AC2 uncovered)
-    test_pass_rate: 10                 # 0-10: % of tests passing (117/117 + 101/101, all green)
-    design_debt: 8                     # 0-10: inverse of known shortcuts (stale design.md bullets)
-    review_findings: 2                 # 0-10: ratio of resolved findings (5 HIGH + 11 MEDIUM open, 2 process findings fixed)
-    complexity_budget: 10              # 0-10: budget consumption ratio (5/5, not over)
-    traceability: 7                    # 0-10: % of artefacts with traces (AC↔TST numbering + TASK-007 link issues)
-    git_hygiene: 8                     # 0-10: branch health (one stale sprint-1 docs branch remains)
-    ai_integrity: 6                    # 0-10: unverified assertions, engagement (DA found false-certainty items)
-  last_computed: "2026-12-04T14:40:00Z"  # ISO 8601 timestamp
+    requirements_coverage: 8           # REQ-102 AC2 deferred (manual check)
+    test_pass_rate: 10                 # 121/121 green at delivery
+    design_debt: 9                     # stale artefacts corrected; low remaining debt
+    review_findings: 8                 # all HIGH fixed; MEDIUMs fixed or deferred with record
+    complexity_budget: 10              # 5/5, not over
+    traceability: 9                    # ACs numbered, TSTs renumbered, link corrected
+    git_hygiene: 9                     # sprint branches delivered+cleaned; one stale sprint-1 docs branch
+    ai_integrity: 7                    # DA caught real issues earlier; remaining LOWs tracked
+  last_computed: "2026-12-04T15:20:00Z"  # ISO 8601 timestamp
 
 # (Sprint complexity budget lives in plan.yaml.budget, per gse-orchestrator.md Sprint Plan
 # Maintenance. Micro mode — no plan.yaml — has no budget by design.
@@ -277,8 +277,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 2
     summarized: false
 
-last_activity: "/gse:fix"              # e.g., /gse:produce
-last_activity_timestamp: "2026-12-04T15:05:00Z"            # ISO 8601 timestamp
+last_activity: "/gse:deliver"          # e.g., /gse:produce
+last_activity_timestamp: "2026-12-04T15:20:00Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -336,6 +336,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-04T15:05:00Z"
     sprint: 2
     notes: "FIX pass 2 (commit bf526d2) — RVW-146 (REQ-005 ACs numbered AC1..AC9), RVW-170 (TASK-007 link removed + DEC-020), RVW-174 (TSTs renumbered 044..060); RVW-147/148 deferred with record. TASK-012/007 → done; review_findings_open 0."
+  - activity: /gse:deliver
+    completed_at: "2026-12-04T15:20:00Z"
+    sprint: 2
+    notes: "Sprint 2 delivered to main — 3 tasks (TASK-007/010/012), v0.3 tagged; branches/worktrees cleaned; plan completed; TASK-011 deferred (REQ-102 AC2 known limit)."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # reset at sprint-2 promotion

@@ -6,7 +6,7 @@ version: 1
 id: PLN-002
 sprint: 2
 mode: full
-status: active
+status: completed
 goal: "Add a category filter to the dashboard — narrow the expense list to one category (default: all)."
 
 tasks:
@@ -80,4 +80,4 @@ risks:
     mitigation: "Settle the filtered-total and empty-state behaviour as requirements before PRODUCE; keep the filter logic in a pure helper with its own tests."
 
 created: "2026-12-04T13:23:00Z"
-updated: "2026-12-04T13:23:00Z"
+updated: "2026-12-04T15:20:00Z"

@@ -57,7 +57,7 @@
     <span class="muted">GSE-One Dashboard &mdash; web &mdash; full mode &mdash; init with GSE-One v0.93.5</span>
   </div>
   <div class="header-right">
-    <div>Updated: 2026-12-04 15:31:57</div>
+    <div>Updated: 2026-12-04 15:36:26</div>
     <button class="refresh-btn" onclick="location.reload()">Refresh</button>
     <div class="muted" style="margin-top:4px">Auto-refresh every 30s</div>
   </div>
@@ -69,8 +69,8 @@
   <div class="card">
     <div class="card-title">Project State</div>
     <div class="metric"><span class="metric-label">Sprint</span><span class="metric-value">2</span></div>
-    <div class="metric"><span class="metric-label">Phase</span><span class="metric-value">LC02</span></div>
-    <div class="metric"><span class="metric-label">Last Activity</span><span class="metric-value">/gse:fix</span></div>
+    <div class="metric"><span class="metric-label">Phase</span><span class="metric-value">LC03</span></div>
+    <div class="metric"><span class="metric-label">Last Activity</span><span class="metric-value">/gse:deliver</span></div>
     <div class="metric"><span class="metric-label">User</span><span class="metric-value">Enchi (beginner)</span></div>
     <div class="metric"><span class="metric-label">Decisions</span><span class="metric-value">collaborative</span></div>
   </div>
@@ -107,14 +107,14 @@
       <li class="done">Requirements (12 REQs, approved)</li>
       <li class="done">Design</li>
       <li class="done">Test Strategy</li>
-      <li class="active">Production (13/71 tasks)</li>
+      <li class="done">Production (13/71 tasks)</li>
       <li class="done">Review (<span class="badge" style="background:#e74c3c">HIGH: 12</span> <span class="badge" style="background:#f39c12">MEDIUM: 17</span> <span class="badge" style="background:#95a5a6">LOW: 3</span> <span class="badge" style="background:#9b59b6">AI-INTEGRITY: 1</span> )</li>
       <li class="pending">Capitalization (COMPOUND)</li>
     </ul>
   </div>
 
   <div class="card">
-    <div class="card-title">Sprint Workflow <span class="muted">(full mode · active)</span></div>
+    <div class="card-title">Sprint Workflow <span class="muted">(full mode · completed)</span></div>
     <ul class="checklist">
       <li class="done">collect</li>
       <li class="done">assess</li>
@@ -152,9 +152,9 @@
   <!-- Git -->
   <div class="card">
     <div class="card-title">Version Control</div>
-    <div class="metric"><span class="metric-label">Active Branches</span><span class="metric-value">9</span></div>
-    <div class="metric"><span class="metric-label">Last Commit</span><span class="metric-value" style="font-size:0.8em">b51741c docs: fix sprint 2 review — 5 HIGH resolve</span></div>
-    <div class="metric"><span class="metric-label">Tags</span><span class="metric-value">gse-backup/sprint-01-merged, v0.2, p7-branch/gse/sprint-01/test/policy-and-perf</span></div>
+    <div class="metric"><span class="metric-label">Active Branches</span><span class="metric-value">5</span></div>
+    <div class="metric"><span class="metric-label">Last Commit</span><span class="metric-value" style="font-size:0.8em">fccd7dc gse(deliver): sprint 2 delivery — category</span></div>
+    <div class="metric"><span class="metric-label">Tags</span><span class="metric-value">v0.3, gse-backup/sprint-02-integration-deleted, gse-backup/sprint-02-pre-main-merge</span></div>
     <div class="metric"><span class="metric-label">Sprint History</span><span class="metric-value">2 active, 0 archived</span></div>
   </div>
 
@@ -167,7 +167,7 @@
         labels: ["Test Pass Rate", "Review Findings", "Git Hygiene", "Design Debt", "Complexity Budget", "Requirements Coverage", "Traceability", "Ai Integrity"],
         datasets: [{
           label: 'Health Score',
-          data: [10, 2, 8, 8, 10, 8, 7, 6],
+          data: [10, 8, 9, 9, 10, 8, 9, 7],
           fill: true,
           backgroundColor: 'rgba(52, 152, 219, 0.2)',
           borderColor: 'rgba(52, 152, 219, 1)',

@@ -219,17 +219,17 @@ items:
       implements: []
       derives_from: []
     acceptance_criteria: "Running test:coverage inside a task worktree reports the real coverage of the changed modules (not 0%); eslint does not scan or fail on .worktrees copies; the strategy's 80% coverage target becomes verifiable per task."
-    status: done
+    status: delivered
     requires_review: true
-    delivered_at: null
+    delivered_at: "2026-12-04T15:20:00Z"
     completed_at: null
     origin: advisor
     origin_ref: "coach /gse:go workflow_health 2026-12-04"
     git:
       branch: "gse/sprint-02/chore/worktree-coverage"
-      branch_status: active
+      branch_status: deleted
       worktree: ".worktrees/sprint-02-chore-worktree-coverage"
-      worktree_status: active
+      worktree_status: removed
       last_commit: "2026-12-04T14:06:00Z"
       uncommitted_changes: 0
     github_issue: null
@@ -314,17 +314,17 @@ items:
       implements: [REQ-002]
       derives_from: []
     acceptance_criteria: "An end-to-end test drives a failed save (storage write rejects) then a successful retry, proving the typed expense is preserved and nothing is lost (REQ-002 AC1)."
-    status: done
+    status: delivered
     requires_review: false
-    delivered_at: null
+    delivered_at: "2026-12-04T15:20:00Z"
     completed_at: "2026-12-04T14:19:00Z"
     origin: advisor
     origin_ref: "compound sprint 1 technical debt (TST-021)"
     git:
       branch: "gse/sprint-02/test/retry-after-failed-save"
-      branch_status: active
+      branch_status: deleted
       worktree: ".worktrees/sprint-02-test-retry-after-failed-save"
-      worktree_status: active
+      worktree_status: removed
       last_commit: "2026-12-04T14:18:00Z"
       uncommitted_changes: 0
     github_issue: null
@@ -382,17 +382,17 @@ items:
       implements: [REQ-005, REQ-106, REQ-107]
       derives_from: [PLN-002]
     acceptance_criteria: "The dashboard offers a category filter (default: all categories); selecting one category shows only the matching expenses; the empty state adapts when nothing matches; the filter is keyboard-accessible and announced."
-    status: done
+    status: delivered
     requires_review: true
-    delivered_at: null
+    delivered_at: "2026-12-04T15:20:00Z"
     completed_at: null
     origin: user
     origin_ref: "user request 2026-12-04 (category filter)"
     git:
       branch: "gse/sprint-02/feat/category-filter"
-      branch_status: active
+      branch_status: deleted
       worktree: ".worktrees/sprint-02-feat-category-filter"
-      worktree_status: active
+      worktree_status: removed
       last_commit: "2026-12-04T14:14:00Z"
       uncommitted_changes: 0
     github_issue: null
