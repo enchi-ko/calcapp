@@ -56,7 +56,17 @@ competency_map:
       mode: quick
       note: LRN-003
     accessibility-patterns:
+      level: practised
+      last_session: 2026-12-04
+      mode: quick
+      note: "sprint 2: permanent role=status live region (mount-once, update-through-state), RVW-137/142"
+    test-honesty-negative-controls:
       level: explained
       last_session: 2026-12-04
       mode: quick
-      note: "compound Axe 3: role=alert/status, icon+text+colour, live-region timing"
+      note: "sprint 2: a guard/policy test needs a negative control or it proves nothing (RVW-166)"
+    layered-review:
+      level: explained
+      last_session: 2026-12-04
+      mode: quick
+      note: "sprint 2: 6 perspectives + devil's advocate caught 5 HIGH the produce phase missed"
